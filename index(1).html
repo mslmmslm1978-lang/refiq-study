@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>رفيق | مساحة الدراسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c121b;
+  --panel:#141e2b;
+  --panel2:#1a2736;
+  --line:#263548;
+  --text:#edf3fa;
+  --muted:#91a1b5;
+  --blue:#6ea8fe;
+  --blue2:#3979df;
+  --green:#46c69a;
+  --gold:#e7b85c;
+  --red:#ef7777;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 80% -10%,#1c3048 0,transparent 35%),var(--bg);
+  color:var(--text);
+  font-family:'Cairo',Tahoma,Arial,sans-serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:22px 20px 96px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+  width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(145deg,#477fca,#25466f);
+  display:grid;place-items:center;font-size:22px;
+  box-shadow:0 8px 25px #1b3c65aa;color:#fff;
+}
+.brand h1{font-size:20px;margin:0;line-height:1.2}
+.brand small{color:var(--muted);display:block;margin-top:4px;font-size:12px}
+.user-pill{
+  border:1px solid var(--line);background:#121c28;
+  padding:9px 13px;border-radius:30px;color:#c9d5e3;font-size:13px;
+}
+.welcome{margin:24px 0 20px}
+.welcome small{color:var(--muted);font-size:13px}
+.welcome h2{font-size:27px;margin:8px 0}
+.welcome p{color:var(--muted);margin:0;font-size:14px}
+
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{
+  background:linear-gradient(160deg,#172332,#121b27);
+  border:1px solid var(--line);border-radius:19px;padding:20px;
+  box-shadow:0 12px 35px #0002;
+}
+.card h3{font-size:16px;margin:0 0 15px}
+
+.timer-card{
+  grid-row:span 2;display:flex;flex-direction:column;
+  justify-content:space-between;min-height:300px;
+}
+.timer-head{display:flex;justify-content:space-between;align-items:center}
+.status{
+  font-size:12px;color:var(--muted);background:#1a2736;
+  padding:7px 12px;border-radius:30px;font-weight:600;transition:all .25s ease;
+}
+.status.running{color:var(--green);background:#16382f}
+.clock{
+  font-size:clamp(42px,8vw,66px);font-weight:700;letter-spacing:2px;
+  text-align:center;direction:ltr;margin:24px 0 12px;font-variant-numeric:tabular-nums;
+}
+.timer-note{text-align:center;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:9px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:12px;padding:12px 19px;font-weight:700;
+  transition:transform .15s ease,opacity .2s ease;
+}
+.btn:active{transform:scale(.97)}
+.primary{background:var(--blue2);color:#fff}
+.primary:hover{opacity:.92}
+.secondary{background:#26384c;color:#dce8f5;border:1px solid #344b64}
+.danger{background:#48262b;color:#ffb3b3;border:1px solid #713b43}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#101a26;border:1px solid #263649;border-radius:14px;padding:15px}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:24px;margin-top:8px;font-variant-numeric:tabular-nums}
+.progress{height:8px;background:#263548;border-radius:20px;overflow:hidden;margin:13px 0 8px}
+.progress span{
+  display:block;height:100%;
+  background:linear-gradient(90deg,#4e91ef,#61c4c0);
+  width:0%;border-radius:20px;transition:width .35s ease;
+}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.rank-list{display:grid;gap:10px}
+.rank{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  background:#101a26;border:1px solid #253548;border-radius:13px;
+}
+.rank-num{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:#26384c;color:#d8e5f3;font-weight:bold;
+}
+.rank-name{flex:1;font-size:14px}
+.rank-time{font-weight:bold;font-size:13px;color:#dce8f5;direction:ltr}
+
+.tabs{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#101925ed;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;
+  padding:9px 10px calc(9px + env(safe-area-inset-bottom));z-index:10;
+}
+.tab{
+  border:0;background:transparent;color:var(--muted);padding:9px 16px;
+  border-radius:12px;display:flex;gap:7px;align-items:center;font-size:13px;
+  transition:background .2s ease,color .2s ease;
+}
+.tab.active{background:#203650;color:#dcecff}
+
+.page{display:none}
+.page.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:8px 0 17px}
+.section-title h2{margin:0;font-size:23px}
+
+.segmented{display:flex;gap:5px;background:#101a26;padding:5px;border-radius:12px}
+.segmented button{
+  border:0;background:transparent;color:var(--muted);
+  padding:8px 12px;border-radius:9px;font-size:12px;flex:1;
+}
+.segmented button.active{background:#2a4564;color:#fff}
+
+.field{display:grid;gap:8px;margin:14px 0}
+.field label{color:#aebdd0;font-size:13px}
+.field input,.field select{
+  width:100%;background:#0d1621;border:1px solid #304258;
+  border-radius:11px;padding:12px;color:var(--text);outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.field select{width:100%;background:#0d1621;border:1px solid #304258;border-radius:11px;padding:12px;color:var(--text);outline:none}
+
+.empty{color:var(--muted);text-align:center;padding:24px 8px;font-size:14px}
+.notice{
+  background:#17283a;border:1px solid #2c4968;color:#b9d5f4;
+  padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.8;margin-top:15px;
+}
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.subject{
+  background:#101a26;border:1px solid var(--line);padding:17px;border-radius:14px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.subject-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.subject b{display:block;margin-bottom:4px;font-size:15px}
+.subject span{font-size:12px;color:var(--muted)}
+.subject-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.subject-timer{
+  font-size:20px;font-weight:700;direction:ltr;text-align:right;
+  font-variant-numeric:tabular-nums;color:var(--blue);margin:4px 0;
+}
+.subject-timer.running{color:var(--green)}
+.btn-xs{
+  border:1px solid #344b64;background:#1b2a3c;color:#dce8f5;
+  padding:6px 12px;border-radius:9px;font-size:12px;font-weight:600;
+}
+.btn-xs.active-subj{background:#16382f;border-color:#296b59;color:var(--green)}
+.btn-xs.primary-xs{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.btn-xs.danger-xs{background:#48262b;border-color:#713b43;color:#ffb3b3}
+.btn-del{
+  border:0;background:transparent;color:#ef7777;
+  padding:4px 7px;border-radius:8px;font-size:13px;opacity:.85;
+}
+.btn-del:hover{background:#48262b;opacity:1}
+.add-subject-row{display:flex;gap:9px;margin-bottom:16px}
+.add-subject-row input{
+  flex:1;background:#0d1621;border:1px solid #304258;
+  border-radius:11px;padding:11px 13px;color:var(--text);outline:none;
+}
+.add-subject-row input:focus{border-color:var(--blue)}
+.profile-avatar{
+  width:58px;height:58px;border-radius:18px;background:#29486b;
+  display:grid;place-items:center;font-size:25px;margin-bottom:12px;
+}
+
+.toast{
+  position:fixed;bottom:84px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:#16382f;border:1px solid #296b59;color:#a8f0d5;
+  padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:20;
+  box-shadow:0 8px 24px #0006;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:720px){
+  .shell{padding:16px 13px 100px}
+  .grid{grid-template-columns:1fr}
+  .timer-card{grid-row:auto;min-height:280px}
+  .welcome h2{font-size:23px}
+  .tab{padding:9px 10px;font-size:11px;gap:5px}
+  .tab .ico{font-size:16px}
+  .subject-grid{grid-template-columns:1fr}
+  .card{padding:17px}
+  .add-subject-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div>
+        <h1>رفيق</h1>
+        <small>مساحتكم الدراسية الخاصة</small>
+      </div>
+    </div>
+    <div class="user-pill" id="topUser">👤 طالب</div>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="welcome">
+        <small id="todayLabel">مساحة هادئة للإنجاز</small>
+        <h2>أهلاً، <span id="welcomeName">صديقي</span> 👋</h2>
+        <p>خطوة صغيرة اليوم تصنع فرقاً كبيراً غداً.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card timer-card">
+          <div>
+            <div class="timer-head">
+              <h3>جلسة الدراسة</h3>
+              <span class="status" id="timerStatus">● متوقف</span>
+            </div>
+            <div class="clock" id="clock">00:00:00</div>
+            <div class="timer-note" id="timerHint">ابدأ جلسة جديدة وركّز على إنجازك.</div>
+            <div class="timer-note" id="timerSubject" style="margin-top:8px;color:var(--blue)">المادة: لم يتم اختيار مادة</div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="startBtn" type="button">ابدأ الدراسة</button>
+            <button class="btn secondary" id="pauseBtn" type="button" hidden>إيقاف مؤقت</button>
+            <button class="btn danger" id="finishBtn" type="button" hidden>إنهاء الجلسة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>إنجاز اليوم</h3>
+          <div class="stats">
+            <div class="stat"><small>درست اليوم</small><strong id="todayHours">0 د</strong></div>
+            <div class="stat"><small>المادة المختارة</small><strong id="selectedSubjectHome" style="font-size:17px">لا توجد</strong></div>
+          </div>
+          <div class="notice" style="margin-top:12px">اختر مادة من قائمة «موادي» حتى تُسجّل جلساتك عليها تلقائياً.</div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <h3>ترتيبك هذا الأسبوع</h3>
+            <span style="color:var(--gold)">🏆</span>
+          </div>
+          <div class="row">
+            <div>
+              <strong style="font-size:28px" id="myRank">—</strong>
+              <div class="muted">ترتيبك الحالي</div>
+            </div>
+            <div style="text-align:left">
+              <strong style="font-size:23px" id="weekHours">0 د</strong>
+              <div class="muted">هذا الأسبوع</div>
+            </div>
+          </div>
+          <div class="notice">سجّل جلساتك بانتظام حتى يظهر ترتيبك الحقيقي بين أعضاء المجموعة.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="timerPage">
+      <div class="section-title"><h2>توقيتي</h2></div>
+      <div class="card">
+        <h3>ملخص وقت الدراسة</h3>
+        <div class="stats">
+          <div class="stat"><small>اليوم</small><strong id="sumDay">0 د</strong></div>
+          <div class="stat"><small>هذا الأسبوع</small><strong id="sumWeek">0 د</strong></div>
+          <div class="stat"><small>هذا الشهر</small><strong id="sumMonth">0 د</strong></div>
+          <div class="stat"><small>عدد الجلسات</small><strong id="sessionCount">0</strong></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:15px">
+        <h3>آخر الجلسات</h3>
+        <div id="sessionList" class="empty">ما عندك جلسات مسجلة بعد. ابدأ أول جلسة!</div>
+      </div>
+    </section>
+
+    <section class="page" id="leaders">
+      <div class="section-title"><h2>المتصدرون</h2></div>
+      <div class="card">
+        <div class="segmented" style="margin-bottom:16px">
+          <button class="active" type="button" data-period="day">اليوم</button>
+          <button type="button" data-period="week">الأسبوع</button>
+          <button type="button" data-period="month">الشهر</button>
+        </div>
+        <div class="muted" id="leaderPeriodLabel" style="margin-bottom:10px">ترتيب اليوم</div>
+        <div class="rank-list" id="leaderList"></div>
+        <div class="notice">الترتيب هنا يعرض بيانات حسابك محلياً. ترتيب الأصدقاء المشترك يحتاج ربط المنصة بقاعدة بيانات وحسابات أعضاء.</div>
+      </div>
+    </section>
+
+    <section class="page" id="subjectsPage">
+      <div class="section-title"><h2>موادي</h2></div>
+      <div class="card">
+        <h3>موادك الدراسية</h3>
+        <div class="add-subject-row">
+          <input id="newSubjectInput" maxlength="40" placeholder="اكتب اسم المادة التي تريد دراستها...">
+          <button class="btn primary" id="addSubjectBtn" type="button">إضافة مادة</button>
+        </div>
+        <div class="subject-grid" id="subjectGrid"></div>
+        <div class="notice">اختر أي مادة للانتقال إلى صفحة التوقيت. كل جلسة تبدأها ستُحسب تلقائياً للمادة المختارة، وستجد مجموع وقتها وعدد جلساتها هنا.</div>
+      </div>
+    </section>
+
+    <section class="page" id="account">
+      <div class="section-title"><h2>حسابي</h2></div>
+      <div class="card">
+        <div class="profile-avatar">👨‍🎓</div>
+        <h3>بيانات الطالب</h3>
+        <div class="field">
+          <label for="nameInput">اسمك الظاهر للأصدقاء</label>
+          <input id="nameInput" maxlength="24" placeholder="اكتب اسمك">
+        </div>
+        <div class="field">
+          <label for="studyTypeInput">نوع الدراسة</label>
+          <select id="studyTypeInput">
+            <option value="">اختر نوع دراستك</option>
+            <option>هندسة نفط</option><option>صيدلة</option><option>طب عام</option>
+            <option>هندسة أمن سيبراني</option><option>تربية إنجليزي</option><option>تربية أحياء</option>
+          </select>
+        </div>
+        <button class="btn primary" id="saveProfileBtn" type="button">حفظ التغييرات</button>
+        <div class="notice">يُحفظ الاسم ونوع الدراسة والمواد والجلسات على هذا المتصفح. للنشر أونلاين ومزامنة البيانات بين الأجهزة نحتاج ربط قاعدة بيانات.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" type="button" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
+  <button class="tab" type="button" data-page="timerPage"><span class="ico">◷</span>توقيتي</button>
+  <button class="tab" type="button" data-page="leaders"><span class="ico">♛</span>المتصدرون</button>
+  <button class="tab" type="button" data-page="subjectsPage"><span class="ico">▤</span>موادي</button>
+  <button class="tab" type="button" data-page="account"><span class="ico">♙</span>حسابي</button>
+</nav>
+
+<div class="toast" id="toast">تم حفظ إعداداتك بنجاح.</div>
+
+<script>
+const KEY = 'rafiq_v1_data';
+let period = 'day';
+let toastTimer = null;
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function normalizeSubjects(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map((item, idx) => {
+    if (typeof item === 'string') {
+      return { id: 'sub_' + Date.now() + '_' + idx, name: item, totalMs: 0, sessionCount: 0, elapsed: 0, running: false, startedAt: null };
+    }
+    return {
+      id: String(item.id || ('sub_' + Date.now() + '_' + idx)),
+      name: String(item.name || 'مادة'),
+      totalMs: Number(item.totalMs) || 0,
+      sessionCount: Number(item.sessionCount) || 0,
+      elapsed: Number(item.elapsed) || 0,
+      running: Boolean(item.running),
+      startedAt: item.startedAt ? Number(item.startedAt) : null
+    };
+  });
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const now = Date.now();
+      const d = {
+        name: parsed.name || 'صديقي',
+        studyType: parsed.studyType || '',
+        selectedSubjectId: parsed.selectedSubjectId || null,
+        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+        subjects: normalizeSubjects(parsed.subjects),
+        elapsed: Number(parsed.elapsed) || 0,
+        running: Boolean(parsed.running),
+        startedAt: parsed.startedAt ? Number(parsed.startedAt) : null
+      };
+      if (d.running && d.startedAt) {
+        d.elapsed += Math.max(0, now - d.startedAt);
+        d.startedAt = now;
+      }
+      d.subjects.forEach(s => {
+        if (s.running && s.startedAt) {
+          s.elapsed += Math.max(0, now - s.startedAt);
+          s.startedAt = now;
+        }
+      });
+      return d;
+    }
+  } catch (e) {
+    console.error('Failed to read localStorage:', e);
+  }
+  return { name: 'صديقي', studyType: '', selectedSubjectId: null, sessions: [], subjects: [], elapsed: 0, running: false, startedAt: null };
+}
+
+let data = loadData();
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function fmt(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  return [h, m, ss].map(x => String(x).padStart(2, '0')).join(':');
+}
+
+function duration(ms) {
+  const m = Math.floor(Math.max(0, ms) / 60000);
+  const h = Math.floor(m / 60);
+  return h ? `${h} س ${m % 60} د` : `${m} د`;
+}
+
+function currentElapsed() {
+  const extra = (data.running && data.startedAt) ? Math.max(0, Date.now() - data.startedAt) : 0;
+  return data.elapsed + extra;
+}
+
+function startTimer() {
+  if (data.running) return;
+  if (!data.selectedSubjectId || !data.subjects.some(s => s.id === data.selectedSubjectId)) {
+    showToast('اختَر مادة من قائمة «موادي» أولاً.');
+    showPage('subjectsPage', document.querySelector('.tab[data-page="subjectsPage"]'));
+    return;
+  }
+  data.running = true;
+  data.startedAt = Date.now();
+  save();
+  syncTimer();
+}
+
+function pauseTimer() {
+  if (!data.running) return;
+  data.elapsed = currentElapsed();
+  data.running = false;
+  data.startedAt = null;
+  save();
+  syncTimer();
+}
+
+function finishTimer() {
+  const ms = currentElapsed();
+  if (ms < 1000) { pauseTimer(); return; }
+  const subject = data.subjects.find(s => s.id === data.selectedSubjectId);
+  data.sessions.push({ date: new Date().toISOString(), duration: ms, subjectId: data.selectedSubjectId, subjectName: subject ? subject.name : 'مادة محذوفة' });
+  if (subject) { subject.totalMs = (subject.totalMs || 0) + ms; subject.sessionCount = (subject.sessionCount || 0) + 1; }
+  data.elapsed = 0;
+  data.running = false;
+  data.startedAt = null;
+  save();
+  renderAll();
+  showToast('تم حفظ جلسة الدراسة بنجاح.');
+}
+
+function syncTimer() {
+  const ms = currentElapsed();
+  document.getElementById('clock').textContent = fmt(ms);
+  const st = document.getElementById('timerStatus');
+  st.textContent = data.running ? '● قيد الدراسة' : '● متوقف';
+  st.classList.toggle('running', data.running);
+  document.getElementById('timerHint').textContent = data.running ? 'أحسنت، استمر بالتركيز.' : data.elapsed ? 'الجلسة متوقفة مؤقتاً.' : 'ابدأ جلسة جديدة وركّز على إنجازك.';
+  const selected = data.subjects.find(s => s.id === data.selectedSubjectId);
+  document.getElementById('timerSubject').textContent = 'المادة: ' + (selected ? selected.name : 'لم يتم اختيار مادة');
+  document.getElementById('startBtn').hidden = data.running;
+  document.getElementById('pauseBtn').hidden = !data.running;
+  document.getElementById('finishBtn').hidden = ms === 0;
+}
+
+function subjectCurrentElapsed(s) {
+  const extra = (s.running && s.startedAt) ? Math.max(0, Date.now() - s.startedAt) : 0;
+  return s.elapsed + extra;
+}
+
+function addSubject() {
+  const input = document.getElementById('newSubjectInput');
+  const name = input.value.trim();
+  if (!name) return;
+  if (data.subjects.some(s => s.name === name)) {
+    showToast('هذه المادة موجودة مسبقاً.');
+    return;
+  }
+  data.subjects.push({
+    id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    name, totalMs: 0, elapsed: 0, running: false, startedAt: null
+  });
+  input.value = '';
+  save();
+  renderSubjects();
+  showToast('تمت إضافة المادة بنجاح.');
+}
+
+function selectSubject(id) {
+  if (data.running || data.elapsed > 0) {
+    showToast('أنهِ الجلسة الحالية قبل تغيير المادة.');
+    return;
+  }
+  const s = data.subjects.find(item => item.id === id);
+  if (!s) return;
+  data.selectedSubjectId = id;
+  data.elapsed = 0;
+  data.startedAt = null;
+  save();
+  syncTimer();
+  renderSubjects();
+  showPage('timerPage', document.querySelector('.tab[data-page="timerPage"]'));
+  showToast('تم اختيار مادة «' + s.name + '». ابدأ جلستك الآن.');
+}
+
+function deleteSubject(id) {
+  if (data.running && data.selectedSubjectId === id) {
+    showToast('أنهِ الجلسة الحالية قبل حذف المادة.');
+    return;
+  }
+  data.subjects = data.subjects.filter(item => item.id !== id);
+  if (data.selectedSubjectId === id) data.selectedSubjectId = null;
+  save();
+  renderAll();
+  showToast('تم حذف المادة.');
+}
+
+function renderSubjects() {
+  const grid = document.getElementById('subjectGrid');
+  if (!data.subjects.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">لا توجد مواد بعد. أضف أول مادة لتبدأ تتبع وقتها.</div>';
+    return;
+  }
+  grid.innerHTML = data.subjects.map(s => {
+    const count = data.sessions.filter(x => x.subjectId === s.id).length;
+    const selected = data.selectedSubjectId === s.id;
+    return `
+      <div class="subject" data-id="${escapeHtml(s.id)}" style="border-color:${selected ? 'var(--green)' : 'var(--line)'}">
+        <div class="subject-top"><div><b>${escapeHtml(s.name)}</b>
+          <span>إجمالي الدراسة: ${duration(s.totalMs || 0)}</span><br>
+          <span>عدد الجلسات: ${count}</span></div>
+          <button class="btn-del" type="button" data-action="delete" title="حذف المادة">✕</button></div>
+        <div class="subject-actions">
+          <button class="btn-xs ${selected ? 'active-subj' : 'primary-xs'}" type="button" data-action="select">${selected ? 'المادة المختارة ✓' : 'اختيار المادة وبدء التوقيت'}</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function syncSubjectsClocks() {}
+
+function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+function weekStart(d) {
+  const x = new Date(d);
+  const day = (x.getDay() + 6) % 7;
+  x.setDate(x.getDate() - day);
+  x.setHours(0, 0, 0, 0);
+  return x.getTime();
+}
+
+function total(p) {
+  const now = new Date();
+  const start = p === 'day' ? startOfDay(now) : p === 'week' ? weekStart(now) : new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  return data.sessions.filter(s => new Date(s.date).getTime() >= start).reduce((a, s) => a + (Number(s.duration) || 0), 0);
+}
+
+function renderLeaders() {
+  const own = total(period);
+  document.getElementById('myRank').textContent = total('week') ? '#1' : '—';
+  const label = period === 'day' ? 'اليوم' : period === 'week' ? 'هذا الأسبوع' : 'هذا الشهر';
+  document.getElementById('leaderPeriodLabel').textContent = 'ترتيب ' + label;
+  const items = [{ name: data.name + ' (أنت)', ms: own }];
+  document.getElementById('leaderList').innerHTML = items.map((x, i) =>
+    `<div class="rank"><div class="rank-num">${i + 1}</div><div class="rank-name">${escapeHtml(x.name)}</div><div class="rank-time">${duration(x.ms)}</div></div>`
+  ).join('');
+}
+
+function renderAll() {
+  const day = total('day'), week = total('week'), month = total('month');
+  document.getElementById('todayHours').textContent = duration(day);
+  const selectedSubject = data.subjects.find(s => s.id === data.selectedSubjectId);
+  document.getElementById('selectedSubjectHome').textContent = selectedSubject ? selectedSubject.name : 'لا توجد';
+  document.getElementById('sumDay').textContent = duration(day);
+  document.getElementById('sumWeek').textContent = duration(week);
+  document.getElementById('sumMonth').textContent = duration(month);
+  document.getElementById('sessionCount').textContent = data.sessions.length;
+  document.getElementById('weekHours').textContent = duration(week);
+  document.getElementById('welcomeName').textContent = data.name;
+  document.getElementById('topUser').textContent = '👤 ' + data.name;
+  document.getElementById('nameInput').value = data.name;
+  document.getElementById('studyTypeInput').value = data.studyType || '';
+
+  const list = document.getElementById('sessionList');
+  if (!data.sessions.length) {
+    list.className = 'empty';
+    list.textContent = 'ما عندك جلسات مسجلة بعد. ابدأ أول جلسة!';
+  } else {
+    list.className = '';
+    list.innerHTML = data.sessions.slice().reverse().slice(0, 12).map(s =>
+      `<div class="row" style="padding:12px 2px;border-bottom:1px solid var(--line)"><span class="muted">${escapeHtml(s.subjectName || 'جلسة عامة')} · ${new Date(s.date).toLocaleString('ar-IQ', { dateStyle: 'medium', timeStyle: 'short' })}</span><b>${duration(s.duration)}</b></div>`
+    ).join('');
+  }
+  renderLeaders();
+  renderSubjects();
+  syncTimer();
+}
+
+function saveProfile() {
+  const n = document.getElementById('nameInput').value.trim();
+  const studyType = document.getElementById('studyTypeInput').value;
+  if (n) data.name = n;
+  data.studyType = studyType;
+  save();
+  renderAll();
+  showToast('تم حفظ إعداداتك بنجاح.');
+}
+
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === el));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('startBtn').addEventListener('click', startTimer);
+document.getElementById('pauseBtn').addEventListener('click', pauseTimer);
+document.getElementById('finishBtn').addEventListener('click', finishTimer);
+document.getElementById('addSubjectBtn').addEventListener('click', addSubject);
+document.getElementById('newSubjectInput').addEventListener('keydown', e => { if (e.key === 'Enter') addSubject(); });
+document.getElementById('saveProfileBtn').addEventListener('click', saveProfile);
+
+document.querySelectorAll('.tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => showPage(tab.dataset.page, tab));
+});
+
+document.querySelectorAll('.segmented button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    period = btn.dataset.period;
+    document.querySelectorAll('.segmented button').forEach(b => b.classList.toggle('active', b === btn));
+    renderLeaders();
+  });
+});
+
+document.getElementById('subjectGrid').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const card = btn.closest('.subject');
+  if (!card) return;
+  const id = card.dataset.id;
+  const action = btn.dataset.action;
+  if (action === 'select') selectSubject(id);
+  else if (action === 'delete') deleteSubject(id);
+});
+
+document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('ar-IQ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+renderAll();
+save();
+setInterval(() => {
+  syncTimer();
+  syncSubjectsClocks();
+}, 500);
+</script>
+</body>
+</html>
