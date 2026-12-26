@@ -415,4 +415,4 @@ function syncTimer() {
   st.classList.toggle('running', data.running);
   document.getElementById('timerHint').textContent = data.running ? 'أحسنت، استمر بالتركيز.' : data.elapsed ? 'الجلسة متوقفة مؤقتاً.' : 'ابدأ جلسة جديدة وركّز على إنجازك.';
   const selected = data.subjects.find(s => s.id === data.selectedSubjectId);
-  document.getElementById('timerSubject').textContent = 'المادة: ' + (selected ? selected.name : 'لم يتم اختيار مادة
+  document.getElementById('timerSubject').textContent = 'المادة: ' + (selected ? selected.name : 'لم يتم اختيار مادة');
