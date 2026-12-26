@@ -402,10 +402,12 @@ async function finishTimer() {
     if (subject && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(subject.id)) {
       payload.subject_id = subject.id;
     }
-    const { error } = await sbClient.from('study_sessions').insert(payload);
+    const { data: savedSession, error } = await sbClient.from('study_sessions').insert(payload).select('id').single();
     if (error) showToast('حُفظت محلياً وتعذرت المزامنة: ' + error.message);
+    else if (savedSession) { sessionItem.cloudId = savedSession.id; saveLocal(); }
   }
 }
+
 
 function syncTimer() {
   const ms = currentElapsed();
@@ -416,3 +418,245 @@ function syncTimer() {
   document.getElementById('timerHint').textContent = data.running ? 'أحسنت، استمر بالتركيز.' : data.elapsed ? 'الجلسة متوقفة مؤقتاً.' : 'ابدأ جلسة جديدة وركّز على إنجازك.';
   const selected = data.subjects.find(s => s.id === data.selectedSubjectId);
   document.getElementById('timerSubject').textContent = 'المادة: ' + (selected ? selected.name : 'لم يتم اختيار مادة');
+  document.getElementById('startBtn').hidden = data.running;
+  document.getElementById('pauseBtn').hidden = !data.running;
+  document.getElementById('finishBtn').hidden = !data.running && !data.elapsed;
+  document.getElementById('startBtn').textContent = data.elapsed ? 'استئناف الدراسة' : 'ابدأ الدراسة';
+}
+
+function showPage(pageId, tabElement) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === pageId));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === pageId));
+  if (pageId === 'timerPage') renderStats();
+  if (pageId === 'subjectsPage') renderSubjects();
+  if (pageId === 'leaders') renderLeaders();
+  if (pageId === 'account') renderProfileFields();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function isToday(date) {
+  const d = new Date(date), n = new Date();
+  return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+}
+function startOfWeek(date = new Date()) {
+  const d = new Date(date); d.setHours(0,0,0,0);
+  const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); return d;
+}
+function inThisWeek(date) { return new Date(date) >= startOfWeek(); }
+function inThisMonth(date) {
+  const d = new Date(date), n = new Date();
+  return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth();
+}
+function sumSessions(filterFn) {
+  return data.sessions.reduce((sum, s) => sum + (filterFn(s.date) ? Number(s.duration) || 0 : 0), 0);
+}
+function renderStats() {
+  const day = sumSessions(isToday), week = sumSessions(inThisWeek), month = sumSessions(inThisMonth);
+  document.getElementById('todayHours').textContent = duration(day);
+  document.getElementById('weekHours').textContent = duration(week);
+  document.getElementById('sumDay').textContent = duration(day);
+  document.getElementById('sumWeek').textContent = duration(week);
+  document.getElementById('sumMonth').textContent = duration(month);
+  document.getElementById('sessionCount').textContent = data.sessions.length;
+  const selected = data.subjects.find(s => s.id === data.selectedSubjectId);
+  document.getElementById('selectedSubjectHome').textContent = selected ? selected.name : 'لا توجد';
+  document.getElementById('myRank').textContent = data.sessions.length ? '—' : '—';
+  const list = document.getElementById('sessionList');
+  const recent = [...data.sessions].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,8);
+  if (!recent.length) { list.className = 'empty'; list.textContent = 'ما عندك جلسات مسجلة بعد. ابدأ أول جلسة!'; }
+  else {
+    list.className = 'rank-list';
+    list.innerHTML = recent.map(s => `<div class="rank"><div class="rank-name"><strong>${escapeHtml(s.subjectName || 'جلسة دراسة')}</strong><div class="muted">${new Date(s.date).toLocaleString('ar-IQ')}</div></div><div class="rank-time">${escapeHtml(duration(s.duration || 0))}</div></div>`).join('');
+  }
+}
+
+function renderSubjects() {
+  const grid = document.getElementById('subjectGrid');
+  if (!data.subjects.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">ما أضفت أي مادة بعد. اكتب اسم مادة واضغط «إضافة مادة».</div>'; return; }
+  grid.innerHTML = data.subjects.map(s => `<div class="subject"><div class="subject-top"><div><b>${escapeHtml(s.name)}</b><span>${duration(s.totalMs)} دراسة · ${s.sessionCount} جلسة</span></div>${s.id === data.selectedSubjectId ? '<span style="color:var(--green)">✓ مختارة</span>' : ''}</div><div class="subject-actions"><button class="btn-xs ${s.id === data.selectedSubjectId ? 'active-subj' : 'primary-xs'}" type="button" data-select-subject="${escapeHtml(s.id)}">${s.id === data.selectedSubjectId ? 'المادة الحالية' : 'اختيار المادة'}</button><button class="btn-xs" type="button" data-study-subject="${escapeHtml(s.id)}">ابدأ التوقيت</button><button class="btn-del" type="button" data-delete-subject="${escapeHtml(s.id)}">حذف</button></div></div>`).join('');
+}
+
+function renderLeaders() {
+  const labels = { day: 'اليوم', week: 'الأسبوع', month: 'الشهر' };
+  document.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('active', b.dataset.period === period));
+  document.getElementById('leaderPeriodLabel').textContent = 'ترتيب ' + labels[period];
+  const filter = period === 'day' ? isToday : period === 'week' ? inThisWeek : inThisMonth;
+  const total = sumSessions(filter);
+  document.getElementById('leaderList').innerHTML = `<div class="rank"><div class="rank-num">👤</div><div class="rank-name">${escapeHtml(data.name || 'أنت')}</div><div class="rank-time">${duration(total)}</div></div><div class="muted">هذا عرض إنجاز حسابك فقط، وليس ترتيباً عاماً بين المستخدمين.</div>`;
+}
+
+function renderProfileFields() {
+  document.getElementById('nameInput').value = data.name === 'صديقي' ? '' : data.name;
+  document.getElementById('studyTypeInput').value = data.studyType || '';
+}
+function renderAll() {
+  document.getElementById('welcomeName').textContent = data.name || 'صديقي';
+  document.getElementById('topUser').textContent = '👤 ' + (data.name || 'طالب');
+  document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('ar-IQ', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  syncTimer(); renderStats(); renderSubjects(); renderLeaders();
+}
+function setSyncStatus(message, ok = true) {
+  const el = document.getElementById('syncStatus'); el.textContent = message;
+  el.style.borderColor = ok ? '#2c4968' : '#713b43';
+  el.style.color = ok ? '#b9d5f4' : '#ffb3b3';
+}
+function validUuid(value) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(value || '')); }
+
+async function addSubject() {
+  const input = document.getElementById('newSubjectInput');
+  const name = input.value.trim();
+  if (!name) { showToast('اكتب اسم المادة أولاً.'); input.focus(); return; }
+  if (data.subjects.some(s => s.name.toLowerCase() === name.toLowerCase())) { showToast('هذه المادة موجودة بالفعل.'); return; }
+  const item = { id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), name, totalMs:0, sessionCount:0, elapsed:0, running:false, startedAt:null };
+  if (sbClient && currentUser) {
+    const { data: inserted, error } = await sbClient.from('subjects').insert({ user_id: currentUser.id, name }).select('id,name').single();
+    if (!error && inserted) item.id = inserted.id;
+    else showToast('أضيفت محلياً، لكن تعذرت المزامنة: ' + error.message);
+  }
+  data.subjects.push(item); data.selectedSubjectId = item.id; saveLocal(); input.value = ''; renderAll(); showToast('تمت إضافة المادة.');
+}
+
+async function deleteSubject(id) {
+  const subject = data.subjects.find(s => s.id === id); if (!subject) return;
+  if (!confirm('تحذف مادة «' + subject.name + '»؟')) return;
+  if (sbClient && currentUser && validUuid(id)) {
+    const { error } = await sbClient.from('subjects').delete().eq('id', id).eq('user_id', currentUser.id);
+    if (error) { showToast('تعذر حذف المادة من السحابة: ' + error.message); return; }
+  }
+  data.subjects = data.subjects.filter(s => s.id !== id);
+  if (data.selectedSubjectId === id) data.selectedSubjectId = null;
+  saveLocal(); renderAll(); showToast('تم حذف المادة.');
+}
+
+async function saveProfile() {
+  const name = document.getElementById('nameInput').value.trim();
+  const studyType = document.getElementById('studyTypeInput').value;
+  if (!name) { showToast('اكتب اسمك أولاً.'); return; }
+  data.name = name; data.studyType = studyType; saveLocal(); renderAll();
+  if (sbClient && currentUser) {
+    const { error } = await sbClient.from('profiles').upsert({ id: currentUser.id, display_name: name, study_type: studyType }, { onConflict:'id' });
+    if (error) { showToast('حُفظت البيانات محلياً وتعذرت المزامنة: ' + error.message); return; }
+  }
+  showToast('تم حفظ بياناتك بنجاح.');
+}
+
+async function loadCloudData() {
+  if (!sbClient || !currentUser) return;
+  setSyncStatus('جاري المزامنة…');
+  try {
+    const [profileRes, subjectsRes, sessionsRes] = await Promise.all([
+      sbClient.from('profiles').select('display_name,study_type').eq('id', currentUser.id).maybeSingle(),
+      sbClient.from('subjects').select('id,name').eq('user_id', currentUser.id).order('name'),
+      sbClient.from('study_sessions').select('id,user_id,subject_id,duration_ms,created_at').eq('user_id', currentUser.id).order('created_at', { ascending:false }).limit(500)
+    ]);
+    if (profileRes.error) throw profileRes.error;
+    if (subjectsRes.error) throw subjectsRes.error;
+    if (sessionsRes.error) throw sessionsRes.error;
+    if (profileRes.data) {
+      data.name = profileRes.data.display_name || data.name;
+      data.studyType = profileRes.data.study_type || data.studyType;
+    }
+    if (subjectsRes.data) {
+      const localById = new Map(data.subjects.map(s => [s.id, s]));
+      const cloudSubjects = subjectsRes.data.map(s => {
+        const old = localById.get(s.id);
+        return { id:s.id, name:s.name, totalMs:old?.totalMs || 0, sessionCount:old?.sessionCount || 0, elapsed:0, running:false, startedAt:null };
+      });
+      const localOnly = data.subjects.filter(s => !validUuid(s.id));
+      data.subjects = [...cloudSubjects, ...localOnly];
+    }
+    if (sessionsRes.data) {
+      const cloudSessions = sessionsRes.data.map(s => {
+        const subject = data.subjects.find(x => x.id === s.subject_id);
+        return { date:s.created_at, duration:Number(s.duration_ms) || 0, subjectId:s.subject_id, subjectName:subject?.name || 'جلسة دراسة', cloudId:s.id };
+      });
+      const cloudIds = new Set(cloudSessions.map(s => String(s.cloudId)));
+      const localOnly = data.sessions.filter(s => !s.cloudId);
+      data.sessions = [...cloudSessions, ...localOnly].slice(0,700);
+      data.subjects.forEach(sub => {
+        const related = cloudSessions.filter(s => s.subjectId === sub.id);
+        if (related.length) { sub.totalMs = related.reduce((a,s) => a + s.duration, 0); sub.sessionCount = related.length; }
+      });
+    }
+    if (!data.subjects.some(s => s.id === data.selectedSubjectId)) data.selectedSubjectId = data.subjects[0]?.id || null;
+    saveLocal(); renderAll(); renderProfileFields(); setSyncStatus('متصل ومتزامن');
+  } catch (error) {
+    setSyncStatus('تعذرت المزامنة', false); showToast('خطأ في تحميل بيانات الحساب: ' + (error.message || error));
+  }
+}
+
+async function handleAuth(mode) {
+  if (!sbClient) { showToast('اتصال Supabase غير جاهز. تحقق من رابط المشروع والمفتاح.'); return; }
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  if (!email || !password) { showToast('أدخل البريد الإلكتروني وكلمة المرور.'); return; }
+  if (password.length < 6) { showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل.'); return; }
+  const button = document.getElementById(mode === 'login' ? 'loginBtn' : 'signupBtn');
+  button.disabled = true; const oldText = button.textContent; button.textContent = 'يرجى الانتظار…';
+  try {
+    const result = mode === 'login'
+      ? await sbClient.auth.signInWithPassword({ email, password })
+      : await sbClient.auth.signUp({ email, password });
+    if (result.error) throw result.error;
+    if (result.data.session) {
+      currentUser = result.data.user; updateAuthUI(); await loadCloudData(); showToast(mode === 'login' ? 'تم تسجيل الدخول بنجاح.' : 'تم إنشاء الحساب بنجاح.');
+    } else {
+      showToast('تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. أكّد الحساب ثم سجّل الدخول.');
+    }
+  } catch (error) { showToast('تعذر إكمال العملية: ' + (error.message || error)); }
+  finally { button.disabled = false; button.textContent = oldText; }
+}
+
+function updateAuthUI() {
+  const signed = !!currentUser;
+  document.getElementById('authSection').style.display = signed ? 'none' : 'grid';
+  document.getElementById('signedInInfo').style.display = signed ? 'block' : 'none';
+  document.getElementById('authUserEmail').textContent = signed ? currentUser.email : '';
+  document.getElementById('logoutBtn').hidden = !signed;
+  setSyncStatus(signed ? 'حساب متصل' : 'وضع محلي', true);
+}
+async function logout() {
+  if (sbClient && currentUser) {
+    const { error } = await sbClient.auth.signOut();
+    if (error) { showToast('تعذر تسجيل الخروج: ' + error.message); return; }
+  }
+  currentUser = null; updateAuthUI(); showToast('تم تسجيل الخروج. بيانات هذا الجهاز محفوظة محلياً.');
+}
+
+// ربط جميع الأزرار والقوائم بعد تحميل عناصر الصفحة.
+document.querySelectorAll('.tab[data-page]').forEach(tab => tab.addEventListener('click', () => showPage(tab.dataset.page, tab)));
+document.getElementById('startBtn').addEventListener('click', startTimer);
+document.getElementById('pauseBtn').addEventListener('click', pauseTimer);
+document.getElementById('finishBtn').addEventListener('click', finishTimer);
+document.getElementById('addSubjectBtn').addEventListener('click', addSubject);
+document.getElementById('newSubjectInput').addEventListener('keydown', e => { if (e.key === 'Enter') addSubject(); });
+document.getElementById('subjectGrid').addEventListener('click', e => {
+  const select = e.target.closest('[data-select-subject]');
+  const study = e.target.closest('[data-study-subject]');
+  const del = e.target.closest('[data-delete-subject]');
+  if (select) { data.selectedSubjectId = select.dataset.selectSubject; saveLocal(); renderAll(); showToast('تم اختيار المادة.'); }
+  if (study) { data.selectedSubjectId = study.dataset.studySubject; saveLocal(); renderAll(); showPage('timerPage'); }
+  if (del) deleteSubject(del.dataset.deleteSubject);
+});
+document.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => { period = b.dataset.period; renderLeaders(); }));
+document.getElementById('saveProfileBtn').addEventListener('click', saveProfile);
+document.getElementById('loginBtn').addEventListener('click', () => handleAuth('login'));
+document.getElementById('signupBtn').addEventListener('click', () => handleAuth('signup'));
+document.getElementById('logoutBtn').addEventListener('click', logout);
+document.getElementById('authPassword').addEventListener('keydown', e => { if (e.key === 'Enter') handleAuth('login'); });
+
+renderAll(); renderProfileFields(); updateAuthUI();
+setInterval(() => { if (data.running) syncTimer(); }, 1000);
+if (sbClient) {
+  sbClient.auth.getSession().then(({ data: sessionData, error }) => {
+    if (error) { setSyncStatus('وضع محلي', false); return; }
+    if (sessionData.session?.user) {
+      currentUser = sessionData.session.user; updateAuthUI(); loadCloudData();
+    }
+  }).catch(() => setSyncStatus('وضع محلي', false));
+} else {
+  setSyncStatus('وضع محلي - تحقق من الاتصال', false);
+}
+</script>
+</body>
+</html>
