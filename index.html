@@ -124,7 +124,7 @@ button{cursor:pointer}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:720px){
   .shell{padding:16px 13px 100px}.grid{grid-template-columns:1fr}.timer-card{grid-row:auto;min-height:280px}
-  .welcome h2{font-size:23px}.tab{padding:9px 10px;font-size:11px;gap:5px}.tab .ico{font-size:16px}
+  .welcome h2{font-size:23px}.tab{padding:8px 7px;font-size:10px;gap:4px}.tab .ico{font-size:16px}
   .subject-grid{grid-template-columns:1fr}.card{padding:17px}.add-subject-row{flex-direction:column}
 }
 </style>
@@ -233,6 +233,18 @@ button{cursor:pointer}
       </div>
     </section>
 
+    <section class="page" id="friendsPage">
+      <div class="section-title"><h2>الأصدقاء</h2></div>
+      <div class="card">
+        <h3>ابحث عن طالب</h3>
+        <div class="add-subject-row"><input id="friendSearchInput" maxlength="24" placeholder="اكتب اسم المستخدم"><button class="btn primary" id="friendSearchBtn" type="button">بحث</button></div>
+        <div id="friendSearchResults" class="empty">ابحث باسم المستخدم لإضافة زملائك.</div>
+      </div>
+      <div class="card" style="margin-top:15px"><h3>طلبات الصداقة الواردة</h3><div id="friendRequests" class="empty">لا توجد طلبات حالياً.</div></div>
+      <div class="card" style="margin-top:15px"><h3>أصدقائي</h3><div id="friendList" class="empty">سجّل الدخول لعرض أصدقائك.</div></div>
+      <div class="notice">حالة الاتصال والدراسة تتحدث تلقائياً. لا تشارك المادة إلا إذا فعّلت خيار المشاركة من صفحة حسابي.</div>
+    </section>
+
     <section class="page" id="account">
       <div class="section-title"><h2>حسابي</h2></div>
       <div class="card">
@@ -254,6 +266,15 @@ button{cursor:pointer}
           <input id="nameInput" maxlength="24" placeholder="اكتب اسمك">
         </div>
         <div class="field">
+          <label for="usernameInput">اسم المستخدم (لإضافتك كصديق)</label>
+          <input id="usernameInput" maxlength="24" placeholder="مثال: muslim_22" autocomplete="off">
+          <small class="muted">استخدم حروفاً إنجليزية وأرقاماً وشرطة سفلية فقط.</small>
+        </div>
+        <div class="field" style="display:flex;align-items:center;gap:10px">
+          <input id="shareSubjectInput" type="checkbox" style="width:auto;transform:scale(1.2)">
+          <label for="shareSubjectInput">السماح للأصدقاء برؤية المادة التي أدرسها</label>
+        </div>
+        <div class="field">
           <label for="studyTypeInput">نوع الدراسة</label>
           <select id="studyTypeInput">
             <option value="">اختر نوع دراستك</option>
@@ -272,6 +293,7 @@ button{cursor:pointer}
   <button class="tab" type="button" data-page="timerPage"><span class="ico">◷</span>توقيتي</button>
   <button class="tab" type="button" data-page="leaders"><span class="ico">♛</span>المتصدرون</button>
   <button class="tab" type="button" data-page="subjectsPage"><span class="ico">▤</span>موادي</button>
+  <button class="tab" type="button" data-page="friendsPage"><span class="ico">♧</span>الأصدقاء</button>
   <button class="tab" type="button" data-page="account"><span class="ico">♙</span>حسابي</button>
 </nav>
 
@@ -289,6 +311,9 @@ const KEY = 'rafiq_v1_data';
 let period = 'day';
 let toastTimer = null;
 let currentUser = null;
+let currentUsername = '';
+let presenceChannel = null;
+let presenceHeartbeat = null;
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({
@@ -369,13 +394,13 @@ function startTimer() {
     return;
   }
   data.running = true; data.startedAt = Date.now();
-  saveLocal(); syncTimer();
+  saveLocal(); syncTimer(); updatePresence();
 }
 
 function pauseTimer() {
   if (!data.running) return;
   data.elapsed = currentElapsed(); data.running = false; data.startedAt = null;
-  saveLocal(); syncTimer();
+  saveLocal(); syncTimer(); updatePresence();
 }
 
 async function finishTimer() {
@@ -394,11 +419,11 @@ async function finishTimer() {
     subject.sessionCount = (subject.sessionCount || 0) + 1;
   }
   data.elapsed = 0; data.running = false; data.startedAt = null;
-  saveLocal(); renderAll();
+  saveLocal(); renderAll(); updatePresence();
   showToast('تم حفظ جلسة الدراسة بنجاح.');
 
   if (sbClient && currentUser) {
-    const payload = { user_id: currentUser.id, duration_ms: ms, created_at: sessionItem.date };
+    const payload = { user_id: currentUser.id, duration_seconds: Math.max(1, Math.round(ms / 1000)), started_at: sessionItem.date };
     if (subject && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(subject.id)) {
       payload.subject_id = subject.id;
     }
@@ -431,6 +456,7 @@ function showPage(pageId, tabElement) {
   if (pageId === 'subjectsPage') renderSubjects();
   if (pageId === 'leaders') renderLeaders();
   if (pageId === 'account') renderProfileFields();
+  if (pageId === 'friendsPage') refreshFriends();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -476,18 +502,35 @@ function renderSubjects() {
   grid.innerHTML = data.subjects.map(s => `<div class="subject"><div class="subject-top"><div><b>${escapeHtml(s.name)}</b><span>${duration(s.totalMs)} دراسة · ${s.sessionCount} جلسة</span></div>${s.id === data.selectedSubjectId ? '<span style="color:var(--green)">✓ مختارة</span>' : ''}</div><div class="subject-actions"><button class="btn-xs ${s.id === data.selectedSubjectId ? 'active-subj' : 'primary-xs'}" type="button" data-select-subject="${escapeHtml(s.id)}">${s.id === data.selectedSubjectId ? 'المادة الحالية' : 'اختيار المادة'}</button><button class="btn-xs" type="button" data-study-subject="${escapeHtml(s.id)}">ابدأ التوقيت</button><button class="btn-del" type="button" data-delete-subject="${escapeHtml(s.id)}">حذف</button></div></div>`).join('');
 }
 
-function renderLeaders() {
+async function renderLeaders() {
   const labels = { day: 'اليوم', week: 'الأسبوع', month: 'الشهر' };
   document.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('active', b.dataset.period === period));
   document.getElementById('leaderPeriodLabel').textContent = 'ترتيب ' + labels[period];
+  const list = document.getElementById('leaderList');
+  if (sbClient && currentUser) {
+    list.innerHTML = '<div class="empty">جاري تحميل ترتيب الأصدقاء…</div>';
+    const { data: rows, error } = await sbClient.rpc('get_friend_leaderboard', { p_period:period });
+    if (!error && Array.isArray(rows)) {
+      list.innerHTML = rows.length ? rows.map((r,i) => {
+        const name = r.display_name || r.username || (r.user_id === currentUser.id ? data.name : 'طالب');
+        const ms = Number(r.total_ms ?? r.study_ms ?? r.duration_ms ?? 0);
+        const rank = r.rank_position || r.rank || (i+1);
+        return `<div class="rank"><div class="rank-num">${rank}</div><div class="rank-name">${escapeHtml(name)}${r.user_id === currentUser.id ? ' (أنت)' : ''}</div><div class="rank-time">${duration(ms)}</div></div>`;
+      }).join('') : '<div class="empty">ابدأ بإضافة أصدقائك لتظهر المنافسة هنا.</div>';
+      return;
+    }
+    list.innerHTML = `<div class="empty">تعذر تحميل الترتيب: ${escapeHtml(error?.message || 'استجابة غير متوقعة')}</div>`;
+    return;
+  }
   const filter = period === 'day' ? isToday : period === 'week' ? inThisWeek : inThisMonth;
-  const total = sumSessions(filter);
-  document.getElementById('leaderList').innerHTML = `<div class="rank"><div class="rank-num">👤</div><div class="rank-name">${escapeHtml(data.name || 'أنت')}</div><div class="rank-time">${duration(total)}</div></div><div class="muted">هذا عرض إنجاز حسابك فقط، وليس ترتيباً عاماً بين المستخدمين.</div>`;
+  list.innerHTML = `<div class="rank"><div class="rank-num">👤</div><div class="rank-name">${escapeHtml(data.name || 'أنت')}</div><div class="rank-time">${duration(sumSessions(filter))}</div></div><div class="muted">سجّل الدخول لعرض ترتيبك مع الأصدقاء.</div>`;
 }
 
 function renderProfileFields() {
   document.getElementById('nameInput').value = data.name === 'صديقي' ? '' : data.name;
   document.getElementById('studyTypeInput').value = data.studyType || '';
+  document.getElementById('usernameInput').value = currentUsername || '';
+  document.getElementById('shareSubjectInput').checked = !!data.shareSubject;
 }
 function renderAll() {
   document.getElementById('welcomeName').textContent = data.name || 'صديقي';
@@ -531,12 +574,19 @@ async function deleteSubject(id) {
 async function saveProfile() {
   const name = document.getElementById('nameInput').value.trim();
   const studyType = document.getElementById('studyTypeInput').value;
+  const username = document.getElementById('usernameInput').value.trim().toLowerCase();
+  const shareSubject = document.getElementById('shareSubjectInput').checked;
+  if (username && !/^[a-z0-9_]{3,24}$/.test(username)) { showToast('اسم المستخدم: 3-24 حرفاً إنجليزياً أو رقماً أو _.'); return; }
   if (!name) { showToast('اكتب اسمك أولاً.'); return; }
-  data.name = name; data.studyType = studyType; saveLocal(); renderAll();
+  data.name = name; data.studyType = studyType; data.shareSubject = shareSubject; saveLocal(); renderAll();
   if (sbClient && currentUser) {
-    const { error } = await sbClient.from('profiles').upsert({ id: currentUser.id, display_name: name, study_type: studyType }, { onConflict:'id' });
-    if (error) { showToast('حُفظت البيانات محلياً وتعذرت المزامنة: ' + error.message); return; }
+    const profilePayload = { id: currentUser.id, display_name: name, study_type: studyType };
+    if (username) profilePayload.username = username;
+    const { error } = await sbClient.from('profiles').upsert(profilePayload, { onConflict:'id' });
+    if (error) { showToast('تعذر حفظ الملف الشخصي: ' + error.message); return; }
+    currentUsername = username;
   }
+  if (sbClient && currentUser) await updatePresence();
   showToast('تم حفظ بياناتك بنجاح.');
 }
 
@@ -545,9 +595,9 @@ async function loadCloudData() {
   setSyncStatus('جاري المزامنة…');
   try {
     const [profileRes, subjectsRes, sessionsRes] = await Promise.all([
-      sbClient.from('profiles').select('display_name,study_type').eq('id', currentUser.id).maybeSingle(),
+      sbClient.from('profiles').select('display_name,study_type,username').eq('id', currentUser.id).maybeSingle(),
       sbClient.from('subjects').select('id,name').eq('user_id', currentUser.id).order('name'),
-      sbClient.from('study_sessions').select('id,user_id,subject_id,duration_ms,created_at').eq('user_id', currentUser.id).order('created_at', { ascending:false }).limit(500)
+      sbClient.from('study_sessions').select('id,user_id,subject_id,duration_seconds,started_at').eq('user_id', currentUser.id).order('started_at', { ascending:false }).limit(500)
     ]);
     if (profileRes.error) throw profileRes.error;
     if (subjectsRes.error) throw subjectsRes.error;
@@ -555,6 +605,7 @@ async function loadCloudData() {
     if (profileRes.data) {
       data.name = profileRes.data.display_name || data.name;
       data.studyType = profileRes.data.study_type || data.studyType;
+      currentUsername = profileRes.data.username || '';
     }
     if (subjectsRes.data) {
       const localById = new Map(data.subjects.map(s => [s.id, s]));
@@ -568,7 +619,7 @@ async function loadCloudData() {
     if (sessionsRes.data) {
       const cloudSessions = sessionsRes.data.map(s => {
         const subject = data.subjects.find(x => x.id === s.subject_id);
-        return { date:s.created_at, duration:Number(s.duration_ms) || 0, subjectId:s.subject_id, subjectName:subject?.name || 'جلسة دراسة', cloudId:s.id };
+        return { date:s.started_at, duration:(Number(s.duration_seconds) || 0) * 1000, subjectId:s.subject_id, subjectName:subject?.name || 'جلسة دراسة', cloudId:s.id };
       });
       const cloudIds = new Set(cloudSessions.map(s => String(s.cloudId)));
       const localOnly = data.sessions.filter(s => !s.cloudId);
@@ -579,7 +630,7 @@ async function loadCloudData() {
       });
     }
     if (!data.subjects.some(s => s.id === data.selectedSubjectId)) data.selectedSubjectId = data.subjects[0]?.id || null;
-    saveLocal(); renderAll(); renderProfileFields(); setSyncStatus('متصل ومتزامن');
+    saveLocal(); renderAll(); renderProfileFields(); setSyncStatus('متصل ومتزامن'); await updatePresence(); startPresenceHeartbeat();
   } catch (error) {
     setSyncStatus('تعذرت المزامنة', false); showToast('خطأ في تحميل بيانات الحساب: ' + (error.message || error));
   }
@@ -620,7 +671,78 @@ async function logout() {
     const { error } = await sbClient.auth.signOut();
     if (error) { showToast('تعذر تسجيل الخروج: ' + error.message); return; }
   }
-  currentUser = null; updateAuthUI(); showToast('تم تسجيل الخروج. بيانات هذا الجهاز محفوظة محلياً.');
+  stopPresenceHeartbeat();
+  currentUser = null; currentUsername = ''; updateAuthUI(); showToast('تم تسجيل الخروج. بيانات هذا الجهاز محفوظة محلياً.');
+}
+
+async function updatePresence() {
+  if (!sbClient || !currentUser) return;
+  const subject = data.subjects.find(x => x.id === data.selectedSubjectId);
+  const { error } = await sbClient.from('study_presence').upsert({
+    user_id: currentUser.id, is_studying: !!data.running,
+    subject_name: subject?.name || null, share_subject: !!data.shareSubject,
+    last_seen: new Date().toISOString()
+  }, { onConflict:'user_id' });
+  if (error) console.warn('presence:', error.message);
+}
+function startPresenceHeartbeat() {
+  stopPresenceHeartbeat();
+  presenceHeartbeat = setInterval(() => { updatePresence(); }, 30000);
+}
+function stopPresenceHeartbeat() {
+  if (presenceHeartbeat) clearInterval(presenceHeartbeat);
+  presenceHeartbeat = null;
+}
+async function refreshFriends() {
+  const searchBox = document.getElementById('friendSearchResults');
+  if (!currentUser) {
+    document.getElementById('friendList').textContent = 'سجّل الدخول لعرض أصدقائك.';
+    document.getElementById('friendRequests').textContent = 'سجّل الدخول لعرض الطلبات.';
+    searchBox.textContent = 'سجّل الدخول أولاً للبحث عن الطلاب.';
+    return;
+  }
+  try {
+    const [friendsRes, requestsRes] = await Promise.all([
+      sbClient.rpc('get_friend_list'), sbClient.rpc('get_friend_requests')
+    ]);
+    if (friendsRes.error) throw friendsRes.error;
+    if (requestsRes.error) throw requestsRes.error;
+    const friends = Array.isArray(friendsRes.data) ? friendsRes.data : [];
+    const requests = Array.isArray(requestsRes.data) ? requestsRes.data : [];
+    document.getElementById('friendList').innerHTML = friends.length ? friends.map(f => {
+      const name = f.display_name || f.username || 'طالب';
+      const online = f.is_online === true || f.online === true || (f.last_seen && Date.now()-new Date(f.last_seen).getTime()<90000);
+      const studying = f.is_studying === true;
+      const subject = f.share_subject && f.subject_name ? ' · يدرس: '+escapeHtml(f.subject_name) : '';
+      return `<div class="rank"><div class="rank-num">${online?'🟢':'⚪'}</div><div class="rank-name"><strong>${escapeHtml(name)}</strong><div class="muted">${studying?'يدرس الآن':'غير متصل حالياً'}${subject}</div></div></div>`;
+    }).join('') : '<div class="empty">ما عندك أصدقاء بعد. ابحث عن زملائك.</div>';
+    document.getElementById('friendRequests').innerHTML = requests.length ? requests.map(r => `<div class="rank"><div class="rank-name"><strong>${escapeHtml(r.display_name || r.username || 'طالب')}</strong><div class="muted">@${escapeHtml(r.username || '')}</div></div><button class="btn-xs primary-xs" data-friend-accept="${escapeHtml(r.request_id || r.id)}">قبول</button><button class="btn-xs" data-friend-reject="${escapeHtml(r.request_id || r.id)}">رفض</button></div>`).join('') : '<div class="empty">لا توجد طلبات واردة.</div>';
+  } catch (e) {
+    document.getElementById('friendList').textContent = 'تعذر تحميل الأصدقاء: ' + e.message;
+    document.getElementById('friendRequests').textContent = 'تعذر تحميل الطلبات: ' + e.message;
+  }
+}
+async function searchStudents() {
+  const q = document.getElementById('friendSearchInput').value.trim().toLowerCase();
+  const out = document.getElementById('friendSearchResults');
+  if (!currentUser) { out.textContent = 'سجّل الدخول أولاً.'; return; }
+  if (!/^[a-z0-9_]{3,24}$/.test(q)) { out.textContent = 'اكتب اسم مستخدم صحيحاً (3 أحرف على الأقل).'; return; }
+  out.textContent = 'جاري البحث…';
+  const { data: rows, error } = await sbClient.rpc('search_students', { p_username:q });
+  if (error) { out.textContent = 'تعذر البحث: ' + error.message; return; }
+  const results = Array.isArray(rows) ? rows : [];
+  out.innerHTML = results.length ? results.map(x => `<div class="rank"><div class="rank-name"><strong>${escapeHtml(x.display_name || x.username)}</strong><div class="muted">@${escapeHtml(x.username)}</div></div><button class="btn-xs primary-xs" data-friend-add="${escapeHtml(x.user_id || x.id)}">إضافة صديق</button></div>`).join('') : '<div class="empty">ما لقينا طالب بهذا الاسم.</div>';
+}
+async function sendFriendRequest(userId) {
+  if (!validUuid(userId) || !currentUser) return;
+  const { error } = await sbClient.from('friendships').insert({ requester_id:currentUser.id, addressee_id:userId, status:'pending' });
+  if (error) showToast('تعذر إرسال الطلب: ' + error.message);
+  else { showToast('تم إرسال طلب الصداقة.'); searchStudents(); }
+}
+async function respondFriendRequest(requestId, accept) {
+  const { error } = await sbClient.from('friendships').update({ status:accept?'accepted':'rejected' }).eq('id',requestId).eq('addressee_id',currentUser.id);
+  if (error) showToast('تعذر تحديث الطلب: ' + error.message);
+  else { showToast(accept?'تم قبول طلب الصداقة.':'تم رفض الطلب.'); refreshFriends(); }
 }
 
 // ربط جميع الأزرار والقوائم بعد تحميل عناصر الصفحة.
@@ -643,6 +765,10 @@ document.getElementById('saveProfileBtn').addEventListener('click', saveProfile)
 document.getElementById('loginBtn').addEventListener('click', () => handleAuth('login'));
 document.getElementById('signupBtn').addEventListener('click', () => handleAuth('signup'));
 document.getElementById('logoutBtn').addEventListener('click', logout);
+document.getElementById('friendSearchBtn').addEventListener('click', searchStudents);
+document.getElementById('friendSearchInput').addEventListener('keydown', e => { if (e.key === 'Enter') searchStudents(); });
+document.getElementById('friendSearchResults').addEventListener('click', e => { const b=e.target.closest('[data-friend-add]'); if (b) sendFriendRequest(b.dataset.friendAdd); });
+document.getElementById('friendRequests').addEventListener('click', e => { const a=e.target.closest('[data-friend-accept]'); const r=e.target.closest('[data-friend-reject]'); if (a) respondFriendRequest(a.dataset.friendAccept,true); if (r) respondFriendRequest(r.dataset.friendReject,false); });
 document.getElementById('authPassword').addEventListener('keydown', e => { if (e.key === 'Enter') handleAuth('login'); });
 
 renderAll(); renderProfileFields(); updateAuthUI();
