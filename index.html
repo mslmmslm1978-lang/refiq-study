@@ -384,6 +384,59 @@ body[data-theme="light"] .tab.active{background:#dceaff;color:#174d98}
 @media(max-width:720px){.avatar-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.friend-grid,.friend-request-list{grid-template-columns:1fr}.subject-cover{height:155px}.friend-search-row{align-items:stretch}.friend-search-row .btn{padding-inline:15px}}
 @media(max-width:390px){.friend-card{padding:9px;gap:8px}.friend-avatar{width:40px;height:40px;border-radius:12px}.friend-card-actions .btn-xs{font-size:8px;padding:5px 6px}}
 
+
+/* ===== Study systems, practical subjects workspace, refreshed friends ===== */
+.mode-selector{margin:0 0 18px;padding:22px;background:linear-gradient(135deg,var(--surface-a),var(--surface-b));}
+.mode-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}
+.mode-eyebrow{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:.4px}
+.mode-heading h3{margin:3px 0 2px;font-size:18px}.mode-heading p{margin:0;color:var(--muted);font-size:11px}
+.mode-heading-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--accent-soft);color:var(--blue);font-size:25px}
+.study-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.study-mode-card{min-width:0;text-align:right;display:grid;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--edge);background:var(--surface-b);color:var(--text);transition:.18s ease;position:relative;overflow:hidden}
+.study-mode-card:hover{transform:translateY(-2px);border-color:var(--blue)}
+.study-mode-card.active{border-color:var(--blue);background:linear-gradient(145deg,var(--accent-soft),var(--surface-b));box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 15%,transparent),0 10px 25px color-mix(in srgb,var(--blue2) 12%,transparent)}
+.study-mode-card.active:after{content:'✓';position:absolute;left:10px;top:9px;color:var(--blue);font-weight:900}
+.mode-card-icon{font-size:23px}.study-mode-card b{font-size:13px}.study-mode-card strong{font-size:10px;color:var(--blue)}.study-mode-card small{font-size:10px;color:var(--muted);line-height:1.7}
+.mode-selected-note{margin-top:12px;padding:10px 13px;border-radius:12px;background:var(--surface-d);border:1px solid var(--edge);color:var(--muted);font-size:11px;line-height:1.8}
+.timer-mode-chip{width:max-content;max-width:100%;margin:12px auto 0;padding:5px 11px;border-radius:30px;background:var(--accent-soft);color:var(--blue);font-size:10px;font-weight:800}
+.timer-card.break-mode{background:radial-gradient(ellipse at 50% 44%,rgba(70,198,154,.15),transparent 52%),linear-gradient(150deg,var(--surface-c),var(--surface-a) 72%)}
+.subjects-tool-intro{display:flex;align-items:center;gap:13px;margin:0 0 14px;padding:16px 18px;border:1px solid var(--edge);border-radius:17px;background:linear-gradient(115deg,var(--accent-soft),var(--surface-b))}
+.subjects-tool-icon{width:43px;height:43px;flex:none;border-radius:14px;background:var(--surface-c);display:grid;place-items:center;color:var(--blue);font-size:23px}
+.subjects-tool-intro b{font-size:13px}.subjects-tool-intro p{margin:3px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
+.subject-cover-tools{position:absolute;z-index:3;top:9px;left:9px;display:flex;gap:5px}
+.subject-cover-action{border:1px solid #ffffff55;background:#07111dcc;color:#fff;border-radius:9px;padding:6px 9px;font-size:9px;backdrop-filter:blur(8px)}
+.subject-tools{border-top:1px solid var(--edge);padding-top:10px;margin-top:2px}
+.subject-tools summary{cursor:pointer;list-style:none;color:var(--blue);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.subject-tools summary::-webkit-details-marker{display:none}.subject-tools summary:after{content:'＋';font-size:16px}.subject-tools[open] summary:after{content:'−'}
+.subject-tools-body{display:grid;gap:10px;padding-top:12px}
+.subject-note{width:100%;min-height:76px;resize:vertical;background:var(--surface-d);border:1px solid var(--edge);border-radius:11px;padding:10px;color:var(--text);font:inherit;font-size:11px;outline:none}
+.subject-task-row{display:flex;gap:6px}.subject-task-row input{min-width:0;flex:1;background:var(--surface-d);border:1px solid var(--edge);border-radius:10px;padding:9px;color:var(--text);font:inherit;font-size:10px}
+.subject-task-row button{border:0;border-radius:10px;padding:7px 11px;background:var(--blue2);color:white;font-size:10px;font-weight:800}
+.subject-task-list{display:grid;gap:6px}.subject-task{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:var(--surface-d);font-size:10px}.subject-task input{accent-color:var(--blue)}.subject-task span{flex:1;overflow-wrap:anywhere}.subject-task.done span{text-decoration:line-through;color:var(--muted)}.subject-task-del{border:0;background:transparent;color:var(--red);font-size:14px}
+.subject-task-progress{color:var(--muted);font-size:9px}
+.friend-grid{grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:13px}
+.friend-card{display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-rows:auto auto;gap:10px 12px;align-items:center;padding:15px;border-radius:19px;background:linear-gradient(145deg,var(--surface-a),var(--surface-b));position:relative;overflow:hidden;min-height:132px}
+.friend-card:before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--blue),transparent);opacity:.7}
+.friend-card-top{display:flex;align-items:center;justify-content:center;position:relative}
+.friend-card .friend-avatar{width:54px;height:54px;border-radius:17px;box-shadow:0 7px 18px #0002}
+.friend-card-info{display:grid;gap:3px;min-width:0}.friend-card-info strong{font-size:13px}.friend-card-info small{font-size:10px}
+.friend-card-info .friend-study-type{color:var(--blue);font-size:10px;font-weight:700}
+.friend-card-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding-top:9px}
+.friend-card-footer .friend-status{margin:0;font-size:10px}.friend-card-footer .btn-xs{padding:7px 12px;font-size:10px;border-radius:10px}
+.friend-card .friend-status{width:max-content;padding:4px 8px;border-radius:30px;background:var(--surface-c)}
+.friend-card .friend-status.studying{background:rgba(87,157,255,.12)}.friend-card .friend-status.online{background:rgba(53,201,139,.11)}
+@media(max-width:900px){.study-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.study-mode-grid{grid-template-columns:1fr 1fr;gap:7px}.study-mode-card{padding:11px}.study-mode-card small{font-size:9px}.mode-selector{padding:15px}.friend-grid{grid-template-columns:1fr}}
+
+
+/* ===== Practical study planner ===== */
+.planner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+.planner-card{min-width:0}.planner-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.planner-heading h3{margin:0 0 3px}.planner-heading p{margin:0;color:var(--muted);font-size:10px}.planner-heading>span{width:39px;height:39px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;font-size:19px}
+.planner-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.planner-form input,.planner-form select,.planner-form textarea{min-width:0;width:100%;background:var(--surface-d);border:1px solid var(--edge);border-radius:10px;padding:10px;color:var(--text);font:inherit;font-size:10px;outline:none}.planner-form textarea{grid-column:1/-1;min-height:65px;resize:vertical}.planner-form button{grid-column:1/-1}
+.planner-list{display:grid;gap:8px;max-height:320px;overflow:auto}.exam-item,.flashcard-item{border:1px solid var(--edge);background:var(--surface-b);border-radius:12px;padding:11px}.exam-item{display:flex;align-items:center;gap:10px}.exam-count{width:47px;height:47px;flex:none;border-radius:12px;background:var(--accent-soft);color:var(--blue);display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px}.exam-count small{display:block;font-size:8px}.exam-copy{flex:1;min-width:0}.exam-copy b{display:block;font-size:11px}.exam-copy small{display:block;color:var(--muted);font-size:9px}.planner-delete{border:0;background:transparent;color:var(--red);font-size:16px;padding:5px}.flashcard-item b{display:block;font-size:11px}.flashcard-answer{margin-top:8px;padding:9px;border-radius:9px;background:var(--surface-d);font-size:10px;line-height:1.8;white-space:pre-wrap}.flashcard-actions{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.flashcard-actions button{border:1px solid var(--edge);background:var(--surface-c);color:var(--text);border-radius:8px;padding:5px 9px;font-size:9px}.weekly-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.weekly-day{display:grid;gap:5px}.weekly-day label{font-size:10px;color:var(--blue);font-weight:800}.weekly-day textarea{width:100%;min-height:55px;resize:vertical;background:var(--surface-d);border:1px solid var(--edge);border-radius:9px;padding:8px;color:var(--text);font:inherit;font-size:9px}.weekly-plan-card>button{width:100%}.upcoming-exam-card{display:grid;align-content:start;gap:9px}.upcoming-exam-card .exam-icon{font-size:20px;color:var(--blue)}.home-exam-count{font-size:26px;font-weight:900;color:var(--blue)}.home-exam-count small{font-size:10px;color:var(--muted);font-weight:600}.home-exam-meta{font-size:10px;color:var(--muted)}
+@media(max-width:760px){.planner-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.planner-form{grid-template-columns:1fr}.planner-form button,.planner-form textarea{grid-column:auto}.weekly-plan-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -409,6 +462,16 @@ body[data-theme="light"] .tab.active{background:#dceaff;color:#174d98}
         <h2>أهلاً، <span id="welcomeName">صديقي</span> 👋</h2>
         <p>خطوة صغيرة اليوم تصنع فرقاً كبيراً غداً.</p>
       </div>
+      <section class="mode-selector card" aria-labelledby="studyModeTitle">
+        <div class="mode-heading"><div><span class="mode-eyebrow">اختر طريقة مذاكرتك</span><h3 id="studyModeTitle">كيف تحب تدرس اليوم؟</h3><p>اقرأ فكرة كل نظام واختر الأنسب لتركيزك.</p></div><span class="mode-heading-icon">◷</span></div>
+        <div class="study-mode-grid">
+          <button class="study-mode-card" type="button" data-study-mode="pomodoro"><span class="mode-card-icon">🍅</span><b>بومودورو</b><strong>25 دقيقة + 5 راحة</strong><small>جلسات قصيرة تساعدك تحافظ على التركيز وتقلل الإرهاق.</small></button>
+          <button class="study-mode-card" type="button" data-study-mode="5217"><span class="mode-card-icon">⚡</span><b>52 / 17</b><strong>52 دقيقة + 17 راحة</strong><small>فترة تركيز أطول لمن يحتاج وقتاً للدخول في عمق المادة.</small></button>
+          <button class="study-mode-card" type="button" data-study-mode="deep90"><span class="mode-card-icon">🧠</span><b>التركيز العميق</b><strong>90 دقيقة + 20 راحة</strong><small>جلسة طويلة للمهام الصعبة والمحاضرات التي تحتاج اندماجاً.</small></button>
+          <button class="study-mode-card" type="button" data-study-mode="free"><span class="mode-card-icon">∞</span><b>نظامي الخاص</b><strong>وقت مفتوح</strong><small>مؤقت عادي بدون مدة محددة أو استراحة تلقائية.</small></button>
+        </div>
+        <div class="mode-selected-note" id="modeSelectedNote">اختر نظاماً حتى تظهر إعداداته هنا وتتمكن من بدء الدراسة.</div>
+      </section>
       <div class="grid">
         <div class="card timer-card">
           <div>
@@ -416,6 +479,7 @@ body[data-theme="light"] .tab.active{background:#dceaff;color:#174d98}
               <h3>جلسة الدراسة</h3>
               <span class="status" id="timerStatus">● متوقف</span>
             </div>
+            <div class="timer-mode-chip" id="timerModeLabel">لم يتم اختيار نظام</div>
             <div class="clock" id="clock">00:00:00</div>
             <div class="timer-note" id="timerHint">ابدأ جلسة جديدة وركّز على إنجازك.</div>
             <div class="timer-note" id="timerSubject" style="margin-top:8px;color:var(--blue)">المادة: لم يتم اختيار مادة</div>
@@ -424,6 +488,7 @@ body[data-theme="light"] .tab.active{background:#dceaff;color:#174d98}
             <button class="btn primary" id="startBtn" type="button">ابدأ الدراسة</button>
             <button class="btn secondary" id="pauseBtn" type="button" hidden>إيقاف مؤقت</button>
             <button class="btn danger" id="finishBtn" type="button" hidden>إنهاء الجلسة</button>
+            <button class="btn secondary" id="breakSkipBtn" type="button" hidden>إنهاء الاستراحة</button>
           </div>
         </div>
         <div class="card">
@@ -433,6 +498,11 @@ body[data-theme="light"] .tab.active{background:#dceaff;color:#174d98}
             <div class="stat"><small>المادة المختارة</small><strong id="selectedSubjectHome" style="font-size:17px">لا توجد</strong></div>
           </div>
           <div class="notice" style="margin-top:12px">اختر مادة من قائمة «موادي» حتى تُسجّل جلساتك عليها تلقائياً.</div>
+        </div>
+        <div class="card upcoming-exam-card" id="upcomingExamCard">
+          <div class="row"><h3>الامتحان القادم</h3><span class="exam-icon">▦</span></div>
+          <div id="upcomingExamHome"><p class="muted">أضف مواعيد امتحاناتك حتى تظهر هنا.</p></div>
+          <button class="btn-xs" type="button" data-page-jump="subjectsPage">إدارة الامتحانات والخطة ←</button>
         </div>
         <div class="card streak-card" id="streakCard">
           <div class="streak-top"><span class="streak-flame" aria-hidden="true">🔥</span><span class="streak-tag">سلسلة الاستمرار</span></div>
@@ -499,6 +569,9 @@ body[data-theme="light"] .tab.active{background:#dceaff;color:#174d98}
 
     <section class="page" id="subjectsPage">
       <div class="section-title"><h2>موادي</h2></div>
+      <div class="subjects-tool-intro">
+        <div class="subjects-tool-icon">▤</div><div><b>مساحة تنظيم موادك</b><p>أضف أغلفة للمحاضرات، دوّن ملاحظاتك، وتابع المهام الخاصة بكل مادة.</p></div>
+      </div>
       <div class="card">
         <h3>موادك الدراسية</h3>
         <div class="add-subject-row">
@@ -507,6 +580,23 @@ body[data-theme="light"] .tab.active{background:#dceaff;color:#174d98}
         </div>
         <div class="subject-grid" id="subjectGrid"></div>
         <div class="notice">اختر المادة هنا، ثم ارجع إلى الرئيسية لبدء جلسة الدراسة. قائمة توقيتي مخصصة لمتابعة الإحصائيات والسجل فقط.</div>
+      </div>
+      <div class="planner-grid">
+        <div class="card planner-card">
+          <div class="planner-heading"><div><h3>مواعيد الامتحانات</h3><p>اعرف كم بقي على كل امتحان.</p></div><span>📅</span></div>
+          <div class="planner-form"><input id="examTitleInput" maxlength="70" placeholder="اسم الامتحان أو المادة"><input id="examDateInput" type="date"><select id="examSubjectInput"><option value="">بدون مادة محددة</option></select><button class="btn primary sm" id="addExamBtn" type="button">إضافة موعد</button></div>
+          <div id="examList" class="planner-list"><div class="empty">لا توجد مواعيد امتحانات.</div></div>
+        </div>
+        <div class="card planner-card">
+          <div class="planner-heading"><div><h3>بطاقات المراجعة</h3><p>سؤال وجواب للمراجعة السريعة.</p></div><span>🗂️</span></div>
+          <div class="planner-form"><select id="flashSubjectInput"><option value="">اختر المادة</option></select><input id="flashQuestionInput" maxlength="180" placeholder="اكتب السؤال"><textarea id="flashAnswerInput" maxlength="500" placeholder="اكتب الإجابة"></textarea><button class="btn primary sm" id="addFlashcardBtn" type="button">إنشاء بطاقة</button></div>
+          <div id="flashcardList" class="planner-list"><div class="empty">أنشئ أول بطاقة مراجعة.</div></div>
+        </div>
+        <div class="card planner-card weekly-plan-card">
+          <div class="planner-heading"><div><h3>خطة هذا الأسبوع</h3><p>اكتب أهم هدف دراسي لكل يوم.</p></div><span>🗓️</span></div>
+          <div class="weekly-plan-grid" id="weeklyPlanGrid"></div>
+          <button class="btn primary sm" id="saveWeeklyPlanBtn" type="button">حفظ الخطة الأسبوعية</button>
+        </div>
       </div>
     </section>
 
@@ -668,6 +758,9 @@ function normalizeSubjects(list) {
     coverUrl: String(item.coverUrl || item.cover_url || ''),
     coverSource: String(item.coverSource || item.cover_source || ''),
     coverCredit: String(item.coverCredit || item.cover_credit || ''),
+    coverOptions: Array.isArray(item.coverOptions) ? item.coverOptions : [],
+    notes: String(item.notes || ''),
+    tasks: Array.isArray(item.tasks) ? item.tasks.map(t => ({id:String(t.id || ('task_'+Math.random().toString(36).slice(2))),text:String(t.text || ''),done:!!t.done})) : [],
     totalMs: Number(item.totalMs) || 0,
     sessionCount: Number(item.sessionCount) || 0,
     elapsed: Number(item.elapsed) || 0,
@@ -688,20 +781,23 @@ function loadLocalData() {
         shareSubject: Boolean(parsed.shareSubject),
         avatarChoice: parsed.avatarChoice || '',
         selectedSubjectId: parsed.selectedSubjectId || null,
+        planner: parsed.planner && typeof parsed.planner==='object' ? {exams:Array.isArray(parsed.planner.exams)?parsed.planner.exams:[],flashcards:Array.isArray(parsed.planner.flashcards)?parsed.planner.flashcards:[],weeklyPlan:parsed.planner.weeklyPlan||{}} : {exams:[],flashcards:[],weeklyPlan:{}},
+        studyMode: parsed.studyMode || '',
+        breakRunning: Boolean(parsed.breakRunning),
+        breakStartedAt: parsed.breakStartedAt ? Number(parsed.breakStartedAt) : null,
+        breakElapsed: Number(parsed.breakElapsed) || 0,
         sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
         subjects: normalizeSubjects(parsed.subjects),
         elapsed: Number(parsed.elapsed) || 0,
         running: Boolean(parsed.running),
         startedAt: parsed.startedAt ? Number(parsed.startedAt) : null
       };
-      if (d.running && d.startedAt) {
-        d.elapsed += Math.max(0, now - d.startedAt);
-        d.startedAt = now;
-      }
+      if (d.running && d.startedAt) { d.elapsed += Math.max(0, now - d.startedAt); d.startedAt = now; }
+      if (d.breakRunning && d.breakStartedAt) { d.breakElapsed += Math.max(0, now - d.breakStartedAt); d.breakStartedAt = now; }
       return d;
     }
   } catch (e) {}
-  return { name: 'صديقي', studyType: '', shareSubject: false, avatarChoice: '', selectedSubjectId: null, sessions: [], subjects: [], elapsed: 0, running: false, startedAt: null };
+  return { name: 'صديقي', studyType: '', shareSubject: false, avatarChoice: '', selectedSubjectId: null, planner:{exams:[],flashcards:[],weeklyPlan:{}}, studyMode:'', breakRunning:false, breakStartedAt:null, breakElapsed:0, sessions: [], subjects: [], elapsed: 0, running: false, startedAt: null };
 }
 
 let data = loadLocalData();
@@ -726,12 +822,35 @@ function duration(ms) {
   return h ? `${h} س ${m % 60} د` : `${m} د`;
 }
 
+const STUDY_MODES = {
+  pomodoro:{name:'بومودورو',focus:25,rest:5,description:'25 دقيقة تركيز، ثم 5 دقائق استراحة. مناسب للبدء وتقسيم المهام الكبيرة.'},
+  '5217':{name:'52 / 17',focus:52,rest:17,description:'52 دقيقة تركيز متواصل، ثم 17 دقيقة راحة. مناسب للمحاضرات والقراءة المتعمقة.'},
+  deep90:{name:'التركيز العميق',focus:90,rest:20,description:'90 دقيقة عمل عميق، ثم 20 دقيقة استراحة. للمهام الصعبة التي تحتاج اندماجاً.'},
+  free:{name:'نظامي الخاص',focus:0,rest:0,description:'مؤقت مفتوح بلا عد تنازلي أو استراحة تلقائية. أنت تتحكم بوقت الجلسة.'}
+};
+function getStudyMode(){ return STUDY_MODES[data.studyMode] || null; }
+function renderStudyModes(){
+  document.querySelectorAll('[data-study-mode]').forEach(b=>b.classList.toggle('active',b.dataset.studyMode===data.studyMode));
+  const mode=getStudyMode(), note=document.getElementById('modeSelectedNote'), label=document.getElementById('timerModeLabel');
+  if(note) note.textContent=mode ? `${mode.name}: ${mode.description}` : 'اختر نظاماً حتى تظهر إعداداته هنا وتتمكن من بدء الدراسة.';
+  if(label) label.textContent=mode ? `${mode.name}${mode.focus ? ` · ${mode.focus} دقيقة تركيز / ${mode.rest} دقيقة راحة` : ' · وقت مفتوح'}` : 'لم يتم اختيار نظام';
+}
+function selectStudyMode(key){
+  if(data.running || data.breakRunning || data.elapsed>0){showToast('أنهِ الجلسة الحالية قبل تغيير نظام الدراسة.');return;}
+  if(!STUDY_MODES[key]) return;
+  data.studyMode=key; saveLocal(); renderStudyModes(); syncTimer();
+  showToast('تم اختيار نظام '+STUDY_MODES[key].name+'.');
+}
 function currentElapsed() {
   return (Number(data.elapsed) || 0) + ((data.running && data.startedAt) ? Math.max(0, Date.now() - data.startedAt) : 0);
 }
-
+function currentBreakElapsed(){
+  return (Number(data.breakElapsed)||0)+((data.breakRunning&&data.breakStartedAt)?Math.max(0,Date.now()-data.breakStartedAt):0);
+}
 function startTimer() {
   if (data.running) return;
+  if (data.breakRunning) { showToast('أكمل الاستراحة أو اضغط إنهاء الاستراحة.'); return; }
+  if (!getStudyMode()) { showToast('اختَر نظام الدراسة أولاً.'); document.getElementById('studyModeTitle')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if (!data.selectedSubjectId || !data.subjects.some(s => s.id === data.selectedSubjectId)) {
     showToast('اختَر مادة من قائمة «موادي» أولاً.');
     showPage('subjectsPage', document.querySelector('.tab[data-page="subjectsPage"]'));
@@ -740,58 +859,59 @@ function startTimer() {
   data.running = true; data.startedAt = Date.now();
   saveLocal(); syncTimer(); updatePresence();
 }
-
 function pauseTimer() {
   if (!data.running) return;
   data.elapsed = currentElapsed(); data.running = false; data.startedAt = null;
   saveLocal(); syncTimer(); updatePresence();
 }
-
-async function finishTimer() {
+function endBreak(){
+  data.breakRunning=false; data.breakStartedAt=null; data.breakElapsed=0;
+  saveLocal(); syncTimer(); updatePresence(); showToast('انتهت الاستراحة. تقدر تبدأ جولة تركيز جديدة.');
+}
+async function finishTimer(autoBreak=false) {
   const ms = currentElapsed();
   if (ms < 1000) { pauseTimer(); return; }
   const subject = data.subjects.find(s => s.id === data.selectedSubjectId);
-  const sessionItem = {
-    date: new Date().toISOString(),
-    duration: ms,
-    subjectId: data.selectedSubjectId,
-    subjectName: subject ? subject.name : 'مادة محذوفة'
-  };
+  const sessionItem = {date:new Date().toISOString(),duration:ms,subjectId:data.selectedSubjectId,subjectName:subject?subject.name:'مادة محذوفة',studyMode:data.studyMode||'free'};
   data.sessions.push(sessionItem);
-  if (subject) {
-    subject.totalMs = (subject.totalMs || 0) + ms;
-    subject.sessionCount = (subject.sessionCount || 0) + 1;
-  }
-  data.elapsed = 0; data.running = false; data.startedAt = null;
+  if (subject) { subject.totalMs=(subject.totalMs||0)+ms; subject.sessionCount=(subject.sessionCount||0)+1; }
+  const mode=getStudyMode();
+  data.elapsed=0; data.running=false; data.startedAt=null;
+  if(autoBreak && mode && mode.rest>0){data.breakRunning=true;data.breakStartedAt=Date.now();data.breakElapsed=0;}
   saveLocal(); renderAll(); updatePresence();
-  showToast(ms >= STREAK_MIN_DURATION_MS ? 'تم حفظ الجلسة واحتساب يومك في الستريك.' : 'تم حفظ الجلسة، لكنها أقل من 5 دقائق ولا تحتسب للستريك.');
-
+  showToast(ms>=STREAK_MIN_DURATION_MS ? (autoBreak?'اكتملت جلسة التركيز! بدأت الاستراحة.':'تم حفظ الجلسة واحتساب يومك في الستريك.') : 'تم حفظ الجلسة، لكنها أقل من 5 دقائق ولا تحتسب للستريك.');
   if (sbClient && currentUser) {
-    const payload = { user_id: currentUser.id, duration_seconds: Math.max(1, Math.round(ms / 1000)), started_at: sessionItem.date };
-    if (subject && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(subject.id)) {
-      payload.subject_id = subject.id;
-    }
-    const { data: savedSession, error } = await sbClient.from('study_sessions').insert(payload).select('id').single();
-    if (error) showToast('حُفظت محلياً وتعذرت المزامنة: ' + error.message);
-    else if (savedSession) { sessionItem.cloudId = savedSession.id; saveLocal(); }
+    const payload={user_id:currentUser.id,duration_seconds:Math.max(1,Math.round(ms/1000)),started_at:sessionItem.date};
+    if(subject && validUuid(subject.id)) payload.subject_id=subject.id;
+    const {data:savedSession,error}=await sbClient.from('study_sessions').insert(payload).select('id').single();
+    if(error) showToast('حُفظت محلياً وتعذرت المزامنة: '+error.message);
+    else if(savedSession){sessionItem.cloudId=savedSession.id;saveLocal();}
   }
 }
 
 
 function syncTimer() {
-  const ms = currentElapsed();
-  document.getElementById('clock').textContent = fmt(ms);
-  const st = document.getElementById('timerStatus');
-  st.textContent = data.running ? '● قيد الدراسة' : '● متوقف';
-  st.classList.toggle('running', data.running);
-  document.getElementById('timerHint').textContent = data.running ? 'أحسنت، استمر بالتركيز.' : data.elapsed ? 'الجلسة متوقفة مؤقتاً.' : 'ابدأ جلسة جديدة وركّز على إنجازك.';
-  const selected = data.subjects.find(s => s.id === data.selectedSubjectId);
-  document.getElementById('timerSubject').textContent = 'المادة: ' + (selected ? selected.name : 'لم يتم اختيار مادة');
-  document.getElementById('startBtn').hidden = data.running;
-  document.getElementById('pauseBtn').hidden = !data.running;
-  document.getElementById('finishBtn').hidden = !data.running && !data.elapsed;
-  document.getElementById('startBtn').textContent = data.elapsed ? 'استئناف الدراسة' : 'ابدأ الدراسة';
+  const mode=getStudyMode(), breaking=!!data.breakRunning;
+  const focusMs=currentElapsed();
+  const focusGoal=(mode?.focus||0)*60000;
+  const breakGoal=(mode?.rest||0)*60000;
+  const shownMs=breaking?Math.max(0,breakGoal-currentBreakElapsed()):(mode?.focus?Math.max(0,focusGoal-focusMs):focusMs);
+  document.getElementById('clock').textContent=fmt(shownMs);
+  const st=document.getElementById('timerStatus');
+  st.textContent=breaking?'☕ وقت الاستراحة':data.running?'● قيد الدراسة':'● متوقف';
+  st.classList.toggle('running',data.running); st.classList.toggle('break-status',breaking);
+  document.getElementById('timerHint').textContent=breaking?'ابتعد قليلاً عن الشاشة، وخذ استراحتك.':data.running?(mode?.focus?'ركز حتى يكتمل الوقت المحدد.':'أحسنت، استمر بالتركيز.'):data.elapsed?'الجلسة متوقفة مؤقتاً.':mode?.focus?`جلسة ${mode.focus} دقيقة. عند اكتمالها تبدأ الاستراحة تلقائياً.`:'مؤقت مفتوح؛ أنهِ الجلسة عندما تنتهي.';
+  const selected=data.subjects.find(s=>s.id===data.selectedSubjectId);
+  document.getElementById('timerSubject').textContent='المادة: '+(selected?selected.name:'لم يتم اختيار مادة');
+  document.getElementById('startBtn').hidden=data.running||breaking;
+  document.getElementById('pauseBtn').hidden=!data.running;
+  document.getElementById('finishBtn').hidden=(!data.running&&!data.elapsed)||breaking;
+  const skip=document.getElementById('breakSkipBtn'); if(skip) skip.hidden=!breaking;
+  document.getElementById('startBtn').textContent=data.elapsed?'استئناف الدراسة':'ابدأ الدراسة';
+  document.querySelector('.timer-card')?.classList.toggle('break-mode',breaking);
+  renderStudyModes();
 }
+
 
 const THEME_KEY = 'rafiq_theme_v1';
 const NAV_SOUND_KEY = 'rafiq_nav_sound_v1';
@@ -1029,52 +1149,137 @@ function subjectFallbackIcon(name) {
   return '📚';
 }
 const subjectCoverPending = new Set();
+let subjectCoverQueueRunning = false;
 const subjectCoverAttempted = new Set();
-async function findSubjectCover(name) {
-  try {
-    const query=subjectSearchTerm(name);
-    const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:query,gsrnamespace:'6',gsrlimit:'10',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1000',format:'json',origin:'*'});
-    const response=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString());
-    if(!response.ok) throw new Error('image search failed');
-    const json=await response.json();
-    const pages=Object.values(json.query?.pages || {});
-    const candidates=pages.map(page=>({page,info:page.imageinfo?.[0]})).filter(x=>{
-      const i=x.info; if(!i || !i.thumburl || !/^image\/(jpeg|png|webp)$/i.test(i.mime||'')) return false;
-      const ratio=(Number(i.width)||0)/(Number(i.height)||1);
-      return Number(i.width)>=650 && ratio>=1.15 && ratio<=2.5;
-    }).sort((a,b)=>{
-      const score=x=>((x.info.mime==='image/jpeg')?3:0)+(Number(x.info.width)>=1000?2:0);
-      return score(b)-score(a);
-    });
-    const chosen=candidates[0];
-    const url=chosen?.info?.thumburl || chosen?.info?.url || '';
-    if(!/^https:\/\/upload\.wikimedia\.org\//i.test(url)) return null;
-    const meta=chosen.info.extmetadata || {};
-    const plain=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-    const artist=plain(meta.Artist?.value);
-    const license=plain(meta.LicenseShortName?.value);
-    const source=chosen.page.canonicalurl || chosen.page.fullurl || ('https://commons.wikimedia.org/wiki/'+encodeURIComponent(String(chosen.page.title||'').replace(/ /g,'_')));
-    return {url,source:/^https:\/\/commons\.wikimedia\.org\//i.test(source)?source:'',credit:[artist,license].filter(Boolean).join(' · ') || 'Wikimedia Commons'};
-  } catch(error) { console.warn('subject cover:',error); return ''; }
+async function findSubjectCovers(name) {
+  const semantic=subjectSearchTerm(name);
+  const queries=[...new Set([String(name||'').trim(),semantic].filter(Boolean))];
+  const requests=[];
+  // Openverse aggregates openly licensed imagery from multiple image libraries.
+  queries.forEach(query=>requests.push((async()=>{
+    const url=`https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=20&license=cc0,by,by-sa`;
+    const r=await fetch(url,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(12000)});
+    if(!r.ok) throw new Error('Openverse '+r.status);
+    const j=await r.json();
+    return (j.results||[]).map(x=>({url:x.url||x.thumbnail,source:x.foreign_landing_url||x.detail_url||'https://openverse.org/',credit:[x.creator,x.license].filter(Boolean).join(' · ')||'Openverse',provider:'Openverse',width:Number(x.width)||0,height:Number(x.height)||0}));
+  })()));
+  // Wikimedia Commons offers source and per-file license metadata.
+  queries.forEach(query=>requests.push((async()=>{
+    const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:query,gsrnamespace:'6',gsrlimit:'25',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1400',format:'json',origin:'*'});
+    const r=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString(),{signal:AbortSignal.timeout(12000)});
+    if(!r.ok) throw new Error('Commons '+r.status);
+    const j=await r.json();
+    return Object.values(j.query?.pages||{}).map(page=>{const i=page.imageinfo?.[0]||{},m=i.extmetadata||{};const plain=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();return {url:i.thumburl||i.url,source:page.canonicalurl||page.fullurl||'https://commons.wikimedia.org/',credit:[plain(m.Artist?.value),plain(m.LicenseShortName?.value)].filter(Boolean).join(' · ')||'Wikimedia Commons',provider:'Wikimedia Commons',width:Number(i.width)||0,height:Number(i.height)||0,mime:i.mime};});
+  })()));
+  const results=await Promise.allSettled(requests);
+  let all=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
+  const seen=new Set();
+  all=all.filter(x=>x.url && /^https:\/\//i.test(x.url) && !seen.has(x.url) && seen.add(x.url))
+    .filter(x=>!x.mime || /^image\/(jpeg|png|webp)$/i.test(x.mime))
+    .filter(x=>(!x.width||x.width>=500)&&(!x.height||x.height>=280)&&(!x.width||!x.height||x.width/x.height>=1.05));
+  // Prefer wide, large images; shuffle close matches so subjects do not all get the same first result.
+  all.sort((a,b)=>((b.width*b.height)-(a.width*a.height)));
+  return all.slice(0,30);
 }
-async function ensureSubjectCover(subject) {
-  if(!subject || subject.coverUrl || subjectCoverPending.has(subject.id) || subjectCoverAttempted.has(subject.id)) return;
-  subjectCoverPending.add(subject.id);
-  const cover=await findSubjectCover(subject.name);
-  subjectCoverPending.delete(subject.id);
-  subjectCoverAttempted.add(subject.id);
-  if(!cover?.url) return;
-  subject.coverUrl=cover.url; subject.coverSource=cover.source||''; subject.coverCredit=cover.credit||'Wikimedia Commons'; saveLocal(); renderSubjects();
-  if(sbClient && currentUser && validUuid(subject.id)) {
-    const {error}=await sbClient.from('subjects').update({cover_url:cover.url,cover_source:subject.coverSource,cover_credit:subject.coverCredit}).eq('id',subject.id).eq('user_id',currentUser.id);
+async function persistSubjectCover(subject){
+  saveLocal();
+  if(sbClient&&currentUser&&validUuid(subject.id)){
+    const {error}=await sbClient.from('subjects').update({cover_url:subject.coverUrl||null,cover_source:subject.coverSource||null,cover_credit:subject.coverCredit||null}).eq('id',subject.id).eq('user_id',currentUser.id);
     if(error) console.warn('cover sync:',error.message);
   }
 }
+async function persistSubjectDetails(subject){
+  saveLocal();
+  if(sbClient&&currentUser&&validUuid(subject.id)){
+    const {error}=await sbClient.from('subjects').update({notes:subject.notes||'',tasks:Array.isArray(subject.tasks)?subject.tasks:[]}).eq('id',subject.id).eq('user_id',currentUser.id);
+    if(error) showToast('حُفظت التعديلات على هذا الجهاز، وتعذرت مزامنتها: '+error.message);
+  }
+}
+async function chooseSubjectCover(id,randomize=false){
+  const subject=data.subjects.find(s=>s.id===id); if(!subject)return;
+  showToast('أبحث عن أغلفة مناسبة من أكثر من مكتبة صور…');
+  if(!Array.isArray(subject.coverOptions)||subject.coverOptions.length<2){subject.coverOptions=await findSubjectCovers(subject.name);}
+  const options=subject.coverOptions||[];
+  if(!options.length){showToast('ما حصلت صورة مناسبة حالياً. جرّب تغيير اسم المادة أو أعد المحاولة.');return;}
+  let candidates=options.filter(x=>x.url!==subject.coverUrl);
+  if(!candidates.length)candidates=options;
+  const chosen=randomize?candidates[Math.floor(Math.random()*candidates.length)]:options[0];
+  subject.coverUrl=chosen.url;subject.coverSource=chosen.source||'';subject.coverCredit=[chosen.provider,chosen.credit].filter(Boolean).join(' · ');
+  await persistSubjectCover(subject);renderSubjects();showToast('تم تحديث غلاف '+subject.name+'.');
+}
+async function ensureSubjectCover(subject){
+  if(!subject||subject.coverUrl||subjectCoverPending.has(subject.id))return;
+  subjectCoverPending.add(subject.id);
+  try{await chooseSubjectCover(subject.id,false);}finally{subjectCoverPending.delete(subject.id);}
+}
 function renderSubjects() {
-  const grid = document.getElementById('subjectGrid');
-  if (!data.subjects.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">ما أضفت أي مادة بعد. اكتب اسم مادة واضغط «إضافة مادة».</div>'; return; }
-  grid.innerHTML = data.subjects.map(s => `<div class="subject"><div class="subject-cover"><span class="subject-cover-fallback">${subjectFallbackIcon(s.name)}</span>${s.coverUrl ? `<img loading="lazy" src="${escapeHtml(s.coverUrl)}" alt="غلاف ${escapeHtml(s.name)}" onerror="this.remove()">` : ''}<span class="subject-cover-label">غلاف المادة</span>${s.coverSource ? `<a class="subject-cover-credit" href="${escapeHtml(s.coverSource)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.coverCredit||'Wikimedia Commons')}">المصدر والترخيص ↗</a>` : ''}</div><div class="subject-body"><div class="subject-top"><div><b>${escapeHtml(s.name)}</b><span>${duration(s.totalMs)} دراسة · ${s.sessionCount} جلسة</span></div>${s.id === data.selectedSubjectId ? '<span style="color:var(--green)">✓ مختارة</span>' : ''}</div><div class="subject-actions"><button class="btn-xs ${s.id === data.selectedSubjectId ? 'active-subj' : 'primary-xs'}" type="button" data-select-subject="${escapeHtml(s.id)}">${s.id === data.selectedSubjectId ? 'المادة الحالية' : 'اختيار المادة'}</button><button class="btn-xs" type="button" data-study-subject="${escapeHtml(s.id)}">اختيار للرئيسية</button><button class="btn-del" type="button" data-delete-subject="${escapeHtml(s.id)}">حذف</button></div></div></div>`).join('');
-  data.subjects.filter(s=>!s.coverUrl).forEach(ensureSubjectCover);
+  const grid=document.getElementById('subjectGrid');
+  if(!data.subjects.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">ما أضفت أي مادة بعد. اكتب اسم مادة واضغط «إضافة مادة».</div>';return;}
+  grid.innerHTML=data.subjects.map(s=>{
+    const tasks=Array.isArray(s.tasks)?s.tasks:[],done=tasks.filter(t=>t.done).length;
+    return `<article class="subject"><div class="subject-cover"><span class="subject-cover-fallback">${subjectFallbackIcon(s.name)}</span>${s.coverUrl?`<img loading="lazy" src="${escapeHtml(s.coverUrl)}" alt="غلاف ${escapeHtml(s.name)}" onerror="this.remove()">`:''}<span class="subject-cover-label">${escapeHtml(s.name)}</span><div class="subject-cover-tools"><button class="subject-cover-action" type="button" data-random-cover="${escapeHtml(s.id)}">⤨ غلاف عشوائي</button></div>${s.coverSource?`<a class="subject-cover-credit" href="${escapeHtml(s.coverSource)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.coverCredit||'مصدر الصورة')}">المصدر ↗</a>`:''}</div><div class="subject-body"><div class="subject-top"><div><b>${escapeHtml(s.name)}</b><span>${duration(s.totalMs)} دراسة · ${s.sessionCount} جلسة</span></div>${s.id===data.selectedSubjectId?'<span style="color:var(--green)">✓ مختارة</span>':''}</div><div class="subject-actions"><button class="btn-xs ${s.id===data.selectedSubjectId?'active-subj':'primary-xs'}" type="button" data-select-subject="${escapeHtml(s.id)}">${s.id===data.selectedSubjectId?'المادة الحالية':'اختيار المادة'}</button><button class="btn-xs" type="button" data-study-subject="${escapeHtml(s.id)}">الرئيسية</button><button class="btn-del" type="button" data-delete-subject="${escapeHtml(s.id)}">حذف</button></div><details class="subject-tools"><summary>دفتر المادة والمهام <span class="subject-task-progress">${done}/${tasks.length} مهام منجزة</span></summary><div class="subject-tools-body"><label class="muted">ملاحظات ومحاور المحاضرات</label><textarea class="subject-note" data-subject-note="${escapeHtml(s.id)}" placeholder="اكتب ملخصاً أو قوانين أو ملاحظات مهمة…">${escapeHtml(s.notes||'')}</textarea><div class="muted">مهام المادة</div><div class="subject-task-row"><input type="text" maxlength="100" data-task-entry="${escapeHtml(s.id)}" placeholder="مثلاً: مراجعة المحاضرة الثالثة"><button type="button" data-add-task="${escapeHtml(s.id)}">إضافة</button></div><div class="subject-task-list">${tasks.length?tasks.map(t=>`<label class="subject-task ${t.done?'done':''}"><input type="checkbox" data-task-toggle="${escapeHtml(s.id)}" data-task-id="${escapeHtml(t.id)}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span><button type="button" class="subject-task-del" data-task-delete="${escapeHtml(s.id)}" data-task-id="${escapeHtml(t.id)}" aria-label="حذف المهمة">×</button></label>`).join(''):'<small class="muted">ما أضفت مهام لهذه المادة بعد.</small>'}</div></div></details></div></article>`;
+  }).join('');
+  queueSubjectCovers();
+}
+async function queueSubjectCovers(){
+  if(subjectCoverQueueRunning)return;subjectCoverQueueRunning=true;
+  try{for(const subject of data.subjects){if(!subject.coverUrl)await ensureSubjectCover(subject);}}finally{subjectCoverQueueRunning=false;}
+}
+function addSubjectTask(subjectId){
+  const subject=data.subjects.find(s=>s.id===subjectId),input=document.querySelector(`[data-task-entry="${CSS.escape(subjectId)}"]`);
+  const text=input?.value.trim();if(!subject||!text)return;
+  subject.tasks=Array.isArray(subject.tasks)?subject.tasks:[];subject.tasks.push({id:'task_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),text,done:false});persistSubjectDetails(subject);renderSubjects();
+}
+function handleSubjectToolsClick(e){
+  const add=e.target.closest('[data-add-task]'),random=e.target.closest('[data-random-cover]'),del=e.target.closest('[data-task-delete]');
+  if(add){addSubjectTask(add.dataset.addTask);return;}
+  if(random){chooseSubjectCover(random.dataset.randomCover,true);return;}
+  if(del){const sub=data.subjects.find(s=>s.id===del.dataset.taskDelete);if(sub){sub.tasks=(sub.tasks||[]).filter(t=>t.id!==del.dataset.taskId);persistSubjectDetails(sub);renderSubjects();}return;}
+  const toggle=e.target.closest('[data-task-toggle]');if(toggle){const sub=data.subjects.find(s=>s.id===toggle.dataset.taskToggle),task=sub?.tasks?.find(t=>t.id===toggle.dataset.taskId);if(task){task.done=toggle.checked;persistSubjectDetails(sub);renderSubjects();}}
+}
+
+
+const WEEKDAY_NAMES=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function ensurePlanner(){if(!data.planner)data.planner={exams:[],flashcards:[],weeklyPlan:{}};if(!Array.isArray(data.planner.exams))data.planner.exams=[];if(!Array.isArray(data.planner.flashcards))data.planner.flashcards=[];if(!data.planner.weeklyPlan)data.planner.weeklyPlan={};}
+async function persistPlanner(showMessage=false){
+  ensurePlanner();saveLocal();
+  if(sbClient&&currentUser){const payload={user_id:currentUser.id,exams:data.planner.exams,flashcards:data.planner.flashcards,weekly_plan:data.planner.weeklyPlan,updated_at:new Date().toISOString()};const {error}=await sbClient.from('study_planner').upsert(payload,{onConflict:'user_id'});if(error){console.warn('planner sync:',error.message);if(showMessage)showToast('حُفظت الخطة محلياً، لكن تعذرت مزامنتها. نفّذ SQL المرفق.');return false;}}
+  if(showMessage)showToast('تم حفظ التغييرات.');return true;
+}
+function renderPlanner(){
+  ensurePlanner();
+  const subjectOptions=data.subjects.map(s=>`<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+  ['examSubjectInput','flashSubjectInput'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=(id==='examSubjectInput'?'<option value="">بدون مادة محددة</option>':'<option value="">اختر المادة</option>')+subjectOptions;if(data.subjects.some(s=>s.id===old))el.value=old;});
+  const examHost=document.getElementById('examList');
+  if(examHost){const exams=[...data.planner.exams].sort((a,b)=>String(a.date).localeCompare(String(b.date)));examHost.innerHTML=exams.length?exams.map(x=>{const days=Math.ceil((new Date(x.date+'T23:59:59').getTime()-Date.now())/86400000);const status=days<0?'انتهى الموعد':days===0?'اليوم':`باقي ${days} يوم`;const subject=data.subjects.find(s=>s.id===x.subjectId);return `<div class="exam-item"><div class="exam-count">${days<0?'✓':Math.max(0,days)}<small>${days===0?'اليوم':'يوم'}</small></div><div class="exam-copy"><b>${escapeHtml(x.title)}</b><small>${escapeHtml(subject?.name||'بدون مادة')} · ${escapeHtml(x.date)} · ${status}</small></div><button class="planner-delete" type="button" data-exam-delete="${escapeHtml(x.id)}" aria-label="حذف الامتحان">×</button></div>`;}).join(''):'<div class="empty">لا توجد مواعيد امتحانات. أضف أول موعد حتى يظهر عداده هنا.</div>';}
+  const flashHost=document.getElementById('flashcardList');
+  if(flashHost){flashHost.innerHTML=data.planner.flashcards.length?data.planner.flashcards.map(f=>{const sub=data.subjects.find(s=>s.id===f.subjectId);return `<article class="flashcard-item"><b>${escapeHtml(f.question)}</b><div class="flashcard-answer" data-flash-answer="${escapeHtml(f.id)}" hidden>${escapeHtml(f.answer)}</div><div class="flashcard-actions"><small class="muted">${escapeHtml(sub?.name||'مادة')}</small><div><button type="button" data-flash-reveal="${escapeHtml(f.id)}">إظهار الإجابة</button> <button type="button" class="planner-delete" data-flash-delete="${escapeHtml(f.id)}">×</button></div></div></article>`;}).join(''):'<div class="empty">أنشئ بطاقات سؤال وجواب لمراجعة محاضراتك.</div>';}
+  const weekHost=document.getElementById('weeklyPlanGrid');
+  if(weekHost){weekHost.innerHTML=WEEKDAY_NAMES.map((day,i)=>`<div class="weekly-day"><label>${day}</label><textarea data-weekday-plan="${i}" maxlength="180" placeholder="هدفك لهذا اليوم…">${escapeHtml(data.planner.weeklyPlan[i]||'')}</textarea></div>`).join('');}
+  renderUpcomingExam();
+}
+function renderUpcomingExam(){
+  const host=document.getElementById('upcomingExamHome');if(!host)return;ensurePlanner();
+  const now=new Date();const upcoming=data.planner.exams.filter(x=>new Date(x.date+'T23:59:59').getTime()>=now.getTime()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(!upcoming){host.innerHTML='<p class="muted">ما عندك امتحانات قادمة مسجلة.</p>';return;}
+  const days=Math.max(0,Math.ceil((new Date(upcoming.date+'T23:59:59').getTime()-now.getTime())/86400000));const subject=data.subjects.find(s=>s.id===upcoming.subjectId);
+  host.innerHTML=`<div class="home-exam-count">${days} <small>يوم متبقي</small></div><b>${escapeHtml(upcoming.title)}</b><div class="home-exam-meta">${escapeHtml(subject?.name||'بدون مادة')} · ${escapeHtml(upcoming.date)}</div>`;
+}
+function addExam(){
+  ensurePlanner();const title=document.getElementById('examTitleInput').value.trim(),date=document.getElementById('examDateInput').value,subjectId=document.getElementById('examSubjectInput').value;
+  if(!title||!date){showToast('اكتب اسم الامتحان وحدد تاريخه.');return;}
+  data.planner.exams.push({id:'exam_'+Date.now(),title,date,subjectId});document.getElementById('examTitleInput').value='';persistPlanner();renderPlanner();showToast('تمت إضافة موعد الامتحان.');
+}
+function addFlashcard(){
+  ensurePlanner();const subjectId=document.getElementById('flashSubjectInput').value,question=document.getElementById('flashQuestionInput').value.trim(),answer=document.getElementById('flashAnswerInput').value.trim();
+  if(!subjectId||!question||!answer){showToast('اختر المادة واكتب السؤال والإجابة.');return;}
+  data.planner.flashcards.unshift({id:'flash_'+Date.now(),subjectId,question,answer});document.getElementById('flashQuestionInput').value='';document.getElementById('flashAnswerInput').value='';persistPlanner();renderPlanner();showToast('تم إنشاء بطاقة المراجعة.');
+}
+function saveWeeklyPlan(){ensurePlanner();document.querySelectorAll('[data-weekday-plan]').forEach(el=>data.planner.weeklyPlan[el.dataset.weekdayPlan]=el.value.trim());persistPlanner(true);}
+async function loadPlannerFromCloud(){
+  if(!sbClient||!currentUser)return;const {data:row,error}=await sbClient.from('study_planner').select('exams,flashcards,weekly_plan').eq('user_id',currentUser.id).maybeSingle();
+  if(error){console.warn('study planner table:',error.message);return;}
+  if(row){data.planner={exams:Array.isArray(row.exams)?row.exams:[],flashcards:Array.isArray(row.flashcards)?row.flashcards:[],weeklyPlan:row.weekly_plan&&typeof row.weekly_plan==='object'?row.weekly_plan:{}};saveLocal();renderPlanner();}
 }
 
 async function renderLeaders() {
@@ -1156,6 +1361,7 @@ function renderAll() {
   const brandName=document.getElementById('topBrandName'); if(brandName) brandName.textContent=data.name || 'صديقي';
   const topUser=document.getElementById('topUser'); if(topUser) topUser.textContent='👤 حسابي';
   renderAccountAvatar();
+  renderPlanner();
   document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('ar-IQ', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
   syncTimer(); renderStats(); renderSubjects(); renderLeaders();
 }
@@ -1171,9 +1377,9 @@ async function addSubject() {
   const name = input.value.trim();
   if (!name) { showToast('اكتب اسم المادة أولاً.'); input.focus(); return; }
   if (data.subjects.some(s => s.name.toLowerCase() === name.toLowerCase())) { showToast('هذه المادة موجودة بالفعل.'); return; }
-  const item = { id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), name, coverUrl:'', totalMs:0, sessionCount:0, elapsed:0, running:false, startedAt:null };
+  const item = { id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), name, coverUrl:'', coverOptions:[], notes:'', tasks:[], totalMs:0, sessionCount:0, elapsed:0, running:false, startedAt:null };
   if (sbClient && currentUser) {
-    const { data: inserted, error } = await sbClient.from('subjects').insert({ user_id: currentUser.id, name, cover_url:null, cover_source:null, cover_credit:null }).select('id,name,cover_url,cover_source,cover_credit').single();
+    const { data: inserted, error } = await sbClient.from('subjects').insert({ user_id: currentUser.id, name, cover_url:null, cover_source:null, cover_credit:null, notes:'', tasks:[] }).select('id,name,cover_url,cover_source,cover_credit,notes,tasks').single();
     if (!error && inserted) item.id = inserted.id;
     else showToast('أضيفت محلياً، لكن تعذرت المزامنة: ' + error.message);
   }
@@ -1220,7 +1426,7 @@ async function loadCloudData() {
   try {
     const [profileRes, subjectsRes, sessionsRes] = await Promise.all([
       sbClient.from('profiles').select('display_name,study_type,username,avatar_choice,avatar_url').eq('id', currentUser.id).maybeSingle(),
-      sbClient.from('subjects').select('id,name,cover_url,cover_source,cover_credit').eq('user_id', currentUser.id).order('name'),
+      sbClient.from('subjects').select('id,name,cover_url,cover_source,cover_credit,notes,tasks').eq('user_id', currentUser.id).order('name'),
       sbClient.from('study_sessions').select('id,user_id,subject_id,duration_seconds,started_at').eq('user_id', currentUser.id).order('started_at', { ascending:false }).limit(500)
     ]);
     if (profileRes.error) throw profileRes.error;
@@ -1239,7 +1445,7 @@ async function loadCloudData() {
       const localById = new Map(data.subjects.map(s => [s.id, s]));
       const cloudSubjects = subjectsRes.data.map(s => {
         const old = localById.get(s.id);
-        return { id:s.id, name:s.name, coverUrl:s.cover_url || old?.coverUrl || '', coverSource:s.cover_source || old?.coverSource || '', coverCredit:s.cover_credit || old?.coverCredit || '', totalMs:old?.totalMs || 0, sessionCount:old?.sessionCount || 0, elapsed:0, running:false, startedAt:null };
+        return { id:s.id, name:s.name, coverUrl:s.cover_url || old?.coverUrl || '', coverSource:s.cover_source || old?.coverSource || '', coverCredit:s.cover_credit || old?.coverCredit || '', coverOptions:old?.coverOptions || [], notes:s.notes ?? old?.notes ?? '', tasks:Array.isArray(s.tasks)?s.tasks:(old?.tasks||[]), totalMs:old?.totalMs || 0, sessionCount:old?.sessionCount || 0, elapsed:0, running:false, startedAt:null };
       });
       const localOnly = data.subjects.filter(s => !validUuid(s.id));
       data.subjects = [...cloudSubjects, ...localOnly];
@@ -1257,6 +1463,7 @@ async function loadCloudData() {
         if (related.length) { sub.totalMs = related.reduce((a,s) => a + s.duration, 0); sub.sessionCount = related.length; }
       });
     }
+    await loadPlannerFromCloud();
     if (!data.subjects.some(s => s.id === data.selectedSubjectId)) data.selectedSubjectId = data.subjects[0]?.id || null;
     saveLocal(); renderAll(); renderProfileFields(); setSyncStatus('متصل ومتزامن'); await updatePresence(); startPresenceHeartbeat(); startFriendLiveUpdates();
   } catch (error) {
@@ -1360,7 +1567,7 @@ function renderFriendCards() {
     const studyType=f.study_type || f.studyType || 'التخصص غير محدد';
     const sharedSubject=f.share_subject && f.subject_name ? ` · ${escapeHtml(f.subject_name)}` : '';
     const avatar=avatarMarkup(f.avatar_choice||'',f.avatar_url||'',name.trim().charAt(0)||'ر');
-    return `<article class="friend-card"><div class="friend-avatar">${avatar}</div><div class="friend-card-info"><strong>${escapeHtml(name)}</strong><small>@${escapeHtml(f.username||'student')}</small><small>${escapeHtml(studyType)}${sharedSubject}</small><span class="friend-status ${statusClass}">${status}</span></div><div class="friend-card-actions"><button class="btn-xs primary-xs" type="button" data-friend-profile="${originalIndex}">الملف</button></div></article>`;
+    return `<article class="friend-card"><div class="friend-card-top"><div class="friend-avatar">${avatar}</div></div><div class="friend-card-info"><strong>${escapeHtml(name)}</strong><small>@${escapeHtml(f.username||'student')}</small><span class="friend-study-type">🎓 ${escapeHtml(studyType)}</span></div><div class="friend-card-footer"><span class="friend-status ${statusClass}">${status}</span><button class="btn-xs primary-xs" type="button" data-friend-profile="${originalIndex}">عرض الملف الشخصي ←</button></div></article>`;
   }).join('') : `<div class="empty" style="grid-column:1/-1">${friendProfilesCache.length?'لا يوجد أصدقاء ضمن هذا التصنيف.':'ما عندك أصدقاء بعد. ابحث عن زملائك وأضفهم.'}</div>`;
 }
 async function refreshFriends() {
@@ -1443,11 +1650,19 @@ async function respondFriendRequest(requestId, accept) {
 // ربط جميع الأزرار والقوائم بعد تحميل عناصر الصفحة.
 document.querySelectorAll('.tab[data-page]').forEach(tab => tab.addEventListener('click', () => showPage(tab.dataset.page, tab)));
 document.getElementById('startBtn').addEventListener('click', startTimer);
+document.querySelectorAll('[data-study-mode]').forEach(b=>b.addEventListener('click',()=>selectStudyMode(b.dataset.studyMode)));
+document.getElementById('breakSkipBtn').addEventListener('click',endBreak);
 document.getElementById('pauseBtn').addEventListener('click', pauseTimer);
 document.getElementById('finishBtn').addEventListener('click', finishTimer);
+document.getElementById('addExamBtn').addEventListener('click',addExam);
+document.getElementById('addFlashcardBtn').addEventListener('click',addFlashcard);
+document.getElementById('saveWeeklyPlanBtn').addEventListener('click',saveWeeklyPlan);
+document.getElementById('examList').addEventListener('click',e=>{const b=e.target.closest('[data-exam-delete]');if(b){data.planner.exams=data.planner.exams.filter(x=>x.id!==b.dataset.examDelete);persistPlanner();renderPlanner();}});
+document.getElementById('flashcardList').addEventListener('click',e=>{const reveal=e.target.closest('[data-flash-reveal]'),del=e.target.closest('[data-flash-delete]');if(reveal){const answer=document.querySelector(`[data-flash-answer="${CSS.escape(reveal.dataset.flashReveal)}"]`);if(answer){answer.hidden=!answer.hidden;reveal.textContent=answer.hidden?'إظهار الإجابة':'إخفاء الإجابة';}}if(del){data.planner.flashcards=data.planner.flashcards.filter(x=>x.id!==del.dataset.flashDelete);persistPlanner();renderPlanner();}});
 document.getElementById('addSubjectBtn').addEventListener('click', addSubject);
 document.getElementById('newSubjectInput').addEventListener('keydown', e => { if (e.key === 'Enter') addSubject(); });
 document.getElementById('subjectGrid').addEventListener('click', e => {
+  handleSubjectToolsClick(e);
   const select = e.target.closest('[data-select-subject]');
   const study = e.target.closest('[data-study-subject]');
   const del = e.target.closest('[data-delete-subject]');
@@ -1455,6 +1670,9 @@ document.getElementById('subjectGrid').addEventListener('click', e => {
   if (study) { data.selectedSubjectId = study.dataset.studySubject; saveLocal(); renderAll(); showPage('home'); showToast('تم اختيار المادة. ابدأ جلستك من الرئيسية.'); }
   if (del) deleteSubject(del.dataset.deleteSubject);
 });
+document.getElementById('subjectGrid').addEventListener('input',e=>{const note=e.target.closest('[data-subject-note]');if(note){const subject=data.subjects.find(s=>s.id===note.dataset.subjectNote);if(subject){subject.notes=note.value;saveLocal();}}});
+document.getElementById('subjectGrid').addEventListener('change',e=>{const note=e.target.closest('[data-subject-note]');if(note){const subject=data.subjects.find(s=>s.id===note.dataset.subjectNote);if(subject)persistSubjectDetails(subject);}});
+document.getElementById('subjectGrid').addEventListener('keydown',e=>{const input=e.target.closest('[data-task-entry]');if(input&&e.key==='Enter'){e.preventDefault();addSubjectTask(input.dataset.taskEntry);}});
 document.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => { period = b.dataset.period; renderLeaders(); }));
 document.getElementById('saveProfileBtn').addEventListener('click', saveProfile);
 document.getElementById('avatarPicker').addEventListener('click',async e=>{const b=e.target.closest('[data-avatar-choice]');if(!b)return;data.avatarChoice=b.dataset.avatarChoice;saveLocal();renderAccountAvatar();if(sbClient&&currentUser){const {data:userData,error}=await sbClient.auth.updateUser({data:{avatar_choice:data.avatarChoice}});if(error)showToast('تم تغيير الصورة على هذا الجهاز، لكن تعذرت مزامنتها.');else if(userData?.user)currentUser=userData.user;}if(sbClient&&currentUser){const {error}=await sbClient.from('profiles').upsert({id:currentUser.id,display_name:data.name,study_type:data.studyType,avatar_choice:data.avatarChoice,avatar_url:null},{onConflict:'id'});if(error)console.warn('avatar profile sync:',error.message);}showToast('تم تطبيق الشخصية الرمزية على حسابك.');});
@@ -1479,8 +1697,12 @@ document.getElementById('authPassword').addEventListener('keydown', e => { if (e
 
 initAppearanceSettings();
 initAccountNavigation();
+renderStudyModes();
 renderAll(); renderProfileFields(); updateAuthUI();
-setInterval(() => { if (data.running) syncTimer(); }, 1000);
+setInterval(() => {
+  if(data.running){const mode=getStudyMode();if(mode?.focus&&currentElapsed()>=mode.focus*60000)finishTimer(true);else syncTimer();}
+  else if(data.breakRunning){const mode=getStudyMode();if(mode?.rest&&currentBreakElapsed()>=mode.rest*60000)endBreak();else syncTimer();}
+}, 1000);
 if (sbClient) {
   sbClient.auth.getSession().then(({ data: sessionData, error }) => {
     if (error) { setSyncStatus('وضع محلي', false); return; }
