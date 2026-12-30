@@ -17,8 +17,6 @@ function renderPlanner(){
   const cards=data.planner.flashcards.filter(f=>!filter.value||f.subjectId===filter.value);
   const flashHost=document.getElementById('flashcardList');
   if(flashHost){flashHost.innerHTML=cards.length?cards.map(f=>{const sub=data.subjects.find(s=>s.id===f.subjectId);return `<article class="flashcard-item"><b>${escapeHtml(f.question)}</b><div class="flashcard-answer" data-flash-answer="${escapeHtml(f.id)}" hidden>${escapeHtml(f.answer)}</div><div class="flashcard-actions"><small class="muted">${escapeHtml(sub?.name||'مادة')}</small><div><button type="button" data-flash-reveal="${escapeHtml(f.id)}">إظهار الإجابة</button> <button type="button" class="planner-delete" data-flash-delete="${escapeHtml(f.id)}">×</button></div></div></article>`;}).join(''):'<div class="empty">أنشئ بطاقات سؤال وجواب لمراجعة محاضراتك.</div>';}
-  const weekHost=document.getElementById('weeklyPlanGrid');
-  if(weekHost){weekHost.innerHTML=WEEKDAY_NAMES.map((day,i)=>`<div class="weekly-day"><label>${day}</label><textarea data-weekday-plan="${i}" maxlength="180" placeholder="هدفك لهذا اليوم…">${escapeHtml(data.planner.weeklyPlan[i]||'')}</textarea></div>`).join('');}
   renderUpcomingExam();
   dashboard();
 }
@@ -39,7 +37,10 @@ function addFlashcard(){
   if(!subjectId||!question||!answer){showToast('اختر المادة واكتب السؤال والإجابة.');return;}
   byId("reviewFilter").value=subjectId;data.planner.flashcards.unshift({id:'flash_'+Date.now(),subjectId,question,answer});document.getElementById('flashQuestionInput').value='';document.getElementById('flashAnswerInput').value='';persistPlanner();renderPlanner();showToast('تم إنشاء بطاقة المراجعة.');
 }
-function saveWeeklyPlan(){ensurePlanner();document.querySelectorAll('[data-weekday-plan]').forEach(el=>data.planner.weeklyPlan[el.dataset.weekdayPlan]=el.value.trim());persistPlanner(true);dashboard();}
+function saveWeeklyPlan(){
+  planData()[plannedDay().getDay()]=byId('dayPlan').value.trim();
+  persistPlanner(true);dashboard();
+}
 async function loadPlannerFromCloud(){
 if(data.plannerDirty)return;  if(!sbClient||!currentUser)return;const {data:row,error}=await sbClient.from('study_planner').select('exams,flashcards,weekly_plan').eq('user_id',currentUser.id).maybeSingle();
   if(error){console.warn('study planner table:',error.message);return;}

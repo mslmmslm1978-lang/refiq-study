@@ -24,7 +24,11 @@ async function renderLeaders() {
 
 function renderProfileFields() {
   document.getElementById('nameInput').value = data.name === 'صديقي' ? '' : data.name;
-  document.getElementById('studyTypeInput').value = data.studyType || '';
+  const types=byId('studyTypeInput'),custom=byId('customType');
+  types.value=data.studyType||'';
+  custom.hidden=!data.studyType||!!types.value;
+  custom.value=custom.hidden?'':data.studyType;
+  if(!custom.hidden)types.value='__other';
   document.getElementById('usernameInput').value = currentUsername || '';
   document.getElementById('shareSubjectInput').checked = !!data.shareSubject;
   const display = document.getElementById('profileDisplayName'); if (display) display.textContent = data.name || 'صديقي';
@@ -118,7 +122,9 @@ data.sessions.forEach(x=>{if(!x.cloudId&&x.subjectId===id)x.subjectId=null});  d
 
 async function saveProfile() {
   const name = document.getElementById('nameInput').value.trim();
-  const studyType = document.getElementById('studyTypeInput').value;
+  const choice=byId('studyTypeInput').value;
+  const studyType=choice==='__other'?byId('customType').value.trim():choice;
+  if(choice==='__other'&&!studyType){byId('customType').focus();return showToast('اكتب تخصصك')}
   const username = document.getElementById('usernameInput').value.trim().toLowerCase();
   const shareSubject = document.getElementById('shareSubjectInput').checked;
   if (username && !/^[a-z0-9_]{3,24}$/.test(username)) { showToast('اسم المستخدم: 3-24 حرفاً إنجليزياً أو رقماً أو _.'); return; }

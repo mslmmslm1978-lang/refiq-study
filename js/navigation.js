@@ -51,7 +51,7 @@ function initAppearanceSettings() {
     soundToggle.addEventListener('change', () => {
       try { localStorage.setItem(NAV_SOUND_KEY, soundToggle.checked ? 'on' : 'off'); } catch (_) {}
       if (soundToggle.checked) playNavigationSound();
-      showToast(soundToggle.checked ? 'تم تشغيل صوت التنقل.' : 'تم إيقاف صوت التنقل.');
+      showToast(soundToggle.checked ? 'تم تشغيل أصوات رفيق.' : 'تم إيقاف أصوات رفيق.');
     });
   }
 }
@@ -70,6 +70,7 @@ async function handleGoogleLogin() {
 }
 
 function showPage(pageId, tabElement) {
+  if(pageId==='study')pageId='home';
   const currentPage = document.querySelector('.page.active')?.id;
   if (currentPage && currentPage !== pageId) playNavigationSound();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === pageId));

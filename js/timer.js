@@ -33,11 +33,14 @@ function startTimer() {
     return;
   }
 if(!data.elapsed){data.firstStart=Date.now();data.sessionId=crypto.randomUUID()}
+  effect('start');
+  if(!data.elapsed)burst(byId('clock'),22);
   data.running = true; data.startedAt = Date.now();
   saveLocal(); syncTimer(); updatePresence();
 }
 function pauseTimer() {
   if (!data.running) return;
+  effect('pause');
   data.elapsed = currentElapsed(); data.running = false; data.startedAt = null;
   saveLocal(); syncTimer(); updatePresence();
 }
@@ -52,6 +55,7 @@ const goal=(getStudyMode()?.focus||0)*60000;
   if (ms < 1000) { pauseTimer(); return; }
   const subject = data.subjects.find(s => s.id === data.selectedSubjectId);
   const sessionItem = {clientId:data.sessionId||crypto.randomUUID(),date:new Date(data.firstStart||end-ms).toISOString(),endedAt:new Date(end).toISOString(),duration:ms,subjectId:data.selectedSubjectId,subjectName:subject?subject.name:'مادة محذوفة',studyMode:data.studyMode||'free'};
+  const before=milestones();
   data.sessions.push(sessionItem);
   if (subject) { subject.totalMs=(subject.totalMs||0)+ms; subject.sessionCount=(subject.sessionCount||0)+1; }
   const mode=getStudyMode();
@@ -59,6 +63,7 @@ const goal=(getStudyMode()?.focus||0)*60000;
   if(autoBreak && mode && mode.rest>0 && Date.now()-end<mode.rest*60000){data.breakRunning=true;data.breakStartedAt=end;data.breakElapsed=0;}
   saveLocal(); renderAll(); updatePresence();
   showToast(ms>=STREAK_MIN_DURATION_MS ? (data.breakRunning?'اكتملت جلسة التركيز! بدأت الاستراحة.':'تم حفظ الجلسة واحتساب يومك في الستريك.') : 'تم حفظ الجلسة، لكنها أقل من 5 دقائق ولا تحتسب للستريك.');
+congratulate(before);
 if(currentUser) await flushPending();
 
 

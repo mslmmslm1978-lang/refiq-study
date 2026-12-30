@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/main.css?v=home2">
+<link rel="stylesheet" href="css/dashboard.css?v=home2">
 </head>
 <body>
 <div class="shell">
@@ -38,53 +38,19 @@
 </div>
 <div class="row"><h3>هدف اليوم</h3><button class="btn-xs" id="changeGoal">تعديل الهدف</button></div>
 <p><strong id="todayHours"></strong> من <span id="target"></span></p>
-<button class="btn primary" data-page-jump="study" id="studyNow">ابدأ الدراسة</button></div>
+</div>
 <div id="ring"><strong id="percent"></strong></div></div>
-<div class="card daily">
-<div class="row"><h3>مهام اليوم</h3><small id="taskCount"></small></div>
-<p id="dayPlan"></p>
-<form id="taskForm"><input aria-label="مهمة اليوم" placeholder="ماذا تريد أن تنجز اليوم؟" maxlength="100" required type="text" id="taskText"><button class="btn primary">إضافة</button></form>
-<div id="tasks"></div></div>
-<div class="side">
-        <div class="card upcoming-exam-card" id="upcomingExamCard">
-          <div class="row"><h3>الامتحان القادم</h3><span class="exam-icon">▦</span></div>
-          <div id="upcomingExamHome"><p class="muted">أضف مواعيد امتحاناتك حتى تظهر هنا.</p></div>
-<button class="btn-xs" id="openPlan">عرض الخطة</button></div>
-        <div class="card streak-card" id="streakCard">
-          <div class="streak-top"><span class="streak-flame" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2Q5 8 5 14a7 7 0 0 0 14 0l-2-6-4 4Z"/></svg></span><span class="streak-tag">سلسلة الاستمرار</span></div>
-          <div class="streak-number"><strong id="streakCount">0</strong><span>يوم متتالي</span></div>
-          <p id="streakMessage">ابدأ اليوم واصنع أول يوم في سلسلتك.</p>
-          <div class="streak-footer"><span>أفضل سلسلة</span><b id="bestStreak">0 أيام</b></div>
-        </div></div></div>
-<details id="plan"><summary>الخطة الأسبوعية والامتحانات</summary>
-      <div class="planner-grid">
-        <div class="card planner-card">
-          <div class="planner-heading"><div><h3>مواعيد الامتحانات</h3><p>اعرف كم بقي على كل امتحان.</p></div><span>📅</span></div>
-          <div class="planner-form"><input id="examTitleInput" maxlength="70" placeholder="اسم الامتحان أو المادة"><input id="examDateInput" type="date"><select id="examSubjectInput"><option value="">بدون مادة محددة</option></select><button class="btn primary sm" id="addExamBtn" type="button">إضافة موعد</button></div>
-          <div id="examList" class="planner-list"><div class="empty">لا توجد مواعيد امتحانات.</div></div>
-        </div>
-        <div class="card planner-card weekly-plan-card">
-          <div class="planner-heading"><div><h3>خطة هذا الأسبوع</h3><p>اكتب أهم هدف دراسي لكل يوم.</p></div><span>🗓️</span></div>
-          <div class="weekly-plan-grid" id="weeklyPlanGrid"></div>
-          <button class="btn primary sm" id="saveWeeklyPlanBtn" type="button">حفظ الخطة الأسبوعية</button>
-        </div>
-      </div>
-</details></section>
-<section class="page" id="study">
-<div class="row"><h2>الدراسة</h2><button class="btn-xs" id="studyTogether">من يدرس الآن؟</button></div>
-<div class="pick"><label for="pick">المادة</label><select id="pick"></select><button class="btn-xs" data-page-jump="subjectsPage">إضافة مادة</button></div>
-<details id="pair"><summary>ادرس مع صديق</summary><p id="pairInfo">اختر المادة ونظام الدراسة، ثم أنشئ رابطاً لجلسة تبدأ بعد دقيقتين. الرابط يشارك الموعد والنظام فقط.</p><button class="btn-xs" id="invite">إنشاء رابط</button><div id="meeting" hidden><input readonly dir="ltr" aria-label="رابط الموعد" id="pairLink"><button class="btn-xs" id="copyLink">نسخ الرابط</button><button class="btn-xs" id="join">تأكيد مشاركتي</button><button class="btn-xs" id="leave">إلغاء مشاركتي</button></div></details>
-      <section class="mode-selector card" aria-labelledby="studyModeTitle">
-        <div class="mode-heading"><div><span class="mode-eyebrow">اختر طريقة مذاكرتك</span><h3 id="studyModeTitle">كيف تحب تدرس اليوم؟</h3><p>اقرأ فكرة كل نظام واختر الأنسب لتركيزك.</p></div><span class="mode-heading-icon">◷</span></div>
-        <div class="study-mode-grid">
-          <button class="study-mode-card" type="button" data-study-mode="pomodoro"><span class="mode-card-icon">🍅</span><b>بومودورو</b><strong>25 دقيقة + 5 راحة</strong><small>جلسات قصيرة تساعدك تحافظ على التركيز وتقلل الإرهاق.</small></button>
-          <button class="study-mode-card" type="button" data-study-mode="5217"><span class="mode-card-icon">⚡</span><b>52 / 17</b><strong>52 دقيقة + 17 راحة</strong><small>فترة تركيز أطول لمن يحتاج وقتاً للدخول في عمق المادة.</small></button>
-          <button class="study-mode-card" type="button" data-study-mode="deep90"><span class="mode-card-icon">🧠</span><b>التركيز العميق</b><strong>90 دقيقة + 20 راحة</strong><small>جلسة طويلة للمهام الصعبة والمحاضرات التي تحتاج اندماجاً.</small></button>
-          <button class="study-mode-card" type="button" data-study-mode="free"><span class="mode-card-icon">∞</span><b>نظامي الخاص</b><strong>وقت مفتوح</strong><small>مؤقت عادي بدون مدة محددة أو استراحة تلقائية.</small></button>
-        </div>
-        <div class="mode-selected-note" id="modeSelectedNote">اختر نظاماً حتى تظهر إعداداته هنا وتتمكن من بدء الدراسة.</div>
-      </section>
-        <div class="card timer-card">
+<div id="study" class="card timer-card">
+<div class="setup">
+<label>المادة<select id="pick"></select></label>
+<label>نظام الدراسة<select id="studyModeTitle">
+<option value="">اختر النظام</option>
+<option value="pomodoro">بومودورو · 25 / 5</option>
+<option value="5217">تركيز · 52 / 17</option>
+<option value="deep90">عميق · 90 / 20</option>
+<option value="free">وقت مفتوح</option>
+</select></label>
+</div>
           <div>
             <div class="timer-head">
 <h3>جلسة الدراسة</h3><button class="btn-xs" id="focus">ملء الشاشة</button>
@@ -103,6 +69,31 @@
           </div>
         </div>
 <span hidden id="selectedSubjectHome"></span>
+<div class="card daily">
+<div class="row"><h3>خطتي</h3><small id="taskCount"></small></div>
+<div class="dayBar"><button id="prevDate" aria-label="اليوم السابق">→</button><button id="planDate" title="العودة لليوم"></button><button id="nextDate" aria-label="اليوم التالي">←</button></div>
+<div id="legacy" hidden><input id="dayPlan" aria-label="الخطة الأسبوعية السابقة" maxlength="180"><button class="btn-xs" id="saveWeeklyPlanBtn">حفظ</button></div>
+<form id="taskForm"><input aria-label="مهمة اليوم" placeholder="أضف مهمة لهذا اليوم" maxlength="100" required type="text" id="taskText"><button class="btn primary">إضافة</button></form>
+<div id="tasks"></div></div>
+<div class="side">
+        <div class="card upcoming-exam-card" id="upcomingExamCard">
+          <div class="row"><h3>الامتحان القادم</h3><span class="exam-icon">▦</span></div>
+          <div id="upcomingExamHome"><p class="muted">أضف مواعيد امتحاناتك حتى تظهر هنا.</p></div>
+<button class="btn-xs" id="openPlan">إدارة الامتحانات</button></div>
+        <div class="card streak-card" id="streakCard">
+          <div class="streak-top"><span class="streak-flame" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2Q5 8 5 14a7 7 0 0 0 14 0l-2-6-4 4Z"/></svg></span><span class="streak-tag">سلسلة الاستمرار</span></div>
+          <div class="streak-number"><strong id="streakCount">0</strong><span>يوم متتالي</span></div>
+          <p id="streakMessage">ابدأ اليوم واصنع أول يوم في سلسلتك.</p>
+          <div class="streak-footer"><span>أفضل سلسلة</span><b id="bestStreak">0 أيام</b></div>
+        </div></div></div>
+<details id="plan"><summary>مواعيد الامتحانات</summary>
+        <div class="card planner-card">
+          <div class="planner-heading"><div><h3>مواعيد الامتحانات</h3><p>اعرف كم بقي على كل امتحان.</p></div><span>📅</span></div>
+          <div class="planner-form"><input id="examTitleInput" maxlength="70" placeholder="اسم الامتحان أو المادة"><input id="examDateInput" type="date"><select id="examSubjectInput"><option value="">بدون مادة محددة</option></select><button class="btn primary sm" id="addExamBtn" type="button">إضافة موعد</button></div>
+          <div id="examList" class="planner-list"><div class="empty">لا توجد مواعيد امتحانات.</div></div>
+        </div>
+</details>
+<div class="together"><details id="pair"><summary>ادرس مع صديق</summary><p id="pairInfo">اختر المادة ونظام الدراسة، ثم أنشئ رابطاً لجلسة تبدأ بعد دقيقتين. الرابط يشارك الموعد والنظام فقط.</p><button class="btn-xs" id="invite">إنشاء رابط</button><div id="meeting" hidden><input readonly dir="ltr" aria-label="رابط الموعد" id="pairLink"><button class="btn-xs" id="copyLink">نسخ الرابط</button><button class="btn-xs" id="join">تأكيد مشاركتي</button><button class="btn-xs" id="leave">إلغاء مشاركتي</button></div></details><div class="row"><button class="btn-xs" id="studyTogether">من يدرس الآن؟</button></div></div>
 </section>
     <section class="page" id="subjectsPage">
       <div class="section-title"><h2>موادي</h2></div>
@@ -174,7 +165,8 @@
           <div class="profile-fields-grid">
             <div class="field"><label for="nameInput">الاسم الظاهر</label><input id="nameInput" maxlength="24" placeholder="اكتب اسمك"></div>
             <div class="field"><label for="usernameInput">اسم المستخدم</label><input id="usernameInput" maxlength="24" placeholder="مثال: muslim_22" autocomplete="off"><small class="muted">حروف إنجليزية وأرقام وشرطة سفلية فقط.</small></div>
-            <div class="field"><label for="studyTypeInput">التخصص أو نوع الدراسة</label><select id="studyTypeInput"><option value="">اختر نوع دراستك</option><option>هندسة نفط وغاز</option><option>هندسة نفط</option><option>صيدلة</option><option>طب عام</option><option>هندسة أمن سيبراني</option><option>تربية إنجليزي</option><option>تربية أحياء</option></select></div>
+            <div class="field"><label for="studyTypeInput">التخصص أو نوع الدراسة</label><select id="studyTypeInput"><option value="">اختر نوع دراستك</option><option>هندسة نفط وغاز</option><option>هندسة نفط</option><option>صيدلة</option><option>طب عام</option><option>طب أسنان</option><option>هندسة أمن سيبراني</option><option>تربية إنجليزي</option><option>تربية أحياء</option><option value="__other">أخرى</option></select>
+<input id="customType" aria-label="تخصص آخر" maxlength="60" placeholder="اكتب تخصصك" hidden></div>
           </div>
           <div class="avatar-picker-wrap">
             <div class="avatar-picker-heading"><b>صورتك الرمزية</b><small id="avatarSourceNote">اختر شخصية كرتونية أو استخدم صورة Google.</small></div>
@@ -209,7 +201,7 @@
             <button type="button" class="theme-choice" data-theme-choice="light"><i class="theme-swatch sw-light"></i><span>فاتح</span></button>
           </div>
           <input id="themeSelect" type="hidden" value="blue">
-          <div class="setting-line sound-setting"><div><label for="navSoundInput">صوت التنقل</label><small>نغمة خفيفة عند الانتقال بين الصفحات.</small></div><input id="navSoundInput" type="checkbox"></div>
+          <div class="setting-line sound-setting"><div><label for="navSoundInput">أصوات رفيق</label><small>التنقل والضغط وبدء الجلسة والإنجازات.</small></div><input id="navSoundInput" type="checkbox"></div>
         </div>
         <div class="account-panel" id="accountPanel-security">
           <div class="panel-heading"><div><h3>الدخول والمزامنة</h3><p>سجّل الدخول لحفظ بياناتك ومزامنتها بين أجهزتك.</p></div><span class="panel-symbol">⌑</span></div>
@@ -259,7 +251,7 @@
 
 <nav class="tabs" aria-label="التنقل الرئيسي"><button class="tab active" data-page="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3Z"/></svg>الرئيسية</button>
 <button class="tab " data-page="subjectsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>موادي</button>
-<button class="tab " data-page="study"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 13l3-4M9 1h6"/></svg>الدراسة</button>
+
 <button class="tab " data-page="friendsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q5 1 4 7"/></svg>الأصدقاء</button>
 <button class="tab " data-page="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>حسابي</button>
 </nav>
@@ -286,18 +278,19 @@
 <dialog dir="rtl" id="recovery"><form id="passwordForm">
 <label>كلمة المرور الجديدة <input required type="password" autocomplete="new-password" minlength="8" id="newPassword"></label>
 <button class="btn-xs primary-xs">حفظ</button><button type="button" id="cancelRecovery">إلغاء</button><p id="resetStatus"></p></form></dialog>
-<script src="js/storage.js"></script>
-<script src="js/timer.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/stats.js"></script>
-<script src="js/subjects.js"></script>
-<script src="js/planner.js"></script>
-<script src="js/profile.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/friends.js"></script>
-<script src="js/sync.js"></script>
-<script src="js/library.js"></script>
-<script src="js/dashboard.js"></script>
-<script src="js/app.js"></script>
+<script src="js/storage.js?v=home2"></script>
+<script src="js/timer.js?v=home2"></script>
+<script src="js/navigation.js?v=home2"></script>
+<script src="js/stats.js?v=home2"></script>
+<script src="js/subjects.js?v=home2"></script>
+<script src="js/planner.js?v=home2"></script>
+<script src="js/profile.js?v=home2"></script>
+<script src="js/auth.js?v=home2"></script>
+<script src="js/friends.js?v=home2"></script>
+<script src="js/sync.js?v=home2"></script>
+<script src="js/library.js?v=home2"></script>
+<script src="js/dashboard.js?v=home2"></script>
+<script src="js/feedback.js?v=home2"></script>
+<script src="js/app.js?v=home2"></script>
 </body>
 </html>

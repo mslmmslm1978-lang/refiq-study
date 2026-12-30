@@ -2,8 +2,12 @@ function planData(){
   ensurePlanner();
   return data.planner.weeklyPlan;
 }
+let dayOffset=0;
+function plannedDay(){
+  const d=new Date();d.setDate(d.getDate()+dayOffset);return d;
+}
 function dailyTasks(){
-  const plan=planData(),key=localDayKey(new Date());
+  const plan=planData(),key=localDayKey(plannedDay());
   plan.days??={};
   return plan.days[key]??=[];
 }
@@ -13,19 +17,35 @@ function dashboard(){
   byId('target').textContent=duration(goal*60000);
   byId('ring').style.setProperty('--progress',percent+'%');
   byId('percent').textContent=percent+'٪';
-  byId('dayPlan').textContent=plan[new Date().getDay()]||'';
+  const day=plannedDay();
+  const previous=plan[day.getDay()]||'';
+  byId('legacy').hidden=!previous;
+  byId('dayPlan').value=previous;
+  byId('planDate').textContent=(dayOffset===0?'اليوم':dayOffset===1?'غداً':WEEKDAY_NAMES[day.getDay()])+' · '+day.toLocaleDateString('ar-IQ',{day:'numeric',month:'long'});
+  byId('prevDate').disabled=dayOffset<=-6;
+  byId('nextDate').disabled=dayOffset>=6;
   const tasks=dailyTasks();
   byId('taskCount').textContent=tasks.length?tasks.filter(t=>t.done).length+' من '+tasks.length:'';
-  byId('tasks').innerHTML=tasks.map((t,i)=>`<div><label><input type="checkbox" data-index="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span></label><button aria-label="حذف المهمة" data-drop="${i}">×</button></div>`).join('')||'<p class="muted">أضف أول مهمة لليوم</p>';
+  byId('tasks').innerHTML=tasks.map((t,i)=>`<div><label><input type="checkbox" data-index="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span></label><button aria-label="حذف المهمة" data-drop="${i}">×</button></div>`).join('')||'<p class="muted">لا توجد مهام لهذا اليوم</p>';
   const pick=byId('pick');
   pick.replaceChildren(new Option('اختر المادة',''),...data.subjects.map(s=>new Option(s.name,s.id)));
+  pick.add(new Option('＋ إضافة مادة','new'));
   pick.value=data.selectedSubjectId||'';
   timerControls();
 }
 function timerControls(){
   byId('pick').disabled=!!(data.running||data.elapsed||data.breakRunning);
-  byId('studyNow').textContent=data.breakRunning?'متابعة الاستراحة':data.running||data.elapsed?'متابعة الجلسة':'ابدأ الدراسة';
+  byId('studyModeTitle').disabled=byId('pick').disabled;
+  byId('studyModeTitle').value=data.studyMode||'';
 }
+byId('studyModeTitle').onchange=e=>{if(e.target.value)selectStudyMode(e.target.value);else timerControls()};
+byId('studyTypeInput').onchange=e=>{
+  byId('customType').hidden=e.target.value!=='__other';
+  if(!byId('customType').hidden)byId('customType').focus();
+};
+byId('prevDate').onclick=()=>{dayOffset--;dashboard()};
+byId('nextDate').onclick=()=>{dayOffset++;dashboard()};
+byId('planDate').onclick=()=>{dayOffset=0;dashboard()};
 function saveDashboard(){persistPlanner();dashboard()}
 byId('taskForm').onsubmit=e=>{
   e.preventDefault();
@@ -48,7 +68,7 @@ byId('goalForm').onsubmit=e=>{
 byId('openPlan').onclick=()=>{
   byId('plan').open=true;byId('plan').scrollIntoView({block:'start'});
 };
-byId('pick').onchange=e=>{data.selectedSubjectId=e.target.value||null;saveLocal();syncTimer();renderStats()};
+byId('pick').onchange=e=>{if(e.target.value==='new'){e.target.value=data.selectedSubjectId||'';showPage('subjectsPage');byId('newSubjectInput').focus();return}data.selectedSubjectId=e.target.value||null;saveLocal();syncTimer();renderStats()};
 const timerCard=document.querySelector('.timer-card');
 function focusMode(active){
   timerCard.classList.toggle('immersive',active);

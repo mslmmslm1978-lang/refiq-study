@@ -64,3 +64,40 @@ body:has(.immersive) .page{animation:none}
 #pair p{font-size:14px;color:var(--muted)}
 #meeting{display:flex;gap:7px;flex-wrap:wrap}
 #pairLink{flex:1 1 180px;min-width:0;background:var(--surface-d);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:6px}
+
+/* Session controls and the selected day's plan share the home view. */
+#home .today{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+#home .goal{padding:16px 5%}
+#home .greeting h2{font-size:21px;margin:2px 0 6px}
+#home .goal p{margin:0}
+#home #todayHours{font-size:20px}
+#home #ring{width:clamp(82px,12vw,115px);font-size:21px}
+#study{grid-row:auto;min-height:0;gap:12px}
+#study .clock{margin:6px auto;font-size:clamp(36px,6vw,66px)}
+#study:not(.immersive) :is(#timerHint,#timerSubject,#timerModeLabel,.timer-head h3){display:none}
+#study.immersive .setup{display:none}
+#study .timer-head{justify-content:space-between;flex-wrap:wrap}
+#study .actions{margin-top:0}
+.setup,.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#home .side{grid-column:1/-1}
+.setup label{color:var(--muted);font-size:12px;min-width:0}
+.setup select,#legacy input,#customType{display:block;width:100%;min-width:0;font:inherit;background:var(--surface-d);color:var(--text);border:1px solid var(--edge);border-radius:12px;padding:10px 6px;margin-top:5px}
+#home .setup select{width:100%;font-size:13px}
+.dayBar,#legacy,.together{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.dayBar{margin:12px 0;border-radius:14px;background:var(--accent-soft)}
+.dayBar button{border:none;background:none;color:var(--text);min-width:42px;min-height:42px}
+.dayBar button:disabled{opacity:.3}
+.together{align-items:start}
+.together details{flex:1;min-width:0}
+#study,.reward{isolation:isolate}
+.reward{position:fixed;top:14%;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;z-index:99999;background:var(--surface-a);border:1px solid var(--gold);box-shadow:0 12px 50px #0006;border-radius:20px;padding:18px 24px;color:var(--text);text-align:center;pointer-events:none}
+.reward strong{display:block;color:var(--gold);font-size:20px}
+.spark{position:fixed;width:7px;height:9px;border-radius:3px;pointer-events:none;z-index:99998}
+@media(max-width:850px){
+ #home .today,#home .side{grid-template-columns:minmax(0,1fr)}
+ #home .goal,#study{padding:12px 15px}
+ #study{gap:6px}
+ #study .clock{margin:0}
+ #study .actions button{padding:10px}
+ #home .goal h2{font-size:18px}
+}

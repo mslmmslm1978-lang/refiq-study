@@ -56,7 +56,7 @@ function renderStats() {
   renderStreak(); renderAchievements(); renderWeeklyChart(); renderStudyCalendar();
   const list = document.getElementById('sessionList');
   const recent = [...data.sessions].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,8);
-  if (!recent.length) { list.className = 'empty'; list.textContent = 'ما عندك جلسات مسجلة بعد. ابدأ أول جلسة من صفحة الدراسة!'; }
+  if (!recent.length) { list.className = 'empty'; list.textContent = 'ما عندك جلسات مسجلة بعد. ابدأ أول جلسة من الرئيسية!'; }
   else {
     list.className = 'rank-list';
     list.innerHTML = recent.map(s => `<div class="rank"><div class="rank-name"><strong>${escapeHtml(s.subjectName || 'جلسة دراسة')}</strong><div class="muted">${new Date(s.date).toLocaleString('ar-IQ')}</div></div><div class="rank-time">${escapeHtml(duration(s.duration || 0))}</div></div>`).join('');
@@ -77,6 +77,10 @@ function renderStreak() {
 }
 function renderAchievements() {
   const host = document.getElementById('achievementList'); if (!host) return;
+  const items=achievements();
+  host.innerHTML = items.map(x=>`<div class="achievement-chip ${x.earned?'earned':''}"><span class="achievement-icon">${x.icon}</span><span><b>${x.title}</b><small>${x.earned?'تم فتح الشارة':x.hint}</small></span></div>`).join('');
+}
+function achievements(){
   const totalMs = data.sessions.reduce((sum,s) => sum + (Number(s.duration)||0),0);
   const info = getStreakInfo();
   const items = [
@@ -85,7 +89,7 @@ function renderAchievements() {
     {icon:'⏳',title:'عشر ساعات',hint:'10 ساعات دراسة',earned:totalMs>=10*3600000},
     {icon:'🔥',title:'أسبوع متواصل',hint:'7 أيام متتالية',earned:info.best>=7}
   ];
-  host.innerHTML = items.map(x=>`<div class="achievement-chip ${x.earned?'earned':''}"><span class="achievement-icon">${x.icon}</span><span><b>${x.title}</b><small>${x.earned?'تم فتح الشارة':x.hint}</small></span></div>`).join('');
+  return items;
 }
 
 function renderWeeklyChart() {
