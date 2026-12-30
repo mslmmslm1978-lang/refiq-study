@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 <div class="shell">
@@ -18,22 +19,61 @@
       <div class="logo" id="topAvatar" aria-label="الصورة الشخصية">ر</div>
       <div>
         <h1 id="topBrandName">صديقي</h1>
-        <small>مساحتك للتركيز والإنجاز</small>
+<small>رفيق للدراسة</small>
       </div>
     </div>
     <div class="top-actions">
       <span class="sync-pill" id="syncStatus">وضع محلي</span>
-      <button class="user-pill" id="topUser" type="button" data-page-jump="account">👤 حسابي</button>
+<button id="topUser" hidden>حسابي</button>
     </div>
   </header>
 
   <main>
     <section class="page active" id="home">
-      <div class="welcome">
+      <div class="today">
+<div class="card goal">
+<div><div class="greeting">
         <small id="todayLabel">مساحة هادئة للإنجاز</small>
-        <h2>أهلاً، <span id="welcomeName">صديقي</span> 👋</h2>
-        <p>خطوة صغيرة اليوم تصنع فرقاً كبيراً غداً.</p>
+        <h2>أهلاً، <span id="welcomeName">صديقي</span></h2>
+</div>
+<div class="row"><h3>هدف اليوم</h3><button class="btn-xs" id="changeGoal">تعديل الهدف</button></div>
+<p><strong id="todayHours"></strong> من <span id="target"></span></p>
+<button class="btn primary" data-page-jump="study" id="studyNow">ابدأ الدراسة</button></div>
+<div id="ring"><strong id="percent"></strong></div></div>
+<div class="card daily">
+<div class="row"><h3>مهام اليوم</h3><small id="taskCount"></small></div>
+<p id="dayPlan"></p>
+<form id="taskForm"><input aria-label="مهمة اليوم" placeholder="ماذا تريد أن تنجز اليوم؟" maxlength="100" required type="text" id="taskText"><button class="btn primary">إضافة</button></form>
+<div id="tasks"></div></div>
+<div class="side">
+        <div class="card upcoming-exam-card" id="upcomingExamCard">
+          <div class="row"><h3>الامتحان القادم</h3><span class="exam-icon">▦</span></div>
+          <div id="upcomingExamHome"><p class="muted">أضف مواعيد امتحاناتك حتى تظهر هنا.</p></div>
+<button class="btn-xs" id="openPlan">عرض الخطة</button></div>
+        <div class="card streak-card" id="streakCard">
+          <div class="streak-top"><span class="streak-flame" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2Q5 8 5 14a7 7 0 0 0 14 0l-2-6-4 4Z"/></svg></span><span class="streak-tag">سلسلة الاستمرار</span></div>
+          <div class="streak-number"><strong id="streakCount">0</strong><span>يوم متتالي</span></div>
+          <p id="streakMessage">ابدأ اليوم واصنع أول يوم في سلسلتك.</p>
+          <div class="streak-footer"><span>أفضل سلسلة</span><b id="bestStreak">0 أيام</b></div>
+        </div></div></div>
+<details id="plan"><summary>الخطة الأسبوعية والامتحانات</summary>
+      <div class="planner-grid">
+        <div class="card planner-card">
+          <div class="planner-heading"><div><h3>مواعيد الامتحانات</h3><p>اعرف كم بقي على كل امتحان.</p></div><span>📅</span></div>
+          <div class="planner-form"><input id="examTitleInput" maxlength="70" placeholder="اسم الامتحان أو المادة"><input id="examDateInput" type="date"><select id="examSubjectInput"><option value="">بدون مادة محددة</option></select><button class="btn primary sm" id="addExamBtn" type="button">إضافة موعد</button></div>
+          <div id="examList" class="planner-list"><div class="empty">لا توجد مواعيد امتحانات.</div></div>
+        </div>
+        <div class="card planner-card weekly-plan-card">
+          <div class="planner-heading"><div><h3>خطة هذا الأسبوع</h3><p>اكتب أهم هدف دراسي لكل يوم.</p></div><span>🗓️</span></div>
+          <div class="weekly-plan-grid" id="weeklyPlanGrid"></div>
+          <button class="btn primary sm" id="saveWeeklyPlanBtn" type="button">حفظ الخطة الأسبوعية</button>
+        </div>
       </div>
+</details></section>
+<section class="page" id="study">
+<div class="row"><h2>الدراسة</h2><button class="btn-xs" id="studyTogether">من يدرس الآن؟</button></div>
+<div class="pick"><label for="pick">المادة</label><select id="pick"></select><button class="btn-xs" data-page-jump="subjectsPage">إضافة مادة</button></div>
+<details id="pair"><summary>ادرس مع صديق</summary><p id="pairInfo">اختر المادة ونظام الدراسة، ثم أنشئ رابطاً لجلسة تبدأ بعد دقيقتين. الرابط يشارك الموعد والنظام فقط.</p><button class="btn-xs" id="invite">إنشاء رابط</button><div id="meeting" hidden><input readonly dir="ltr" aria-label="رابط الموعد" id="pairLink"><button class="btn-xs" id="copyLink">نسخ الرابط</button><button class="btn-xs" id="join">تأكيد مشاركتي</button><button class="btn-xs" id="leave">إلغاء مشاركتي</button></div></details>
       <section class="mode-selector card" aria-labelledby="studyModeTitle">
         <div class="mode-heading"><div><span class="mode-eyebrow">اختر طريقة مذاكرتك</span><h3 id="studyModeTitle">كيف تحب تدرس اليوم؟</h3><p>اقرأ فكرة كل نظام واختر الأنسب لتركيزك.</p></div><span class="mode-heading-icon">◷</span></div>
         <div class="study-mode-grid">
@@ -44,11 +84,10 @@
         </div>
         <div class="mode-selected-note" id="modeSelectedNote">اختر نظاماً حتى تظهر إعداداته هنا وتتمكن من بدء الدراسة.</div>
       </section>
-      <div class="grid">
         <div class="card timer-card">
           <div>
             <div class="timer-head">
-              <h3>جلسة الدراسة</h3>
+<h3>جلسة الدراسة</h3><button class="btn-xs" id="focus">ملء الشاشة</button>
               <span class="status" id="timerStatus">● متوقف</span>
             </div>
             <div class="timer-mode-chip" id="timerModeLabel">لم يتم اختيار نظام</div>
@@ -63,128 +102,32 @@
             <button class="btn secondary" id="breakSkipBtn" type="button" hidden>إنهاء الاستراحة</button>
           </div>
         </div>
-        <div class="card">
-          <h3>إنجاز اليوم</h3>
-          <div class="stats">
-            <div class="stat"><small>درست اليوم</small><strong id="todayHours">0 د</strong></div>
-            <div class="stat"><small>المادة المختارة</small><strong id="selectedSubjectHome" style="font-size:17px">لا توجد</strong></div>
-          </div>
-          <div class="notice" style="margin-top:12px">اختر مادة من قائمة «موادي» حتى تُسجّل جلساتك عليها تلقائياً.</div>
-        </div>
-        <div class="card upcoming-exam-card" id="upcomingExamCard">
-          <div class="row"><h3>الامتحان القادم</h3><span class="exam-icon">▦</span></div>
-          <div id="upcomingExamHome"><p class="muted">أضف مواعيد امتحاناتك حتى تظهر هنا.</p></div>
-          <button class="btn-xs" type="button" data-page-jump="subjectsPage">إدارة الامتحانات والخطة ←</button>
-        </div>
-        <div class="card streak-card" id="streakCard">
-          <div class="streak-top"><span class="streak-flame" aria-hidden="true">🔥</span><span class="streak-tag">سلسلة الاستمرار</span></div>
-          <div class="streak-number"><strong id="streakCount">0</strong><span>يوم متتالي</span></div>
-          <p id="streakMessage">ابدأ اليوم واصنع أول يوم في سلسلتك.</p>
-          <div class="streak-footer"><span>أفضل سلسلة</span><b id="bestStreak">0 أيام</b></div>
-        </div>
-        <div class="card achievements-card">
-          <div class="row"><h3>إنجازاتك</h3><span class="achievement-cup">✦</span></div>
-          <p class="muted">شارات تُفتح تلقائياً مع تقدمك الدراسي.</p>
-          <div class="achievement-list" id="achievementList"></div>
-        </div>
-        <div class="card">
-          <div class="row"><h3>ترتيبك هذا الأسبوع</h3><span style="color:var(--gold)">🏆</span></div>
-          <div class="row">
-            <div><strong style="font-size:28px" id="myRank">—</strong><div class="muted">ترتيبك الحالي</div></div>
-            <div style="text-align:left"><strong style="font-size:23px" id="weekHours">0 د</strong><div class="muted">هذا الأسبوع</div></div>
-          </div>
-          <div class="notice">بسياسات العزل الحالية يظهر ترتيبك الخاص (والترتيب الجماعي يتطلب سياسة قراءة مخصصة).</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="timerPage">
-      <div class="section-title"><div><h2>توقيتي</h2><p class="muted">تابع رحلتك الدراسية وتطور وقتك</p></div><span class="time-page-icon">◷</span></div>
-      <div class="time-overview card">
-        <div class="time-overview-copy"><span>إجمالي وقت الدراسة هذا الأسبوع</span><strong id="sumWeek">0 د</strong><small>كل دقيقة تصنع فرقاً</small></div>
-        <div class="time-overview-icon">⌛</div>
-      </div>
-      <div class="stats time-stats">
-        <div class="stat"><small>اليوم</small><strong id="sumDay">0 د</strong></div>
-        <div class="stat"><small>هذا الشهر</small><strong id="sumMonth">0 د</strong></div>
-        <div class="stat"><small>عدد الجلسات</small><strong id="sessionCount">0</strong></div>
-        <div class="stat"><small>السلسلة الحالية</small><strong id="timerStreak">0 أيام</strong></div>
-      </div>
-      <div class="card time-chart-card">
-        <div class="time-card-heading"><div><h3>نشاطك خلال الأسبوع</h3><p>توزيع وقت الدراسة حسب أيام الأسبوع</p></div><span class="chart-mark">▥</span></div>
-        <div id="weeklyChart" class="weekly-chart"><div class="empty">لا توجد جلسات مسجلة بعد.</div></div>
-      </div>
-      <div class="card calendar-card">
-        <div class="time-card-heading"><div><h3>تقويم الدراسة</h3><p>الأيام التي أنجزت فيها جلسات دراسة</p></div><span class="calendar-month" id="calendarMonth"></span></div>
-        <div id="studyCalendar" class="study-calendar"></div>
-        <div class="calendar-legend"><span><i></i> يوم فيه دراسة</span><span><i class="today-dot"></i> اليوم</span></div>
-      </div>
-      <div class="card sessions-card">
-        <div class="time-card-heading"><div><h3>آخر الجلسات</h3><p>سجل إنجازاتك الأخيرة</p></div><span class="chart-mark">↗</span></div>
-        <div id="sessionList" class="empty">ما عندك جلسات مسجلة بعد.</div>
-      </div>
-    </section>
-
-    <section class="page" id="leaders">
-      <div class="section-title"><h2>المتصدرون</h2></div>
-      <div class="card">
-        <div class="segmented" style="margin-bottom:16px">
-          <button class="active" type="button" data-period="day">اليوم</button>
-          <button type="button" data-period="week">الأسبوع</button>
-          <button type="button" data-period="month">الشهر</button>
-        </div>
-        <div class="muted" id="leaderPeriodLabel" style="margin-bottom:10px">ترتيب اليوم</div>
-        <div class="rank-list" id="leaderList"></div>
-        <div class="notice">يعرض بيانات حسابك المحمية بـ RLS.</div>
-      </div>
-    </section>
-
+<span hidden id="selectedSubjectHome"></span>
+</section>
     <section class="page" id="subjectsPage">
       <div class="section-title"><h2>موادي</h2></div>
-      <div class="subjects-tool-intro">
-        <div class="subjects-tool-icon">▤</div><div><b>مساحة تنظيم موادك</b><p>أضف أغلفة للمحاضرات، دوّن ملاحظاتك، وتابع المهام الخاصة بكل مادة.</p></div>
-      </div>
       <div class="card">
         <h3>موادك الدراسية</h3>
         <div class="add-subject-row">
           <input id="newSubjectInput" maxlength="40" placeholder="اكتب اسم المادة التي تريد دراستها...">
           <button class="btn primary" id="addSubjectBtn" type="button">إضافة مادة</button>
         </div>
-        <div class="subject-grid" id="subjectGrid"></div>
-        <div class="notice">اختر المادة هنا، ثم ارجع إلى الرئيسية لبدء جلسة الدراسة. قائمة توقيتي مخصصة لمتابعة الإحصائيات والسجل فقط.</div>
-      </div>
-      <div class="planner-grid">
-        <div class="card planner-card">
-          <div class="planner-heading"><div><h3>مواعيد الامتحانات</h3><p>اعرف كم بقي على كل امتحان.</p></div><span>📅</span></div>
-          <div class="planner-form"><input id="examTitleInput" maxlength="70" placeholder="اسم الامتحان أو المادة"><input id="examDateInput" type="date"><select id="examSubjectInput"><option value="">بدون مادة محددة</option></select><button class="btn primary sm" id="addExamBtn" type="button">إضافة موعد</button></div>
-          <div id="examList" class="planner-list"><div class="empty">لا توجد مواعيد امتحانات.</div></div>
-        </div>
+        <div class="subject-grid" id="subjectGrid"></div></div>
+<details id="reviews"><summary>بطاقات المراجعة والاختبار الذاتي</summary>
         <div class="card planner-card">
           <div class="planner-heading"><div><h3>بطاقات المراجعة</h3><p>سؤال وجواب للمراجعة السريعة.</p></div><span>🗂️</span></div>
           <div class="planner-form"><select id="flashSubjectInput"><option value="">اختر المادة</option></select><input id="flashQuestionInput" maxlength="180" placeholder="اكتب السؤال"><textarea id="flashAnswerInput" maxlength="500" placeholder="اكتب الإجابة"></textarea><button class="btn primary sm" id="addFlashcardBtn" type="button">إنشاء بطاقة</button></div>
-          <div id="flashcardList" class="planner-list"><div class="empty">أنشئ أول بطاقة مراجعة.</div></div>
-        </div>
-        <div class="card planner-card weekly-plan-card">
-          <div class="planner-heading"><div><h3>خطة هذا الأسبوع</h3><p>اكتب أهم هدف دراسي لكل يوم.</p></div><span>🗓️</span></div>
-          <div class="weekly-plan-grid" id="weeklyPlanGrid"></div>
-          <button class="btn primary sm" id="saveWeeklyPlanBtn" type="button">حفظ الخطة الأسبوعية</button>
-        </div>
-      </div>
-    </section>
-
+          <label>عرض بطاقات <select id="reviewFilter"></select></label><div id="flashcardList" class="planner-list"><div class="empty">أنشئ أول بطاقة مراجعة.</div></div>
+        </div></details>
+</section>
     <section class="page" id="friendsPage">
-      <div class="section-title"><div><h2>مجتمعك الدراسي</h2><p class="muted">تابع زملاءك وشوف من يدرس حالياً.</p></div><button class="btn secondary sm" id="refreshFriendsBtn" type="button">↻ تحديث</button></div>
-      <div class="card friend-search-card">
+<div class="row"><h2>الأصدقاء</h2><button class="btn-xs" id="refreshFriendsBtn">تحديث</button><button class="btn-xs" id="bell" aria-label="طلبات الصداقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3ZM10 21h4"/></svg><span id="requestsCount"></span></button></div>
+<div class="switches"><button data-pane="people">أصدقائي</button><button data-pane="leaders">المتصدرون</button><button data-pane="challenge">التحديات</button></div>
+<div id="people" class="pane">      <div class="card friend-search-card">
         <div class="friend-search-title"><span class="friend-search-icon">⌕</span><div><h3>اعثر على زملائك</h3><small>ابحث باسم المستخدم وأرسل طلب صداقة.</small></div></div>
         <div class="friend-search-row"><input id="friendSearchInput" maxlength="24" placeholder="اسم المستخدم مثلاً: student_22"><button class="btn primary" id="friendSearchBtn" type="button">بحث</button></div>
         <div id="friendSearchResults" class="friend-results empty">ابحث عن زملائك للبدء.</div>
-      </div>
-      <div class="card friend-section-card">
-        <div class="friend-section-heading"><div><h3>طلبات الصداقة</h3><small>الطلبات التي تنتظر موافقتك</small></div><span class="friend-section-icon">✉</span></div>
-        <div id="friendRequests" class="friend-request-list empty">لا توجد طلبات حالياً.</div>
-<div id="relations"></div>
-      </div>
-      <div class="card friend-section-card">
+      </div>      <div class="card friend-section-card">
         <div class="friend-section-heading"><div><h3>أصدقائي</h3><small id="friendCount">قائمة زملائك الدراسية</small></div><span class="friend-section-icon">♧</span></div>
         <div class="friend-filters" role="group" aria-label="تصفية الأصدقاء">
           <button type="button" class="friend-filter active" data-friend-filter="all">الكل</button>
@@ -193,9 +136,22 @@
         </div>
         <div id="friendList" class="friend-grid empty">سجّل الدخول لعرض أصدقائك.</div>
       </div>
-      <div class="notice">تظهر التخصصات والحالة العامة فقط. البريد الإلكتروني ومعلومات تسجيل الدخول لا تظهر للأصدقاء.</div>
-    </section>
-
+      <div class="notice">تظهر التخصصات والحالة العامة فقط. البريد الإلكتروني ومعلومات تسجيل الدخول لا تظهر للأصدقاء.</div></div>
+<div id="requests" class="pane" hidden>      <div class="card friend-section-card">
+        <div class="friend-section-heading"><div><h3>طلبات الصداقة</h3><small>الطلبات التي تنتظر موافقتك</small></div><span class="friend-section-icon">✉</span></div>
+        <div id="friendRequests" class="friend-request-list empty">لا توجد طلبات حالياً.</div>
+<div id="relations"></div>
+      </div></div>
+<div id="leaders" class="pane" hidden>      <div class="card">
+        <div class="segmented" style="margin-bottom:16px">
+          <button class="active" type="button" data-period="day">اليوم</button>
+          <button type="button" data-period="week">الأسبوع</button>
+          <button type="button" data-period="month">الشهر</button>
+        </div>
+        <div class="muted" id="leaderPeriodLabel" style="margin-bottom:10px">ترتيب اليوم</div>
+        <div class="rank-list" id="leaderList"></div></div></div>
+<div id="challenge" class="pane card" hidden><h3>تحدّي الأسبوع</h3><p>أكمل ٥ ساعات دراسة خلال هذا الأسبوع وقارن تقدّمك بأصدقائك.</p><div id="contest"></div></div>
+</section>
     <section class="page" id="account">
       <div class="section-title account-heading"><div><h2>حسابي</h2><p class="muted">ملفك الشخصي وإدارة تجربتك في رفيق</p></div><span class="account-kicker">MY SPACE</span></div>
       <div class="profile-hero card">
@@ -205,14 +161,14 @@
       </div>
       <div class="account-shortcuts">
         <button class="shortcut-card" type="button" data-page-jump="friendsPage"><span class="shortcut-icon">♧</span><span><b>الأصدقاء</b><small>اعثر على زملائك وتابع تقدمهم</small></span><i>←</i></button>
-        <div class="shortcut-card static-shortcut"><span class="shortcut-icon">◷</span><span><b>نشاطك الدراسي</b><small>راجع وقتك وجلساتك وإنجازك</small></span><i>✦</i></div>
+<button class="shortcut-card" data-account-tab="activity">نشاطي وإنجازاتي ←</button>
       </div>
       <div class="account-card card">
         <div class="account-tabs" role="tablist" aria-label="أقسام الحساب">
           <button type="button" class="account-tab active" data-account-tab="profile">الملف الشخصي</button>
           <button type="button" class="account-tab" data-account-tab="settings">التفضيلات</button>
           <button type="button" class="account-tab" data-account-tab="security">الحساب والدخول</button>
-        </div>
+<button class="account-tab" data-account-tab="activity">تقدمي</button></div>
         <div class="account-panel active" id="accountPanel-profile">
           <div class="panel-heading"><div><h3>معلوماتك</h3><p>هذه البيانات تظهر لك وتساعد أصدقاءك على التعرف عليك.</p></div><span class="panel-symbol">✎</span></div>
           <div class="profile-fields-grid">
@@ -268,19 +224,47 @@
           <button class="btn secondary account-logout-btn" id="logoutBtn" type="button" hidden>تسجيل الخروج من حسابك</button>
           <div class="account-security-note"><span>🔒</span><p>بيانات حسابك تُدار عبر Supabase. لا تشارك كلمة مرورك مع أي شخص.</p></div>
         </div>
+<div class="account-panel" id="accountPanel-activity">        <div class="card achievements-card">
+          <div class="row"><h3>إنجازاتك</h3><span class="achievement-cup">✦</span></div>
+          <p class="muted">شارات تُفتح تلقائياً مع تقدمك الدراسي.</p>
+          <div class="achievement-list" id="achievementList"></div>
+        </div><h3>تقدمي الدراسي</h3>
+      <div class="time-overview card">
+        <div class="time-overview-copy"><span>إجمالي وقت الدراسة هذا الأسبوع</span><strong id="sumWeek">0 د</strong><small>كل دقيقة تصنع فرقاً</small></div>
+        <div class="time-overview-icon">⌛</div>
+      </div>
+      <div class="stats time-stats">
+        <div class="stat"><small>اليوم</small><strong id="sumDay">0 د</strong></div>
+        <div class="stat"><small>هذا الشهر</small><strong id="sumMonth">0 د</strong></div>
+        <div class="stat"><small>عدد الجلسات</small><strong id="sessionCount">0</strong></div>
+        <div class="stat"><small>السلسلة الحالية</small><strong id="timerStreak">0 أيام</strong></div>
+      </div>
+      <div class="card time-chart-card">
+        <div class="time-card-heading"><div><h3>نشاطك خلال الأسبوع</h3><p>توزيع وقت الدراسة حسب أيام الأسبوع</p></div><span class="chart-mark">▥</span></div>
+        <div id="weeklyChart" class="weekly-chart"><div class="empty">لا توجد جلسات مسجلة بعد.</div></div>
+      </div>
+      <div class="card calendar-card">
+        <div class="time-card-heading"><div><h3>تقويم الدراسة</h3><p>الأيام التي أنجزت فيها جلسات دراسة</p></div><span class="calendar-month" id="calendarMonth"></span></div>
+        <div id="studyCalendar" class="study-calendar"></div>
+        <div class="calendar-legend"><span><i></i> يوم فيه دراسة</span><span><i class="today-dot"></i> اليوم</span></div>
+      </div>
+      <div class="card sessions-card">
+        <div class="time-card-heading"><div><h3>آخر الجلسات</h3><p>سجل إنجازاتك الأخيرة</p></div><span class="chart-mark">↗</span></div>
+        <div id="sessionList" class="empty">ما عندك جلسات مسجلة بعد.</div>
+      </div></div>
       </div>
     </section>
   </main>
 </div>
 
-<nav class="tabs">
-  <button class="tab active" type="button" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
-  <button class="tab" type="button" data-page="timerPage"><span class="ico">◷</span>توقيتي</button>
-  <button class="tab" type="button" data-page="leaders"><span class="ico">♛</span>المتصدرون</button>
-  <button class="tab" type="button" data-page="subjectsPage"><span class="ico">▤</span>موادي</button>
-  <button class="tab" type="button" data-page="friendsPage"><span class="ico">♧</span>الأصدقاء</button>
-  <button class="tab" type="button" data-page="account"><span class="ico">♙</span>حسابي</button>
+<nav class="tabs" aria-label="التنقل الرئيسي"><button class="tab active" data-page="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3Z"/></svg>الرئيسية</button>
+<button class="tab " data-page="subjectsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>موادي</button>
+<button class="tab " data-page="study"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 13l3-4M9 1h6"/></svg>الدراسة</button>
+<button class="tab " data-page="friendsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q5 1 4 7"/></svg>الأصدقاء</button>
+<button class="tab " data-page="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>حسابي</button>
 </nav>
+<div hidden><span id="weekHours"></span><span id="myRank"></span></div>
+<dialog id="goalDialog"><form id="goalForm"><label>هدف الدراسة بالدقائق<input type="number" min="1" max="1440" required id="goalMinutes"></label><button class="btn primary">حفظ</button><button type="button" id="cancelGoal" class="btn-xs">إلغاء</button></form></dialog>
 
 <div class="toast" id="toast">تم حفظ إعداداتك بنجاح.</div>
 <div class="profile-modal" id="friendProfileModal" hidden role="dialog" aria-modal="true" aria-labelledby="friendProfileName">
@@ -312,6 +296,8 @@
 <script src="js/auth.js"></script>
 <script src="js/friends.js"></script>
 <script src="js/sync.js"></script>
+<script src="js/library.js"></script>
+<script src="js/dashboard.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

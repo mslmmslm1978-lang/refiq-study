@@ -76,7 +76,8 @@ function showPage(pageId, tabElement) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === pageId));
   if (pageId === 'timerPage') renderStats();
   if (pageId === 'subjectsPage') renderSubjects();
-  if (pageId === 'friendsPage') refreshFriends();
+  if(pageId==='friendsPage'){openPane('people');refreshFriends()}
+  if(pageId==='home'){dashboard();renderStats();renderUpcomingExam()}
   if (pageId === 'leaders') renderLeaders();
   if (pageId === 'account') renderProfileFields();
 

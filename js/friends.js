@@ -83,6 +83,7 @@ async function refreshFriends() {
     friendProfilesCache = friends;
     renderFriendCards(); renderRelations();
     const requests = Array.isArray(requestsRes.data) ? requestsRes.data : [];
+    byId("requestsCount").textContent=requests.length||"";
     const requestHost=document.getElementById('friendRequests');
     requestHost.className='friend-request-list';
     requestHost.innerHTML = requests.length ? requests.map(r=>{

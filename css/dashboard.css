@@ -1,0 +1,66 @@
+[hidden]{display:none!important}
+.today,.side{display:grid;gap:18px}
+.today{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.today .card{margin:0;min-width:0}
+.today .goal{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 6%;background:radial-gradient(ellipse at 10% 70%,var(--accent-soft),transparent 60%),linear-gradient(120deg,var(--surface-c),var(--surface-b))}
+.goal .row{gap:18px;flex-wrap:wrap}
+.goal p{color:var(--muted);margin:14px 0}
+#todayHours{font-size:clamp(21px,3vw,36px);color:var(--text)}
+#ring{display:grid;place-items:center;isolation:isolate;position:relative;width:clamp(95px,17vw,176px);flex:none;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--blue) var(--progress,0%),var(--edge) 0);font-size:clamp(18px,3vw,34px);direction:ltr}
+#ring:before{content:"";position:absolute;inset:9%;border-radius:50%;background:var(--surface-b);z-index:-1}
+.side{align-content:start}
+#dayPlan{color:var(--blue);overflow-wrap:anywhere}
+#taskForm,.pick,.switches,#tasks>div,#tasks label,#bell{display:flex;align-items:center;gap:10px}
+#taskForm,.pick,.switches{margin:18px 0}
+#taskForm input,.pick select{flex:1;min-width:0;width:0}
+#tasks>div{padding:13px 0;justify-content:space-between;border-bottom:1px solid var(--edge)}
+#tasks label{cursor:pointer;overflow-wrap:anywhere}
+#tasks input{accent-color:var(--blue2);width:19px;height:19px;flex:none}
+#tasks input:checked+span{text-decoration:line-through;color:var(--muted)}
+#tasks button{background:none;border:0;color:var(--muted);font-size:22px}
+#openPlan{margin-top:14px}
+#goalDialog{margin:auto;border:1px solid var(--edge);background:var(--surface-a);color:var(--text);padding:24px;border-radius:20px;width:min(90vw,360px)}
+#goalDialog input{display:block;margin:14px 0}
+#goalDialog::backdrop{background:#020813aa}
+#plan,#reviews{margin-block:18px;scroll-margin-top:110px}
+#plan>summary,#reviews>summary{cursor:pointer;border-radius:16px;background:var(--surface-a);padding:17px;border:1px solid var(--edge);font-weight:bold;margin-bottom:12px}
+.switches button{flex:1;border:1px solid var(--edge);background:var(--surface-a);color:var(--muted);font:inherit;font-weight:bold;border-radius:14px;padding:10px 3px}
+.switches [aria-pressed=true]{background:var(--accent-soft);color:var(--blue);border-color:var(--blue)}
+#contest progress,.subject progress{width:100%;accent-color:var(--blue)}
+.account-tabs,.subject-actions{flex-wrap:wrap}
+.timer-card.immersive{position:fixed;inset:0;z-index:9999;width:100%;height:100dvh;border-radius:0;justify-content:center;gap:32px;overflow:auto;background:var(--surface-b)}
+body:has(.immersive) .tabs,body:has(.immersive) .top{display:none}
+body:has(.immersive) .page{animation:none}
+#accountPanel-activity .card{margin-block:16px}
+@media(max-width:720px){
+.today{grid-template-columns:minmax(0,1fr);gap:12px}
+.today .goal{padding:16px;gap:8px}
+.goal .row{gap:5px}
+.goal .btn-xs{font-size:10px}
+.switches{gap:5px;font-size:12px}
+.tabs .tab{min-width:0;font-size:10px;padding-inline:0}
+.pick{font-size:12px}
+#taskForm button{width:auto}
+}
+#taskText,#goalMinutes,#pick,#reviewFilter{border:1px solid var(--edge);background:var(--surface-d);color:var(--text);border-radius:13px;padding:12px;font:inherit;font-size:14px}
+#taskText:focus,#pick:focus{outline:2px solid var(--blue)}
+.greeting small{color:var(--muted)}
+.greeting h2{margin:4px 0 20px;font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere}
+.goal>div:first-child{min-width:0}
+#reviewFilter{margin:8px;max-width:65%}
+#reviews{scroll-margin-top:105px}
+.filePick{display:grid;gap:6px;color:var(--muted);font-size:12px}
+.filePick input{width:100%;min-width:0}
+.files>div{display:flex;justify-content:space-between;gap:6px}
+.files button{background:none;border:0;color:var(--blue);overflow-wrap:anywhere;font:inherit;font-size:12px}
+.files button+button{color:var(--red)}
+.subject progress{height:7px}
+.subject-tools-body>*{min-width:0}
+#contest p{margin-top:12px}
+#bell{min-width:44px;justify-content:center}
+@media(max-width:420px){.daily #taskForm .btn{padding:12px}.greeting small{font-size:11px}.goal h3{font-size:14px}}
+#pair{margin-bottom:16px;padding:10px 15px;border-radius:14px;background:var(--surface-a);border:1px solid var(--edge)}
+#pair summary{cursor:pointer;font-weight:bold}
+#pair p{font-size:14px;color:var(--muted)}
+#meeting{display:flex;gap:7px;flex-wrap:wrap}
+#pairLink{flex:1 1 180px;min-width:0;background:var(--surface-d);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:6px}

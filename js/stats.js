@@ -8,7 +8,7 @@ function startOfWeek(date = new Date()) {
 }
 const STREAK_MIN_DURATION_MS = 5 * 60 * 1000;
 function localDayKey(value) {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Baghdad', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date(value));
+  const parts = new Intl.DateTimeFormat('en-CA', { year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date(value));
   const get = type => parts.find(p => p.type === type)?.value || '00';
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
@@ -56,7 +56,7 @@ function renderStats() {
   renderStreak(); renderAchievements(); renderWeeklyChart(); renderStudyCalendar();
   const list = document.getElementById('sessionList');
   const recent = [...data.sessions].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,8);
-  if (!recent.length) { list.className = 'empty'; list.textContent = 'ما عندك جلسات مسجلة بعد. ابدأ أول جلسة من الرئيسية!'; }
+  if (!recent.length) { list.className = 'empty'; list.textContent = 'ما عندك جلسات مسجلة بعد. ابدأ أول جلسة من صفحة الدراسة!'; }
   else {
     list.className = 'rank-list';
     list.innerHTML = recent.map(s => `<div class="rank"><div class="rank-name"><strong>${escapeHtml(s.subjectName || 'جلسة دراسة')}</strong><div class="muted">${new Date(s.date).toLocaleString('ar-IQ')}</div></div><div class="rank-time">${escapeHtml(duration(s.duration || 0))}</div></div>`).join('');

@@ -66,6 +66,7 @@ async function bootstrap(){
   data=loadLocalData();
   renderStudyModes();renderAll();renderProfileFields();updateAuthUI();
   document.body.inert=false;
+  checkInvite();
   if(currentUser){
     if(recover||sessionStorage.getItem('recover')){
       sessionStorage.removeItem('recover');byId('recovery').showModal();recover=false;

@@ -70,6 +70,7 @@ if(currentUser) await flushPending();
 
 
 function syncTimer() {
+  timerControls();
   const mode=getStudyMode(), breaking=!!data.breakRunning;
   const focusMs=currentElapsed();
   const focusGoal=(mode?.focus||0)*60000;

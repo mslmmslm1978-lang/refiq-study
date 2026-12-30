@@ -18,7 +18,7 @@ document.getElementById('subjectGrid').addEventListener('click', e => {
   const study = e.target.closest('[data-study-subject]');
   const del = e.target.closest('[data-delete-subject]');
 if((select||study)&&(data.running||data.elapsed))return showToast('أنهِ الجلسة قبل تغيير المادة');  if (select) { data.selectedSubjectId = select.dataset.selectSubject; saveLocal(); renderAll(); showToast('تم اختيار المادة.'); }
-  if (study) { data.selectedSubjectId = study.dataset.studySubject; saveLocal(); renderAll(); showPage('home'); showToast('تم اختيار المادة. ابدأ جلستك من الرئيسية.'); }
+  if (study) { data.selectedSubjectId = study.dataset.studySubject; saveLocal(); renderAll(); showPage('study'); }
   if (del) deleteSubject(del.dataset.deleteSubject);
 });
 document.getElementById('subjectGrid').addEventListener('input',e=>{const note=e.target.closest('[data-subject-note]');if(note){const subject=data.subjects.find(s=>s.id===note.dataset.subjectNote);if(subject){subject.notes=note.value;saveLocal();}}});
