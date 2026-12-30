@@ -101,3 +101,23 @@ body:has(.immersive) .page{animation:none}
  #study .actions button{padding:10px}
  #home .goal h2{font-size:18px}
 }
+#studyModeTitle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#studyModeTitle button{--tint:var(--blue);background:var(--surface-d);border:1px solid var(--edge);border-radius:15px;color:var(--text);padding:10px 0;display:grid;justify-items:center;gap:3px;transition:transform .18s,background .2s;font-size:13px}
+#studyModeTitle button:nth-child(2){--tint:var(--green)}
+#studyModeTitle button:nth-child(3){--tint:var(--gold)}
+#studyModeTitle button:nth-child(4){--tint:#bf9cff}
+#studyModeTitle svg{height:24px;fill:none;stroke:var(--tint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#studyModeTitle small{font-size:12px;color:var(--muted)}
+#studyModeTitle button.active{border-color:var(--tint);background:color-mix(in srgb,var(--tint) 16%,var(--surface-d));transform:translateY(-2px)}
+@media(prefers-reduced-motion:no-preference){
+#studyModeTitle .active svg{animation:lift .4s ease-out}
+@keyframes lift{50%{transform:translateY(-4px) rotate(-12deg) scale(1.14)}}
+}
+#guide{font-size:13px;line-height:1.65;color:var(--text);text-align:center;overflow-wrap:anywhere}
+#sessionTrack{height:5px;border-radius:10px;background:var(--edge);overflow:hidden}
+#sessionTrack div{background:linear-gradient(90deg,var(--blue),var(--green));height:100%;transform-origin:right;transition:transform 1s linear}
+#recap{padding:13px;background:var(--accent-soft);border-radius:15px;overflow-wrap:anywhere;font-size:14px}
+#recap p{margin:6px 0}
+#recap button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#closeRecap{float:left;background:none;color:var(--text);font-size:20px;border:0}
+@media(max-width:420px){#studyModeTitle button{padding:7px 0;font-size:12px}#studyModeTitle svg{height:20px}}

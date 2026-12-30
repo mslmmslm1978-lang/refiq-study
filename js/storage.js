@@ -60,7 +60,7 @@ function loadLocalData() {
         sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
         subjects: normalizeSubjects(parsed.subjects),
         elapsed: Number(parsed.elapsed) || 0,
-sessionId:parsed.sessionId, firstStart:parsed.firstStart, plannerDirty:!!parsed.plannerDirty,        running: Boolean(parsed.running),
+focusTask:parsed.focusTask||null,sessionId:parsed.sessionId, firstStart:parsed.firstStart, plannerDirty:!!parsed.plannerDirty,        running: Boolean(parsed.running),
         startedAt: parsed.startedAt ? Number(parsed.startedAt) : null
       };
       if (d.running && d.startedAt) { d.elapsed += Math.max(0, now - d.startedAt); d.startedAt = now; }

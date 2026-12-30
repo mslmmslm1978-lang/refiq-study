@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<link rel="stylesheet" href="css/main.css?v=home2">
-<link rel="stylesheet" href="css/dashboard.css?v=home2">
+<link rel="stylesheet" href="css/main.css?v=flow1">
+<link rel="stylesheet" href="css/dashboard.css?v=flow1">
 </head>
 <body>
 <div class="shell">
@@ -43,14 +43,15 @@
 <div id="study" class="card timer-card">
 <div class="setup">
 <label>المادة<select id="pick"></select></label>
-<label>نظام الدراسة<select id="studyModeTitle">
-<option value="">اختر النظام</option>
-<option value="pomodoro">بومودورو · 25 / 5</option>
-<option value="5217">تركيز · 52 / 17</option>
-<option value="deep90">عميق · 90 / 20</option>
-<option value="free">وقت مفتوح</option>
-</select></label>
+<label>هدف الجلسة<select id="sessionTask"></select></label>
 </div>
+<div id="studyModeTitle" role="group" aria-label="اختر نظام الدراسة"><button data-study-mode="pomodoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg><b>مراجعة</b><small>25 د</small></button>
+<button data-study-mode="5217"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b>محاضرة</b><small>52 د</small></button>
+<button data-study-mode="deep90"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9m-5 0v5h5"/></svg><b>تعمّق</b><small>90 د</small></button>
+<button data-study-mode="free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C7 3 2 7 2 12S7 21 12 12 22 7 22 12 17 21 12 12"/></svg><b>حرّ</b><small>مفتوح</small></button>
+</div>
+<div id="guide" aria-live="polite"></div>
+<div id="sessionTrack" hidden><div></div></div>
           <div>
             <div class="timer-head">
 <h3>جلسة الدراسة</h3><button class="btn-xs" id="focus">ملء الشاشة</button>
@@ -66,6 +67,12 @@
             <button class="btn secondary" id="pauseBtn" type="button" hidden>إيقاف مؤقت</button>
             <button class="btn danger" id="finishBtn" type="button" hidden>إنهاء الجلسة</button>
             <button class="btn secondary" id="breakSkipBtn" type="button" hidden>إنهاء الاستراحة</button>
+          </div>
+          <div id="recap" hidden>
+            <button id="closeRecap" aria-label="إغلاق المراجعة">×</button>
+            <strong>اختبر نفسك من الذاكرة</strong>
+            <p id="recall"></p><button class="btn-xs" id="reveal">عرض الإجابة</button><p hidden id="solution"></p>
+            <button class="btn-xs primary-xs" id="completeTask">أنجزت المهمة ✓</button>
           </div>
         </div>
 <span hidden id="selectedSubjectHome"></span>
@@ -278,19 +285,19 @@
 <dialog dir="rtl" id="recovery"><form id="passwordForm">
 <label>كلمة المرور الجديدة <input required type="password" autocomplete="new-password" minlength="8" id="newPassword"></label>
 <button class="btn-xs primary-xs">حفظ</button><button type="button" id="cancelRecovery">إلغاء</button><p id="resetStatus"></p></form></dialog>
-<script src="js/storage.js?v=home2"></script>
-<script src="js/timer.js?v=home2"></script>
-<script src="js/navigation.js?v=home2"></script>
-<script src="js/stats.js?v=home2"></script>
-<script src="js/subjects.js?v=home2"></script>
-<script src="js/planner.js?v=home2"></script>
-<script src="js/profile.js?v=home2"></script>
-<script src="js/auth.js?v=home2"></script>
-<script src="js/friends.js?v=home2"></script>
-<script src="js/sync.js?v=home2"></script>
-<script src="js/library.js?v=home2"></script>
-<script src="js/dashboard.js?v=home2"></script>
-<script src="js/feedback.js?v=home2"></script>
-<script src="js/app.js?v=home2"></script>
+<script src="js/storage.js?v=flow1"></script>
+<script src="js/timer.js?v=flow1"></script>
+<script src="js/navigation.js?v=flow1"></script>
+<script src="js/stats.js?v=flow1"></script>
+<script src="js/subjects.js?v=flow1"></script>
+<script src="js/planner.js?v=flow1"></script>
+<script src="js/profile.js?v=flow1"></script>
+<script src="js/auth.js?v=flow1"></script>
+<script src="js/friends.js?v=flow1"></script>
+<script src="js/sync.js?v=flow1"></script>
+<script src="js/library.js?v=flow1"></script>
+<script src="js/dashboard.js?v=flow1"></script>
+<script src="js/feedback.js?v=flow1"></script>
+<script src="js/app.js?v=flow1"></script>
 </body>
 </html>

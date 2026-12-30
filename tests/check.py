@@ -44,6 +44,12 @@ with sync_playwright() as p:
  t.check('#tasks input')
  t.reload()
  assert ev("dailyTasks()[0].done&&planData().goal===90")
+ t.fill('#taskText','درس اليوم')
+ t.click('#taskForm button')
+ t.select_option('#sessionTask',label='درس اليوم')
+ for mode in ['5217','deep90','free','pomodoro']:
+  t.click('[data-study-mode="'+mode+'"]')
+  assert ev("data.studyMode") == mode
  t.click('#openPlan')
  assert ev('byId("plan").open')
  t.click('[data-page="friendsPage"]')
@@ -57,8 +63,15 @@ with sync_playwright() as p:
  for w in [320,390,768,1366]:
   t.set_viewport_size(dict(width=w,height=800))
   assert ev('''()=>[...document.querySelectorAll(".page[id]")].every(el=>{showPage(el.id);return document.documentElement.scrollWidth<=innerWidth})'''),w
- ev("""async()=>{byId('newSubjectInput').value='رياضيات';await addSubject();selectStudyMode('pomodoro');startTimer();data.startedAt-=5000;byId('finishBtn').click()}""")
+ ev("""async()=>{byId('newSubjectInput').value='رياضيات';await addSubject();data.planner.flashcards.push({id:'test',subjectId:data.selectedSubjectId,question:'Question',answer:'Answer'});selectStudyMode('pomodoro');startTimer();data.startedAt-=5000;byId('finishBtn').click()}""")
  assert t.is_visible('.reward')
+ ev('showPage("home")')
+ assert t.is_visible('#recap')
+ assert t.inner_text('#recall')=='Question' and not t.is_visible('#solution')
+ t.click('#reveal')
+ assert t.inner_text('#solution')=='Answer'
+ t.click('#completeTask')
+ assert ev("dailyTasks()[1].done")
  t.click('[data-page="subjectsPage"]')
  t.click('[data-book] summary')
  t.set_input_files('[data-pdf]',dict(name='lesson.pdf',mimeType='application/pdf',buffer=b'%PDF-1.4'))

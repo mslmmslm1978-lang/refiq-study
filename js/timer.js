@@ -15,7 +15,7 @@ function selectStudyMode(key){
   if(data.running || data.breakRunning || data.elapsed>0){showToast('أنهِ الجلسة الحالية قبل تغيير نظام الدراسة.');return;}
   if(!STUDY_MODES[key]) return;
   data.studyMode=key; saveLocal(); renderStudyModes(); syncTimer();
-  showToast('تم اختيار نظام '+STUDY_MODES[key].name+'.');
+  updateGuide();
 }
 function currentElapsed() {
   return (Number(data.elapsed) || 0) + ((data.running && data.startedAt) ? Math.max(0, Date.now() - data.startedAt) : 0);
@@ -33,6 +33,7 @@ function startTimer() {
     return;
   }
 if(!data.elapsed){data.firstStart=Date.now();data.sessionId=crypto.randomUUID()}
+  byId('recap').hidden=true;
   effect('start');
   if(!data.elapsed)burst(byId('clock'),22);
   data.running = true; data.startedAt = Date.now();
@@ -56,6 +57,7 @@ const goal=(getStudyMode()?.focus||0)*60000;
   const subject = data.subjects.find(s => s.id === data.selectedSubjectId);
   const sessionItem = {clientId:data.sessionId||crypto.randomUUID(),date:new Date(data.firstStart||end-ms).toISOString(),endedAt:new Date(end).toISOString(),duration:ms,subjectId:data.selectedSubjectId,subjectName:subject?subject.name:'مادة محذوفة',studyMode:data.studyMode||'free'};
   const before=milestones();
+  const linked=data.focusTask;data.focusTask=null;
   data.sessions.push(sessionItem);
   if (subject) { subject.totalMs=(subject.totalMs||0)+ms; subject.sessionCount=(subject.sessionCount||0)+1; }
   const mode=getStudyMode();
@@ -63,6 +65,7 @@ const goal=(getStudyMode()?.focus||0)*60000;
   if(autoBreak && mode && mode.rest>0 && Date.now()-end<mode.rest*60000){data.breakRunning=true;data.breakStartedAt=end;data.breakElapsed=0;}
   saveLocal(); renderAll(); updatePresence();
   showToast(ms>=STREAK_MIN_DURATION_MS ? (data.breakRunning?'اكتملت جلسة التركيز! بدأت الاستراحة.':'تم حفظ الجلسة واحتساب يومك في الستريك.') : 'تم حفظ الجلسة، لكنها أقل من 5 دقائق ولا تحتسب للستريك.');
+reviewSession(sessionItem,linked);
 congratulate(before);
 if(currentUser) await flushPending();
 
@@ -80,6 +83,7 @@ function syncTimer() {
   const focusMs=currentElapsed();
   const focusGoal=(mode?.focus||0)*60000;
   const breakGoal=(mode?.rest||0)*60000;
+  updateGuide();
   const shownMs=breaking?Math.max(0,breakGoal-currentBreakElapsed()):(mode?.focus?Math.max(0,focusGoal-focusMs):focusMs);
   document.getElementById('clock').textContent=fmt(shownMs);
   const st=document.getElementById('timerStatus');
@@ -101,3 +105,72 @@ function syncTimer() {
 const THEME_KEY = 'rafiq_theme_v1';
 const NAV_SOUND_KEY = 'rafiq_nav_sound_v1';
 let navAudioContext = null;
+
+// Link a session to a specific task even if the planner changes days.
+function taskOptions(){
+  const select=byId('sessionTask'), day=localDayKey(new Date());
+  const pending=(planData().days?.[day]||[]).filter(t=>!t.done);
+  select.replaceChildren(new Option('بدون مهمة',''));
+  for(const task of pending){
+    task.id ||= crypto.randomUUID();
+    select.add(new Option(task.text,task.id));
+  }
+  const link=data.focusTask;
+  if(link&&!pending.some(t=>t.id===link.id)){
+    if(data.running||data.elapsed)select.add(new Option(link.text,link.id));
+    else data.focusTask=null;
+  }
+  select.value=data.focusTask?.id||'';
+  select.onchange=()=>{
+    const task=pending.find(t=>t.id===select.value);
+    data.focusTask=task?{id:task.id,day,text:task.text}:null;
+    saveLocal();updateGuide();
+  };
+}
+const coaching={
+  pomodoro:['راجع من ذاكرتك أولاً، ثم افتح ملاحظاتك.','اختبر نفسك في النقاط اللي نسيتها.','سمّع أهم ثلاث أفكار بدون ما تنظر للملزمة.'],
+  '5217':['حدّد سؤالاً تريد تجاوب عليه من المحاضرة.','توقف لحظة واشرح اللي فهمته بأسلوبك.','لخّص المحاضرة بثلاث جمل.'],
+  deep90:['قسّم المسألة إلى خطوات صغيرة.','جرّب الحل بدون الرجوع للمثال.','راجع أخطاءك وجرّب أصعب خطوة مرة ثانية.'],
+  free:['اختَر فكرة واحدة واشرحها كأنك تدرّس صديقك.']
+};
+function updateGuide(){
+  const mode=getStudyMode(),busy=data.running||data.elapsed;
+  const length=(data.breakRunning?mode?.rest:mode?.focus)*60000;
+  const ratio=length?Math.min(1,(data.breakRunning?currentBreakElapsed():currentElapsed())/length):0;
+  const bar=byId('sessionTrack');
+  bar.hidden=!length||(!busy&&!data.breakRunning);
+  bar.firstElementChild.style.transform='scaleX('+ratio+')';
+  document.querySelectorAll('[data-study-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.studyMode===data.studyMode)));
+  let text='شنو تحب تدرس هسّه؟ اختَر طريقة تناسبك.';
+  if(data.breakRunning)text='استراحة قصيرة · مدّد جسمك وأرح عيونك.';
+  else if(mode){
+    const hint=coaching[data.studyMode][ratio>=.88?2:ratio>=.5?1:0];
+    const lead=busy?(data.focusTask?.text||mode.name):mode.focus?mode.focus+' د تركيز و'+mode.rest+' د راحة':'بدون عدّ تنازلي';
+    text=lead+' · '+hint;
+  }
+  if(byId('guide').textContent!==text)byId('guide').textContent=text;
+}
+function reviewSession(item,link){
+  const recap=byId('recap');
+  const cards=data.planner.flashcards.filter(c=>c.subjectId===item.subjectId);
+  const card=cards[Math.floor(Math.random()*cards.length)];
+  byId('recall').textContent=card?.question||({
+    pomodoro:'شنو أهم فكرتين تتذكّرهن؟', '5217':'شلون تشرح المحاضرة بجملتين؟',
+    deep90:'شنو أصعب خطوة، وشلون حلّيتها؟',free:'شنو تعلّمت وشنو بعده يحتاج مراجعة؟'
+  })[item.studyMode];
+  byId('solution').hidden=true;
+  byId('solution').textContent=card?.answer||'';
+  byId('reveal').hidden=!card;
+  byId('reveal').onclick=()=>{byId('solution').hidden=false;byId('reveal').hidden=true};
+  const complete=byId('completeTask');
+  const linked=()=>link&&planData().days?.[link.day]?.find(t=>t.id===link.id);
+  complete.hidden=!link||!linked()||linked().done;
+  if(link)complete.textContent='أنجزت «'+link.text+'» ✓';
+  complete.onclick=()=>{
+    const task=linked();
+    if(task){task.done=true;saveDashboard();showToast('أحسنت! اكتملت المهمة في خطتك.')}
+    complete.hidden=true;
+  };
+  byId('closeRecap').onclick=()=>recap.hidden=true;
+  recap.hidden=false;
+}

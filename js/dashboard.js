@@ -31,14 +31,14 @@ function dashboard(){
   pick.replaceChildren(new Option('اختر المادة',''),...data.subjects.map(s=>new Option(s.name,s.id)));
   pick.add(new Option('＋ إضافة مادة','new'));
   pick.value=data.selectedSubjectId||'';
+  taskOptions();
   timerControls();
 }
 function timerControls(){
   byId('pick').disabled=!!(data.running||data.elapsed||data.breakRunning);
-  byId('studyModeTitle').disabled=byId('pick').disabled;
-  byId('studyModeTitle').value=data.studyMode||'';
+  byId('sessionTask').disabled=byId('pick').disabled;
+  byId('studyModeTitle').hidden=byId('pick').disabled;
 }
-byId('studyModeTitle').onchange=e=>{if(e.target.value)selectStudyMode(e.target.value);else timerControls()};
 byId('studyTypeInput').onchange=e=>{
   byId('customType').hidden=e.target.value!=='__other';
   if(!byId('customType').hidden)byId('customType').focus();
@@ -51,7 +51,7 @@ byId('taskForm').onsubmit=e=>{
   e.preventDefault();
   const text=byId('taskText').value.trim();
   if(!text)return;
-  dailyTasks().push({text,done:false});e.target.reset();saveDashboard();
+  dailyTasks().push({id:crypto.randomUUID(),text,done:false});e.target.reset();saveDashboard();
 };
 byId('tasks').onchange=e=>{dailyTasks()[e.target.dataset.index].done=e.target.checked;saveDashboard()};
 byId('tasks').onclick=e=>{
