@@ -15,7 +15,7 @@ with sync_playwright() as p:
  t.goto('https://test.invalid/')
  ev=t.evaluate
  assert ev('!!data')
- assert ev('document.querySelectorAll(".tabs .tab").length===4')
+ assert ev('document.querySelectorAll(".tabs .tab").length===5')
  assert t.is_visible('#startBtn')
  t.click('#nextDate')
  t.fill('#taskText','مهمة الغد')

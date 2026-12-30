@@ -56,7 +56,7 @@ async function listFiles(book){
       study.onclick=async()=>{
         const file=await fileStore(store=>store.get(key));
         if(!file)return listFiles(book);
-        byId('assistantBox').open=true;
+        showPage('tutor');
         byId('assistantBox').scrollIntoView({block:'start'});
         readLesson(file,book.dataset.book);
       };

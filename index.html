@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<link rel="stylesheet" href="css/main.css?v=study2">
-<link rel="stylesheet" href="css/dashboard.css?v=study2">
+<link rel="stylesheet" href="css/main.css?v=talk1">
+<link rel="stylesheet" href="css/dashboard.css?v=talk1">
 </head>
 <body>
 <div class="shell">
@@ -116,21 +116,6 @@
           <button class="btn primary" id="addSubjectBtn" type="button">إضافة مادة</button>
         </div>
         <div class="subject-grid" id="subjectGrid"></div></div>
-<details id="assistantBox"><summary>مساعد الدراسة · ملفات وأسئلة ومراجعة وترجمة</summary>
-<p>اختر درساً أو الصق نصاً. تتم القراءة على جهازك، وتُزامن فقط البطاقات التي تختار حفظها إذا كنت مسجلاً.</p>
-<div class="lessonRow"><input type="file" id="studyFile" aria-label="ملف الدرس" accept=".pdf,.txt"><button id="clearLesson" class="btn-xs">مسح</button></div>
-<textarea id="lesson" dir="auto" rows="5" maxlength="40000" placeholder="الصق نص الدرس هنا دون بيانات شخصية" aria-label="نص الدرس"></textarea>
-<div class="lessonRow"><select id="purpose" aria-label="المطلوب">
-<option value="summary">النقاط المهمة</option><option value="quiz">اختبرني</option><option value="cards">بطاقات مراجعة</option><option value="ar">ترجمة إلى العربية</option><option value="en">ترجمة إلى الإنجليزية</option></select>
-<button class="btn primary sm" id="localStudy">ابدأ على جهازي</button></div>
-<p role="status" id="lessonInfo"></p><div id="studyResult"></div>
-<details id="gemini"><summary>استخدام Gemini بحسابك ↗</summary>
-<p>اختياري لمن تسمح لهم Google باستخدام Gemini وفق العمر والبلد والحساب. استأذن ولي أمرك إذا كنت قاصراً. لا تشارك بيانات شخصية أو سرية. استخدم الخدمة المجانية فقط ضمن حدودها.</p>
-<p>هل تريد تحضير طلب دراسي؟ راجع النص ثم انسخه والصقه بنفسك في Gemini. لا يرتبط حسابك برفيق ولا يرسل رفيق الملف.</p>
-<button class="btn-xs" id="prepare">تحضير الطلب</button>
-<div id="handoff" hidden><textarea rows="6" id="manualCopy" aria-label="معاينة الطلب"></textarea>
-<button class="btn-xs" id="copyPrompt">نسخ الطلب</button> <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">فتح Gemini ↗</a>
-<p id="copyStatus" role="status"></p></div></details></details>
 <details id="reviews"><summary>بطاقات المراجعة والاختبار الذاتي</summary>
         <div class="card planner-card">
           <div class="planner-heading"><div><h3>بطاقات المراجعة</h3><p>سؤال وجواب للمراجعة السريعة.</p></div><span>🗂️</span></div>
@@ -138,7 +123,29 @@
           <label>عرض بطاقات <select id="reviewFilter"></select></label><div id="flashcardList" class="planner-list"><div class="empty">أنشئ أول بطاقة مراجعة.</div></div>
         </div></details>
 </section>
-    <section class="page" id="friendsPage">
+    <section class="page" id="tutor">
+<div id="assistantBox">
+<div class="row"><h2>✦ رفيق AI</h2><button class="btn-xs" id="clearLesson">محادثة جديدة ＋</button></div>
+<small>أدوات محلية للدراسة · المحادثة مؤقتة على جهازك</small>
+<div class="lessonRow">
+<label class="btn-xs" for="studyFile">＋ أرفق PDF أو TXT<input type="file" id="studyFile" accept=".pdf,.txt"></label>
+<button class="btn-xs" id="paste">لصق نص</button><span id="docName"></span></div>
+<div id="editor" hidden><textarea id="lesson" rows="4" maxlength="40000" aria-label="نص الدرس" dir="auto" placeholder="الصق نص الدرس هنا…"></textarea><button class="btn-xs" id="useText">اعتماد النص</button></div>
+<div id="lessonInfo" role="status"></div>
+<details id="reader" hidden><summary>تصفّح النص واضغط على كلمة إنجليزية لسماعها</summary><div id="passage" dir="auto"></div></details>
+<div id="studyResult" role="log" aria-label="المحادثة" tabindex="0"></div>
+<div class="row"><b>شنو تحتاج من الدرس؟</b><button class="btn-xs" id="allTools">تحديد الكل</button></div>
+<div id="choices" role="group" aria-label="اختر طلباً أو أكثر"></div>
+<form id="composer"><input id="ask" autocomplete="off" maxlength="300" aria-label="رسالتك" placeholder="مثلاً لخّص واختبرني، أو اسأل عن كلمة"><button id="localStudy" class="btn primary sm">إرسال ↑</button></form>
+<details id="gemini"><summary>استخدام Gemini بحسابك ↗</summary>
+<p>اختياري لمن تسمح لهم Google باستخدام Gemini وفق العمر والبلد والحساب. استأذن ولي أمرك إذا كنت قاصراً. لا تشارك بيانات شخصية أو سرية. استخدم الخدمة المجانية فقط ضمن حدودها.</p>
+<p>هل تريد تحضير طلب دراسي؟ راجع النص ثم انسخه والصقه بنفسك في Gemini. لا يرتبط حسابك برفيق ولا يرسل رفيق الملف.</p>
+<button class="btn-xs" id="prepare">تحضير الطلب</button>
+<div id="handoff" hidden><textarea rows="6" id="manualCopy" aria-label="معاينة الطلب"></textarea>
+<button class="btn-xs" id="copyPrompt">نسخ الطلب</button> <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">فتح Gemini ↗</a>
+<p id="copyStatus" role="status"></p></div></details>
+</div></section>
+<section class="page" id="friendsPage">
 <div class="row"><h2>الأصدقاء</h2><button class="btn-xs" id="refreshFriendsBtn">تحديث</button><button class="btn-xs" id="bell" aria-label="طلبات الصداقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3ZM10 21h4"/></svg><span id="requestsCount"></span></button></div>
 <div class="switches"><button data-pane="people">أصدقائي</button><button data-pane="leaders">المتصدرون</button><button data-pane="challenge">التحديات</button></div>
 <div id="people" class="pane">      <div class="card friend-search-card">
@@ -283,6 +290,7 @@
 <nav class="tabs" aria-label="التنقل الرئيسي"><button class="tab active" data-page="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3Z"/></svg>الرئيسية</button>
 <button class="tab " data-page="subjectsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>موادي</button>
 
+<button class="tab" data-page="tutor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 1Q19 5 15 5Q19 5 19 9Q19 5 23 5Q19 5 19 1Z"/></svg>رفيق AI</button>
 <button class="tab " data-page="friendsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q5 1 4 7"/></svg>الأصدقاء</button>
 <button class="tab " data-page="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>حسابي</button>
 </nav>
@@ -309,21 +317,21 @@
 <dialog dir="rtl" id="recovery"><form id="passwordForm">
 <label>كلمة المرور الجديدة <input required type="password" autocomplete="new-password" minlength="8" id="newPassword"></label>
 <button class="btn-xs primary-xs">حفظ</button><button type="button" id="cancelRecovery">إلغاء</button><p id="resetStatus"></p></form></dialog>
-<script src="js/storage.js?v=study2"></script>
-<script src="js/timer.js?v=study2"></script>
-<script src="js/navigation.js?v=study2"></script>
-<script src="js/stats.js?v=study2"></script>
-<script src="js/subjects.js?v=study2"></script>
-<script src="js/planner.js?v=study2"></script>
-<script src="js/profile.js?v=study2"></script>
-<script src="js/auth.js?v=study2"></script>
-<script src="js/friends.js?v=study2"></script>
-<script src="js/sync.js?v=study2"></script>
-<script src="js/library.js?v=study2"></script>
-<script src="js/dashboard.js?v=study2"></script>
-<script src="js/feedback.js?v=study2"></script>
-<script src="js/practice.js?v=study2"></script>
-<script src="js/lesson.js?v=study2"></script>
-<script src="js/app.js?v=study2"></script>
+<script src="js/storage.js?v=talk1"></script>
+<script src="js/timer.js?v=talk1"></script>
+<script src="js/navigation.js?v=talk1"></script>
+<script src="js/stats.js?v=talk1"></script>
+<script src="js/subjects.js?v=talk1"></script>
+<script src="js/planner.js?v=talk1"></script>
+<script src="js/profile.js?v=talk1"></script>
+<script src="js/auth.js?v=talk1"></script>
+<script src="js/friends.js?v=talk1"></script>
+<script src="js/sync.js?v=talk1"></script>
+<script src="js/library.js?v=talk1"></script>
+<script src="js/dashboard.js?v=talk1"></script>
+<script src="js/feedback.js?v=talk1"></script>
+<script src="js/practice.js?v=talk1"></script>
+<script src="js/lesson.js?v=talk1"></script>
+<script src="js/app.js?v=talk1"></script>
 </body>
 </html>
