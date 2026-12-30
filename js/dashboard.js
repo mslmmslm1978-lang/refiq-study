@@ -25,6 +25,7 @@ function dashboard(){
   byId('prevDate').disabled=dayOffset<=-6;
   byId('nextDate').disabled=dayOffset>=6;
   const tasks=dailyTasks();
+  reviewCount();
   byId('taskCount').textContent=tasks.length?tasks.filter(t=>t.done).length+' من '+tasks.length:'';
   byId('tasks').innerHTML=tasks.map((t,i)=>`<div><label><input type="checkbox" data-index="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span></label><button aria-label="حذف المهمة" data-drop="${i}">×</button></div>`).join('')||'<p class="muted">لا توجد مهام لهذا اليوم</p>';
   const pick=byId('pick');

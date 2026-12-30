@@ -1,28 +1,12 @@
 function applyTheme(theme, persist = true) {
-  const allowed = ['blue','orange','red','mono','purple','emerald','gold','teal','rose','light'];
+  const allowed = ['blue','orange','red','mono','purple','emerald','gold','teal','rose','aurora'];
   const selected = allowed.includes(theme) ? theme : 'blue';
   document.body.dataset.theme = selected;
   const picker = document.getElementById('themeSelect');
   if (picker) picker.value = selected;
   if (persist) { try { localStorage.setItem(THEME_KEY, selected); } catch (_) {} }
 }
-function playNavigationSound() {
-  try {
-    if (localStorage.getItem(NAV_SOUND_KEY) !== 'on') return;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    navAudioContext = navAudioContext || new AudioCtx();
-    if (navAudioContext.state === 'suspended') navAudioContext.resume();
-    const osc = navAudioContext.createOscillator();
-    const gain = navAudioContext.createGain();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(620, navAudioContext.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(440, navAudioContext.currentTime + 0.065);
-    gain.gain.setValueAtTime(0.0001, navAudioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.018, navAudioContext.currentTime + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, navAudioContext.currentTime + 0.075);
-    osc.connect(gain); gain.connect(navAudioContext.destination); osc.start(); osc.stop(navAudioContext.currentTime + 0.08);
-  } catch (_) {}
-}
+function playNavigationSound(){effect('nav')}
 function updateThemeChoices(theme) {
   document.querySelectorAll('[data-theme-choice]').forEach(btn => btn.classList.toggle('active', btn.dataset.themeChoice === theme));
   const hidden = document.getElementById('themeSelect'); if (hidden) hidden.value = theme;
@@ -41,6 +25,7 @@ function initAccountNavigation() {
 function initAppearanceSettings() {
   let savedTheme = 'blue', soundOn = false;
   try { savedTheme = localStorage.getItem(THEME_KEY) || 'blue'; soundOn = localStorage.getItem(NAV_SOUND_KEY) === 'on'; } catch (_) {}
+  if(savedTheme==='light')savedTheme='aurora';
   applyTheme(savedTheme, false);
   updateThemeChoices(savedTheme);
   const themeSelect = document.getElementById('themeSelect');

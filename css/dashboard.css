@@ -121,3 +121,15 @@ body:has(.immersive) .page{animation:none}
 #recap button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
 #closeRecap{float:left;background:none;color:var(--text);font-size:20px;border:0}
 @media(max-width:420px){#studyModeTitle button{padding:7px 0;font-size:12px}#studyModeTitle svg{height:20px}}
+.sounds{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:12px 0}
+.sounds label{display:grid;gap:6px;flex:1;font-size:13px;min-width:120px}
+.sounds input{width:100%;accent-color:var(--blue)}
+#tone,#purpose,#assistantBox textarea{font:inherit;border:1px solid var(--edge);color:var(--text);background:var(--surface-d);padding:10px;border-radius:12px;width:100%;max-width:100%}
+#soundInfo,#assistantBox p{color:var(--muted);font-size:13px}
+#assistantBox,#practice{background:var(--surface-a);padding:15px;border-radius:16px;margin-block:15px;overflow-wrap:anywhere}
+#assistantBox summary{cursor:pointer;font-weight:bold}
+#assistantBox textarea{margin-block:10px;display:block}
+#assistantBox a{color:var(--blue);margin:8px}
+#dueButton{width:100%;margin-bottom:12px;color:var(--blue);background:var(--accent-soft)}
+#recapRating,#practice>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#practice p{white-space:pre-wrap}

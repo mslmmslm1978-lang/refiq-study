@@ -153,7 +153,8 @@ function updateGuide(){
 function reviewSession(item,link){
   const recap=byId('recap');
   const cards=data.planner.flashcards.filter(c=>c.subjectId===item.subjectId);
-  const card=cards[Math.floor(Math.random()*cards.length)];
+  const card=dueCards(cards)[0];
+  const rating=byId("recapRating");rating.replaceChildren();
   byId('recall').textContent=card?.question||({
     pomodoro:'شنو أهم فكرتين تتذكّرهن؟', '5217':'شلون تشرح المحاضرة بجملتين؟',
     deep90:'شنو أصعب خطوة، وشلون حلّيتها؟',free:'شنو تعلّمت وشنو بعده يحتاج مراجعة؟'
@@ -161,7 +162,7 @@ function reviewSession(item,link){
   byId('solution').hidden=true;
   byId('solution').textContent=card?.answer||'';
   byId('reveal').hidden=!card;
-  byId('reveal').onclick=()=>{byId('solution').hidden=false;byId('reveal').hidden=true};
+  byId('reveal').onclick=()=>{byId('solution').hidden=false;byId('reveal').hidden=true;rateButtons(rating,card,()=>{byId("practice").hidden=true})};
   const complete=byId('completeTask');
   const linked=()=>link&&planData().days?.[link.day]?.find(t=>t.id===link.id);
   complete.hidden=!link||!linked()||linked().done;

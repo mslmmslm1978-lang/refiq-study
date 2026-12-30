@@ -1,27 +1,55 @@
-// Short interface effects share the navigation sound setting and audio context.
-function effect(kind){
+const tone=byId('tone'),volume=byId('volume');
+try{
+  tone.value=localStorage.getItem('rafiqTone')||'glass';
+  volume.value=localStorage.getItem('rafiqVolume')||'60';
+}catch{}
+function audioContext(){
+  if(!navAudioContext||navAudioContext.state==='closed'){
+    navAudioContext=new (window.AudioContext||window.webkitAudioContext)();
+  }
+  return navAudioContext;
+}
+function unlockAudio(){
   if(!byId('navSoundInput').checked)return;
-  const profiles={tap:[540,380,.045],start:[360,960,.22],award:[560,1480,.38],pause:[540,260,.12]};
-  const [from,to,length]=profiles[kind];
   try{
-    const ctx=navAudioContext??=new (window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-    const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.frequency.setValueAtTime(from,t);
-    osc.frequency.exponentialRampToValueAtTime(to,t+length);
-    gain.gain.setValueAtTime(.0001,t);
-    gain.gain.exponentialRampToValueAtTime(kind==='tap'?.022:.055,t+.008);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+length);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(t);osc.stop(t+length);
+    const ctx=audioContext();
+    if(ctx.state!=='running')ctx.resume().catch(()=>{});
   }catch{}
 }
+for(const event of ['pointerdown','keydown','touchend'])document.addEventListener(event,unlockAudio,true);
+async function effect(kind,preview=false){
+  if(!preview&&!byId('navSoundInput').checked)return;
+  const info=byId('soundInfo');
+  try{
+    const ctx=audioContext();
+    if(ctx.state!=='running')await ctx.resume();
+    if(!preview&&!byId('navSoundInput').checked)return;
+    const [a,b,d]=({tap:[660,440,.09],nav:[760,520,.16],start:[340,960,.27],award:[520,1420,.46],pause:[520,260,.17]})[kind];
+    const [wave,pitch,stretch]=({glass:['sine',1,1],wood:['triangle',.57,.7],bubble:['sine',1.25,1.35]})[tone.value];
+    const t=ctx.currentTime+.01,end=t+d*stretch;
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type=wave;
+    osc.frequency.setValueAtTime(a*pitch,t);
+    if(tone.value==='bubble')osc.frequency.exponentialRampToValueAtTime(a*.48,t+d*.35);
+    osc.frequency.exponentialRampToValueAtTime(b*pitch,end);
+    gain.gain.setValueAtTime(.0001,t);
+    gain.gain.exponentialRampToValueAtTime((kind==='tap'?.12:.21)*volume.value/100,t+.009);
+    gain.gain.exponentialRampToValueAtTime(.0001,end);
+    osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(end+.02);
+    if(preview)info.textContent='إذا ما سمعت العيّنة، تأكد من صوت الجهاز وأن التبويب غير مكتوم.';
+  }catch{info.textContent='تعذر تشغيل الصوت. تحقق من إذن الصوت في المتصفح.'}
+}
+byId('testSound').onclick=()=>effect('start',true);
+for(const input of [tone,volume])input.onchange=()=>{
+  try{localStorage.setItem('rafiqTone',tone.value);localStorage.setItem('rafiqVolume',volume.value)}catch{}
+  effect('nav');
+};
 document.addEventListener('click',event=>{
   const button=event.target.closest('button,summary');
-  if(button&&!button.matches('.tab,[data-page-jump],#startBtn,#pauseBtn'))effect('tap');
+  if(button&&!button.matches('.tab,[data-page-jump],#startBtn,#pauseBtn,#testSound'))effect('tap');
 },true);
 document.addEventListener('change',event=>{
-  if(event.target.matches('select,input[type=checkbox]:not(#navSoundInput)'))effect('tap');
+  if(event.target.matches('select:not(#tone),input[type=checkbox]:not(#navSoundInput)'))effect('tap');
 });
 function burst(origin,count){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;

@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/rafiq.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101722">
@@ -9,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<link rel="stylesheet" href="css/main.css?v=flow1">
-<link rel="stylesheet" href="css/dashboard.css?v=flow1">
+<link rel="stylesheet" href="css/main.css?v=learn1">
+<link rel="stylesheet" href="css/dashboard.css?v=learn1">
 </head>
 <body>
 <div class="shell">
@@ -72,11 +75,13 @@
             <button id="closeRecap" aria-label="إغلاق المراجعة">×</button>
             <strong>اختبر نفسك من الذاكرة</strong>
             <p id="recall"></p><button class="btn-xs" id="reveal">عرض الإجابة</button><p hidden id="solution"></p>
-            <button class="btn-xs primary-xs" id="completeTask">أنجزت المهمة ✓</button>
+            <div id="recapRating"></div><button class="btn-xs primary-xs" id="completeTask">أنجزت المهمة ✓</button>
           </div>
         </div>
 <span hidden id="selectedSubjectHome"></span>
 <div class="card daily">
+<button class="btn-xs" id="dueButton" hidden></button>
+<div id="practice" hidden></div>
 <div class="row"><h3>خطتي</h3><small id="taskCount"></small></div>
 <div class="dayBar"><button id="prevDate" aria-label="اليوم السابق">→</button><button id="planDate" title="العودة لليوم"></button><button id="nextDate" aria-label="اليوم التالي">←</button></div>
 <div id="legacy" hidden><input id="dayPlan" aria-label="الخطة الأسبوعية السابقة" maxlength="180"><button class="btn-xs" id="saveWeeklyPlanBtn">حفظ</button></div>
@@ -111,6 +116,12 @@
           <button class="btn primary" id="addSubjectBtn" type="button">إضافة مادة</button>
         </div>
         <div class="subject-grid" id="subjectGrid"></div></div>
+<details id="assistantBox"><summary>حضّر أسئلة مع ChatGPT</summary>
+<label>نص الدرس<textarea id="lesson" rows="4" maxlength="8000" placeholder="الصق فقرة من درسك دون بيانات شخصية"></textarea></label>
+<select id="purpose" aria-label="طريقة المساعدة"><option>اختبرني بسؤال واحد كل مرة وانتظر إجابتي ثم صححها</option><option>اشرح لي باللهجة العراقية مع مثال بسيط</option><option>حضّر خمس بطاقات سؤال وجواب</option></select>
+<p>راجع النص قبل نسخه. لا يرسل رفيق أي معلومات تلقائياً. الصق الطلب في ChatGPT بنفسك.</p>
+<button class="btn-xs" id="copyPrompt">نسخ الطلب</button> <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">فتح ChatGPT ↗</a>
+<textarea id="manualCopy" readonly hidden aria-label="انسخ الطلب يدوياً"></textarea></details>
 <details id="reviews"><summary>بطاقات المراجعة والاختبار الذاتي</summary>
         <div class="card planner-card">
           <div class="planner-heading"><div><h3>بطاقات المراجعة</h3><p>سؤال وجواب للمراجعة السريعة.</p></div><span>🗂️</span></div>
@@ -205,10 +216,14 @@
             <button type="button" class="theme-choice" data-theme-choice="gold"><i class="theme-swatch sw-gold"></i><span>ذهبي</span></button>
             <button type="button" class="theme-choice" data-theme-choice="teal"><i class="theme-swatch sw-teal"></i><span>تركوازي</span></button>
             <button type="button" class="theme-choice" data-theme-choice="rose"><i class="theme-swatch sw-rose"></i><span>وردي داكن</span></button>
-            <button type="button" class="theme-choice" data-theme-choice="light"><i class="theme-swatch sw-light"></i><span>فاتح</span></button>
+            <button type="button" class="theme-choice" data-theme-choice="aurora"><i class="theme-swatch sw-aurora"></i><span>الشفق</span></button>
           </div>
           <input id="themeSelect" type="hidden" value="blue">
           <div class="setting-line sound-setting"><div><label for="navSoundInput">أصوات رفيق</label><small>التنقل والضغط وبدء الجلسة والإنجازات.</small></div><input id="navSoundInput" type="checkbox"></div>
+<div class="sounds"><label>طابع الصوت<select id="tone"><option value="glass">زجاج</option><option value="wood">خشب</option><option value="bubble">فقاعات</option></select></label>
+<label>المستوى<input type="range" min="1" max="100" id="volume" value="60"></label>
+<button id="testSound" class="btn-xs">جرّب الصوت</button></div>
+<small id="soundInfo" role="status">الإعداد خاص بهذا الجهاز. زر التجربة يشغّل عيّنة حتى لو كان الصوت مكتوماً.</small>
         </div>
         <div class="account-panel" id="accountPanel-security">
           <div class="panel-heading"><div><h3>الدخول والمزامنة</h3><p>سجّل الدخول لحفظ بياناتك ومزامنتها بين أجهزتك.</p></div><span class="panel-symbol">⌑</span></div>
@@ -285,19 +300,20 @@
 <dialog dir="rtl" id="recovery"><form id="passwordForm">
 <label>كلمة المرور الجديدة <input required type="password" autocomplete="new-password" minlength="8" id="newPassword"></label>
 <button class="btn-xs primary-xs">حفظ</button><button type="button" id="cancelRecovery">إلغاء</button><p id="resetStatus"></p></form></dialog>
-<script src="js/storage.js?v=flow1"></script>
-<script src="js/timer.js?v=flow1"></script>
-<script src="js/navigation.js?v=flow1"></script>
-<script src="js/stats.js?v=flow1"></script>
-<script src="js/subjects.js?v=flow1"></script>
-<script src="js/planner.js?v=flow1"></script>
-<script src="js/profile.js?v=flow1"></script>
-<script src="js/auth.js?v=flow1"></script>
-<script src="js/friends.js?v=flow1"></script>
-<script src="js/sync.js?v=flow1"></script>
-<script src="js/library.js?v=flow1"></script>
-<script src="js/dashboard.js?v=flow1"></script>
-<script src="js/feedback.js?v=flow1"></script>
-<script src="js/app.js?v=flow1"></script>
+<script src="js/storage.js?v=learn1"></script>
+<script src="js/timer.js?v=learn1"></script>
+<script src="js/navigation.js?v=learn1"></script>
+<script src="js/stats.js?v=learn1"></script>
+<script src="js/subjects.js?v=learn1"></script>
+<script src="js/planner.js?v=learn1"></script>
+<script src="js/profile.js?v=learn1"></script>
+<script src="js/auth.js?v=learn1"></script>
+<script src="js/friends.js?v=learn1"></script>
+<script src="js/sync.js?v=learn1"></script>
+<script src="js/library.js?v=learn1"></script>
+<script src="js/dashboard.js?v=learn1"></script>
+<script src="js/feedback.js?v=learn1"></script>
+<script src="js/practice.js?v=learn1"></script>
+<script src="js/app.js?v=learn1"></script>
 </body>
 </html>
