@@ -51,7 +51,16 @@ async function listFiles(book){
         if(!confirm('حذف هذا الملف من الجهاز؟'))return;
         await fileStore(store=>store.delete(key));listFiles(book);
       };
-      row.append(open,del);host.append(row);
+      const study=document.createElement('button');
+      study.textContent='راجع';
+      study.onclick=async()=>{
+        const file=await fileStore(store=>store.get(key));
+        if(!file)return listFiles(book);
+        byId('assistantBox').open=true;
+        byId('assistantBox').scrollIntoView({block:'start'});
+        readLesson(file,book.dataset.book);
+      };
+      row.append(open,study,del);host.append(row);
     }
   }catch{host.textContent='تخزين الملفات غير متاح في هذا المتصفح'}
 }

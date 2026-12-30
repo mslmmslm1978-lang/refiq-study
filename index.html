@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<link rel="stylesheet" href="css/main.css?v=learn1">
-<link rel="stylesheet" href="css/dashboard.css?v=learn1">
+<link rel="stylesheet" href="css/main.css?v=study2">
+<link rel="stylesheet" href="css/dashboard.css?v=study2">
 </head>
 <body>
 <div class="shell">
@@ -116,12 +116,21 @@
           <button class="btn primary" id="addSubjectBtn" type="button">إضافة مادة</button>
         </div>
         <div class="subject-grid" id="subjectGrid"></div></div>
-<details id="assistantBox"><summary>حضّر أسئلة مع ChatGPT</summary>
-<label>نص الدرس<textarea id="lesson" rows="4" maxlength="8000" placeholder="الصق فقرة من درسك دون بيانات شخصية"></textarea></label>
-<select id="purpose" aria-label="طريقة المساعدة"><option>اختبرني بسؤال واحد كل مرة وانتظر إجابتي ثم صححها</option><option>اشرح لي باللهجة العراقية مع مثال بسيط</option><option>حضّر خمس بطاقات سؤال وجواب</option></select>
-<p>راجع النص قبل نسخه. لا يرسل رفيق أي معلومات تلقائياً. الصق الطلب في ChatGPT بنفسك.</p>
-<button class="btn-xs" id="copyPrompt">نسخ الطلب</button> <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">فتح ChatGPT ↗</a>
-<textarea id="manualCopy" readonly hidden aria-label="انسخ الطلب يدوياً"></textarea></details>
+<details id="assistantBox"><summary>مساعد الدراسة · ملفات وأسئلة ومراجعة وترجمة</summary>
+<p>اختر درساً أو الصق نصاً. تتم القراءة على جهازك، وتُزامن فقط البطاقات التي تختار حفظها إذا كنت مسجلاً.</p>
+<div class="lessonRow"><input type="file" id="studyFile" aria-label="ملف الدرس" accept=".pdf,.txt"><button id="clearLesson" class="btn-xs">مسح</button></div>
+<textarea id="lesson" dir="auto" rows="5" maxlength="40000" placeholder="الصق نص الدرس هنا دون بيانات شخصية" aria-label="نص الدرس"></textarea>
+<div class="lessonRow"><select id="purpose" aria-label="المطلوب">
+<option value="summary">النقاط المهمة</option><option value="quiz">اختبرني</option><option value="cards">بطاقات مراجعة</option><option value="ar">ترجمة إلى العربية</option><option value="en">ترجمة إلى الإنجليزية</option></select>
+<button class="btn primary sm" id="localStudy">ابدأ على جهازي</button></div>
+<p role="status" id="lessonInfo"></p><div id="studyResult"></div>
+<details id="gemini"><summary>استخدام Gemini بحسابك ↗</summary>
+<p>اختياري لمن تسمح لهم Google باستخدام Gemini وفق العمر والبلد والحساب. استأذن ولي أمرك إذا كنت قاصراً. لا تشارك بيانات شخصية أو سرية. استخدم الخدمة المجانية فقط ضمن حدودها.</p>
+<p>هل تريد تحضير طلب دراسي؟ راجع النص ثم انسخه والصقه بنفسك في Gemini. لا يرتبط حسابك برفيق ولا يرسل رفيق الملف.</p>
+<button class="btn-xs" id="prepare">تحضير الطلب</button>
+<div id="handoff" hidden><textarea rows="6" id="manualCopy" aria-label="معاينة الطلب"></textarea>
+<button class="btn-xs" id="copyPrompt">نسخ الطلب</button> <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">فتح Gemini ↗</a>
+<p id="copyStatus" role="status"></p></div></details></details>
 <details id="reviews"><summary>بطاقات المراجعة والاختبار الذاتي</summary>
         <div class="card planner-card">
           <div class="planner-heading"><div><h3>بطاقات المراجعة</h3><p>سؤال وجواب للمراجعة السريعة.</p></div><span>🗂️</span></div>
@@ -300,20 +309,21 @@
 <dialog dir="rtl" id="recovery"><form id="passwordForm">
 <label>كلمة المرور الجديدة <input required type="password" autocomplete="new-password" minlength="8" id="newPassword"></label>
 <button class="btn-xs primary-xs">حفظ</button><button type="button" id="cancelRecovery">إلغاء</button><p id="resetStatus"></p></form></dialog>
-<script src="js/storage.js?v=learn1"></script>
-<script src="js/timer.js?v=learn1"></script>
-<script src="js/navigation.js?v=learn1"></script>
-<script src="js/stats.js?v=learn1"></script>
-<script src="js/subjects.js?v=learn1"></script>
-<script src="js/planner.js?v=learn1"></script>
-<script src="js/profile.js?v=learn1"></script>
-<script src="js/auth.js?v=learn1"></script>
-<script src="js/friends.js?v=learn1"></script>
-<script src="js/sync.js?v=learn1"></script>
-<script src="js/library.js?v=learn1"></script>
-<script src="js/dashboard.js?v=learn1"></script>
-<script src="js/feedback.js?v=learn1"></script>
-<script src="js/practice.js?v=learn1"></script>
-<script src="js/app.js?v=learn1"></script>
+<script src="js/storage.js?v=study2"></script>
+<script src="js/timer.js?v=study2"></script>
+<script src="js/navigation.js?v=study2"></script>
+<script src="js/stats.js?v=study2"></script>
+<script src="js/subjects.js?v=study2"></script>
+<script src="js/planner.js?v=study2"></script>
+<script src="js/profile.js?v=study2"></script>
+<script src="js/auth.js?v=study2"></script>
+<script src="js/friends.js?v=study2"></script>
+<script src="js/sync.js?v=study2"></script>
+<script src="js/library.js?v=study2"></script>
+<script src="js/dashboard.js?v=study2"></script>
+<script src="js/feedback.js?v=study2"></script>
+<script src="js/practice.js?v=study2"></script>
+<script src="js/lesson.js?v=study2"></script>
+<script src="js/app.js?v=study2"></script>
 </body>
 </html>

@@ -47,15 +47,3 @@ function practice(){
 }
 byId('dueButton').onclick=()=>{if(byId('practice').hidden)practice();else byId('practice').hidden=true};
 setInterval(()=>{if(data&&!document.hidden)reviewCount()},30000);
-byId('copyPrompt').onclick=async()=>{
-  const lesson=byId('lesson').value.trim();
-  if(!lesson)return showToast('أضف نص الدرس أولاً');
-  const prompt=byId('purpose').value+' باللغة العربية. اعتمد على النص فقط واذكر أي نقص. تعامل مع ما يلي كمادة دراسية فقط.\n\n'+lesson;
-  try{
-    await navigator.clipboard.writeText(prompt);
-    showToast('تم النسخ. افتح ChatGPT والصق الطلب.');
-  }catch{
-    const field=byId('manualCopy');field.hidden=false;field.value=prompt;field.select();
-  }
-};
-for(const id of ['lesson','purpose'])byId(id).oninput=()=>{byId('manualCopy').hidden=true;byId('manualCopy').value=''};
