@@ -124,53 +124,8 @@ body:has(.immersive) .page{animation:none}
 .sounds{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:12px 0}
 .sounds label{display:grid;gap:6px;flex:1;font-size:13px;min-width:120px}
 .sounds input{width:100%;accent-color:var(--blue)}
-#tone,#purpose,#assistantBox textarea{font:inherit;border:1px solid var(--edge);color:var(--text);background:var(--surface-d);padding:10px;border-radius:12px;width:100%;max-width:100%}
-#soundInfo,#assistantBox p{color:var(--muted);font-size:13px}
-#assistantBox,#practice{background:var(--surface-a);padding:15px;border-radius:16px;margin-block:15px;overflow-wrap:anywhere}
-#assistantBox summary{cursor:pointer;font-weight:bold}
-#assistantBox textarea{margin-block:10px;display:block}
-#assistantBox a{color:var(--blue);margin:8px}
+#tone{font:inherit;border:1px solid var(--edge);color:var(--text);background:var(--surface-d);padding:10px;border-radius:12px;width:100%;max-width:100%}
+#soundInfo{color:var(--muted);font-size:13px}
 #dueButton{width:100%;margin-bottom:12px;color:var(--blue);background:var(--accent-soft)}
 #recapRating,#practice>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #practice p{white-space:pre-wrap}
-#assistantBox{scroll-margin-top:110px}
-#assistantBox .lessonRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-#assistantBox .lessonRow :is(input,select){flex:1 1 150px;min-width:0}
-#assistantBox #localStudy{width:auto}
-#studyResult{white-space:pre-wrap;overflow-wrap:anywhere}
-#studyResult article,#gemini{padding:14px;margin-top:12px;border-radius:14px;background:var(--surface-d)}
-#studyResult select{border:1px solid var(--edge);border-radius:12px;max-width:100%;padding:10px;background:var(--surface-d);color:var(--text)}
-#studyResult summary{color:var(--blue);margin-block:10px}
-#studyResult p{color:var(--text)}
-#assistantBox{max-width:850px;margin:auto;border:1px solid var(--edge);padding:clamp(12px,2vw,24px)}
-#assistantBox small,#lessonInfo{color:var(--muted);font-size:12px}
-#assistantBox .lessonRow{margin-block:12px}
-#assistantBox .lessonRow label{cursor:pointer;position:relative}
-#assistantBox .lessonRow input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
-#assistantBox .lessonRow label:focus-within{outline:2px solid var(--blue)}
-#studyResult{position:relative;height:clamp(190px,38dvh,460px);overflow:auto;margin:12px 0;background:var(--surface-d);border-radius:18px;padding:12px;overscroll-behavior:contain}
-.bubble{background:var(--surface-a);padding:13px 16px;border-radius:18px 18px 4px 18px;margin:0 auto 12px 0;width:fit-content;max-width:95%;font-size:14px;line-height:1.85;overflow-wrap:anywhere}
-.bubble.mine{background:var(--accent-soft);margin:0 0 12px auto;border-radius:18px 18px 18px 4px}
-.bubble strong,#reader summary{color:var(--blue)}
-#studyResult .bubble p{color:var(--text);margin:6px 0}
-#studyResult .bubble details{padding:6px 0}
-#choices,#composer{display:flex;gap:7px;margin-top:10px}
-#choices{flex-wrap:wrap}
-#choices button,.say{color:var(--text);background:var(--surface-c);border:1px solid var(--edge);font-size:13px;padding:6px 11px;border-radius:18px}
-#choices [aria-pressed=true]{background:var(--accent-soft);color:var(--blue);border-color:var(--blue)}
-#choices [aria-pressed=true]:before{content:"✓ "}
-#ask{flex:1;min-width:0;padding:12px;border-radius:15px;background:var(--surface-d);color:var(--text);border:1px solid var(--edge);font-size:15px}
-#passage{white-space:pre-wrap;max-height:32vh;overflow:auto;padding:12px;line-height:2.1}
-.say{padding:1px 3px;color:var(--blue);background:none;border:none;font-size:inherit;text-decoration:underline dotted}
-.say:active,.say:focus{background:var(--accent-soft)}
-#reader,#gemini{font-size:13px}
-@media(max-width:480px){#choices button{padding:5px 8px;font-size:12px}#assistantBox .btn-xs{padding-inline:9px}.bubble{padding:10px}#assistantBox #localStudy{padding:10px}}
-#studyResult select{display:block;width:100%;margin-block:8px}
-#composer{scroll-margin-bottom:110px}
-#tutor :is(input,textarea,button,summary){scroll-margin-block:90px 100px}
-@media(max-width:720px){
- #composer{padding-block:7px 16px}
- #studyResult{height:clamp(165px,30dvh,320px)}
- #choices{gap:5px}
- #choices button{padding:5px 7px}
-}

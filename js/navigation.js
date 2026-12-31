@@ -56,6 +56,7 @@ async function handleGoogleLogin() {
 
 function showPage(pageId, tabElement) {
   if(pageId==='study')pageId='home';
+  syncRail(pageId);
   const currentPage = document.querySelector('.page.active')?.id;
   if (currentPage && currentPage !== pageId) playNavigationSound();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === pageId));
@@ -67,6 +68,6 @@ function showPage(pageId, tabElement) {
   if (pageId === 'leaders') renderLeaders();
   if (pageId === 'account') renderProfileFields();
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 

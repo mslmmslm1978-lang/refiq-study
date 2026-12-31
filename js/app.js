@@ -31,7 +31,7 @@ document.querySelector('[data-avatar-google]').addEventListener('click',async()=
 document.querySelectorAll('[data-friend-filter]').forEach(btn=>btn.addEventListener('click',()=>{friendFilter=btn.dataset.friendFilter;document.querySelectorAll('[data-friend-filter]').forEach(x=>x.classList.toggle('active',x===btn));renderFriendCards();}));
 document.getElementById('refreshFriendsBtn').addEventListener('click',()=>refreshFriends());
 document.getElementById('topUser').addEventListener('click',()=>showPage('account'));
-document.getElementById('topAvatar').addEventListener('click',()=>showPage('account'));
+
 document.getElementById('topAvatar').style.cursor='pointer';
 document.getElementById('loginBtn').addEventListener('click', () => handleAuth('login'));
 document.getElementById('signupBtn').addEventListener('click', () => handleAuth('signup'));

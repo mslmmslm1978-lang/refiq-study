@@ -12,6 +12,7 @@ function dailyTasks(){
   return plan.days[key]??=[];
 }
 function dashboard(){
+  renderMiniWeek();
   const plan=planData(), goal=Number(plan.goal)||120;
   const percent=Math.min(100,Math.floor(sumSessions(isToday)/60000/goal*100));
   byId('target').textContent=duration(goal*60000);
@@ -27,7 +28,7 @@ function dashboard(){
   const tasks=dailyTasks();
   reviewCount();
   byId('taskCount').textContent=tasks.length?tasks.filter(t=>t.done).length+' من '+tasks.length:'';
-  byId('tasks').innerHTML=tasks.map((t,i)=>`<div><label><input type="checkbox" data-index="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span></label><button aria-label="حذف المهمة" data-drop="${i}">×</button></div>`).join('')||'<p class="muted">لا توجد مهام لهذا اليوم</p>';
+  byId('tasks').innerHTML=tasks.map((t,i)=>`<div><label><input type="checkbox" data-index="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span></label>${!t.done&&!dayOffset?'<button class="playTask" data-work="'+i+'" title="ابدأ جلسة لهذه المهمة" aria-label="ابدأ جلسة لهذه المهمة">▶</button>':''}<button aria-label="حذف المهمة" data-drop="${i}">×</button></div>`).join('')||'<p class="muted">اكتب أول مهمة، ثم اضغط ▶ لبدء جلسة لها.</p>';
   const pick=byId('pick');
   pick.replaceChildren(new Option('اختر المادة',''),...data.subjects.map(s=>new Option(s.name,s.id)));
   pick.add(new Option('＋ إضافة مادة','new'));
@@ -56,6 +57,7 @@ byId('taskForm').onsubmit=e=>{
 };
 byId('tasks').onchange=e=>{dailyTasks()[e.target.dataset.index].done=e.target.checked;saveDashboard()};
 byId('tasks').onclick=e=>{
+  if(e.target.dataset.work!==undefined)return focusTask(Number(e.target.dataset.work));
   if(e.target.dataset.drop!==undefined){dailyTasks().splice(Number(e.target.dataset.drop),1);saveDashboard()}
 };
 byId('changeGoal').onclick=()=>{
@@ -69,7 +71,7 @@ byId('goalForm').onsubmit=e=>{
 byId('openPlan').onclick=()=>{
   byId('plan').open=true;byId('plan').scrollIntoView({block:'start'});
 };
-byId('pick').onchange=e=>{if(e.target.value==='new'){e.target.value=data.selectedSubjectId||'';showPage('subjectsPage');byId('newSubjectInput').focus();return}data.selectedSubjectId=e.target.value||null;saveLocal();syncTimer();renderStats()};
+byId('pick').onchange=e=>{if(e.target.value==='new'){e.target.value=data.selectedSubjectId||'';byId('quickSubject').showModal();return}data.selectedSubjectId=e.target.value||null;saveLocal();syncTimer();renderStats()};
 const timerCard=document.querySelector('.timer-card');
 function focusMode(active){
   timerCard.classList.toggle('immersive',active);

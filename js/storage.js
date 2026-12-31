@@ -53,7 +53,7 @@ function loadLocalData() {
         avatarChoice: parsed.avatarChoice || '',
         selectedSubjectId: parsed.selectedSubjectId || null,
         planner: parsed.planner && typeof parsed.planner==='object' ? {exams:Array.isArray(parsed.planner.exams)?parsed.planner.exams:[],flashcards:Array.isArray(parsed.planner.flashcards)?parsed.planner.flashcards:[],weeklyPlan:parsed.planner.weeklyPlan||{}} : {exams:[],flashcards:[],weeklyPlan:{}},
-        studyMode: parsed.studyMode || '',
+        studyMode: parsed.studyMode || 'pomodoro',
         breakRunning: Boolean(parsed.breakRunning),
         breakStartedAt: parsed.breakStartedAt ? Number(parsed.breakStartedAt) : null,
         breakElapsed: Number(parsed.breakElapsed) || 0,
@@ -68,7 +68,7 @@ focusTask:parsed.focusTask||null,sessionId:parsed.sessionId, firstStart:parsed.f
       return d;
     }
   } catch (e) {}
-  return { name: 'صديقي', studyType: '', shareSubject: false, avatarChoice: '', selectedSubjectId: null, planner:{exams:[],flashcards:[],weeklyPlan:{}}, studyMode:'', breakRunning:false, breakStartedAt:null, breakElapsed:0, sessions: [], subjects: [], elapsed: 0, running: false, startedAt: null };
+  return { name: 'صديقي', studyType: '', shareSubject: false, avatarChoice: '', selectedSubjectId: null, planner:{exams:[],flashcards:[],weeklyPlan:{}}, studyMode:'pomodoro', breakRunning:false, breakStartedAt:null, breakElapsed:0, sessions: [], subjects: [], elapsed: 0, running: false, startedAt: null };
 }
 
 let data;

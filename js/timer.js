@@ -29,7 +29,7 @@ function startTimer() {
   if (!getStudyMode()) { showToast('اختَر نظام الدراسة أولاً.'); document.getElementById('studyModeTitle')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if (!data.selectedSubjectId || !data.subjects.some(s => s.id === data.selectedSubjectId)) {
     showToast('اختَر مادة من قائمة «موادي» أولاً.');
-    showPage('subjectsPage', document.querySelector('.tab[data-page="subjectsPage"]'));
+    if(!data.subjects.length)byId('quickSubject').showModal();else byId('pick').focus();
     return;
   }
 if(!data.elapsed){data.firstStart=Date.now();data.sessionId=crypto.randomUUID()}
