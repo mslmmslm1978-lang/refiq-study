@@ -127,5 +127,4 @@ body:has(.immersive) .page{animation:none}
 #tone{font:inherit;border:1px solid var(--edge);color:var(--text);background:var(--surface-d);padding:10px;border-radius:12px;width:100%;max-width:100%}
 #soundInfo{color:var(--muted);font-size:13px}
 #dueButton{width:100%;margin-bottom:12px;color:var(--blue);background:var(--accent-soft)}
-#recapRating,#practice>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#practice p{white-space:pre-wrap}
+#recapRating{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}

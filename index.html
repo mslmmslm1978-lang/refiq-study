@@ -10,8 +10,8 @@
 <title>رفيق | مساحة الدراسة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <link rel="stylesheet" href="css/main.css?v=studio1">
-<link rel="stylesheet" href="css/dashboard.css?v=studio1">
-<link rel="stylesheet" href="css/workspace.css?v=studio1">
+<link rel="stylesheet" href="css/dashboard.css?v=review1">
+<link rel="stylesheet" href="css/workspace.css?v=review1">
 </head>
 <body>
 <div class="shell">
@@ -27,6 +27,13 @@
   <main>
     <section class="page active" id="home">
 <div class="hello"><h1>أهلاً، <span id="welcomeName"></span></h1><button class="btn-xs" data-go="activity"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 20v-7m6 7V4m6 16V9m5 11V2"/></svg> تقدّمي</button></div>
+      <div class="card recall-entry">
+        <div><h3>اختبر فهمك</h3><p id="reviewOverview" class="muted"></p></div>
+        <div class="review-actions">
+          <button type="button" class="btn-xs" data-go="reviews">أدوات المراجعة</button>
+          <button type="button" class="btn-xs primary-xs" id="dueButton" hidden>راجع الآن</button>
+        </div>
+      </div>
       <div class="today">
 <div id="study" class="card timer-card">
 <div class="scene">
@@ -64,8 +71,6 @@
         </div>
 <span hidden id="selectedSubjectHome"></span>
 <div class="card daily" id="dailyPlan">
-<button class="btn-xs" id="dueButton" hidden></button>
-<div id="practice" hidden></div>
 <div class="row"><h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v16H3zM7 12l3 3 7-7"/></svg> خطة اليوم</h3><small id="taskCount"></small></div>
 <div class="dayBar"><button id="prevDate" aria-label="اليوم السابق">→</button><button id="planDate" title="العودة لليوم"></button><button id="nextDate" aria-label="اليوم التالي">←</button></div>
 <div id="legacy" hidden><input id="dayPlan" aria-label="الخطة الأسبوعية السابقة" maxlength="180"><button class="btn-xs" id="saveWeeklyPlanBtn">حفظ</button></div>
@@ -99,7 +104,43 @@
 <div class="together"><details id="pair"><summary>ادرس مع صديق</summary><p id="pairInfo">اختر المادة ونظام الدراسة، ثم أنشئ رابطاً لجلسة تبدأ بعد دقيقتين. الرابط يشارك الموعد والنظام فقط.</p><button class="btn-xs" id="invite">إنشاء رابط</button><div id="meeting" hidden><input readonly dir="ltr" aria-label="رابط الموعد" id="pairLink"><button class="btn-xs" id="copyLink">نسخ الرابط</button><button class="btn-xs" id="join">تأكيد مشاركتي</button><button class="btn-xs" id="leave">إلغاء مشاركتي</button></div></details><div class="row"><button class="btn-xs" id="studyTogether">من يدرس الآن؟</button></div></div>
 </section>
     <section class="page" id="subjectsPage">
-<div class="section-title"><h2>مكتبتي</h2><button class="btn-xs" data-go="reviews">بطاقات المراجعة ←</button></div>
+<div class="section-title"><h2>مكتبتي</h2></div>
+      <details id="reviews" class="review-space">
+        <summary>أدوات المراجعة</summary>
+        <div class="card planner-card">
+          <div class="review-toolbar">
+            <label>المادة <select id="reviewFilter"></select></label>
+            <div class="review-actions">
+              <button type="button" class="btn primary" data-quiz="all">اختبر نفسك</button>
+              <button type="button" class="btn-xs" data-quiz="due">المراجعة المستحقة</button>
+              <button type="button" class="btn-xs" data-quiz="mistakes">دفتر الأخطاء</button>
+            </div>
+          </div>
+          <p id="reviewHint" class="muted" aria-live="polite"></p>
+          <details id="cardEditor" class="review-editor">
+            <summary id="cardEditorTitle">إضافة بطاقة سؤال وجواب</summary>
+            <form id="cardForm" class="planner-form">
+              <label>المادة <select id="flashSubjectInput" required></select></label>
+              <label>السؤال <input id="flashQuestionInput" maxlength="180" required placeholder="مثلاً: ما وظيفة الميتوكوندريا؟"></label>
+              <label class="review-wide">الإجابة <textarea id="flashAnswerInput" dir="auto" maxlength="500" required></textarea></label>
+              <div class="review-actions review-wide">
+                <button class="btn primary sm" id="addFlashcardBtn">حفظ البطاقة</button>
+                <button type="button" class="btn-xs" id="cancelCardEdit" hidden>إلغاء التعديل</button>
+              </div>
+            </form>
+          </details>
+          <details id="batchEditor" class="review-editor">
+            <summary>إضافة عدة بطاقات من نص</summary>
+            <form id="batchForm">
+              <label for="batchCards">اكتب سؤالاً وجوابه في كل سطر، وافصل بينهما بعلامة |</label>
+              <textarea id="batchCards" rows="4" maxlength="34300" dir="auto" required aria-describedby="batchStatus" placeholder="ما وظيفة الميتوكوندريا؟ | إنتاج الطاقة للخلية"></textarea>
+              <p id="batchStatus" class="muted" role="status"></p>
+              <button class="btn-xs">أضف البطاقات للمادة المحددة</button>
+            </form>
+          </details>
+          <div id="flashcardList" class="planner-list"></div>
+        </div>
+      </details>
       <div class="card">
 <h3>موادي الدراسية</h3>
         <div class="add-subject-row">
@@ -107,12 +148,6 @@
           <button class="btn primary" id="addSubjectBtn" type="button">إضافة مادة</button>
         </div>
         <div class="subject-grid" id="subjectGrid"></div></div>
-<details id="reviews"><summary>بطاقات المراجعة والاختبار الذاتي</summary>
-        <div class="card planner-card">
-          <div class="planner-heading"><div><h3>بطاقات المراجعة</h3><p>سؤال وجواب للمراجعة السريعة.</p></div><span>🗂️</span></div>
-          <div class="planner-form"><select id="flashSubjectInput"><option value="">اختر المادة</option></select><input id="flashQuestionInput" maxlength="180" placeholder="اكتب السؤال"><textarea id="flashAnswerInput" maxlength="500" placeholder="اكتب الإجابة"></textarea><button class="btn primary sm" id="addFlashcardBtn" type="button">إنشاء بطاقة</button></div>
-          <label>عرض بطاقات <select id="reviewFilter"></select></label><div id="flashcardList" class="planner-list"><div class="empty">أنشئ أول بطاقة مراجعة.</div></div>
-        </div></details>
 </section>
 <section class="page" id="friendsPage">
 <div class="row"><h2>الأصدقاء</h2><button class="btn-xs" id="refreshFriendsBtn">تحديث</button><button class="btn-xs" id="bell" aria-label="طلبات الصداقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3ZM10 21h4"/></svg><span id="requestsCount"></span></button></div>
@@ -256,7 +291,7 @@
   </main>
 </div>
 
-<nav class="tabs" aria-label="التنقل الرئيسي"><div class="wordmark"><img src="assets/rafiq.svg" width="40" height="40" alt="">رفيق</div><small class="railText">مساحة الدراسة</small><div class="navGroup"><div class="navRow"><button class="tab active" data-page="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3Z"/></svg>الرئيسية</button><button class="fold" aria-controls="links0" aria-expanded="true" aria-label="خيارات الرئيسية"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links0"><div><button data-go="study">جلسة التركيز</button><button data-go="dailyPlan">خطة اليوم</button><button data-go="plan">الامتحانات</button><button data-go="pair">الدراسة مع صديق</button></div></div></div><div class="navGroup"><div class="navRow"><button class="tab " data-page="subjectsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>موادي</button><button class="fold" aria-controls="links1" aria-expanded="false" aria-label="خيارات موادي"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links1"><div><button data-go="newSubjectInput">إضافة مادة</button><button data-go="reviews">بطاقات المراجعة</button></div></div></div><div class="navGroup"><div class="navRow"><button class="tab " data-page="friendsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q5 1 4 7"/></svg>الأصدقاء</button><button class="fold" aria-controls="links2" aria-expanded="false" aria-label="خيارات الأصدقاء"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links2"><div><button data-go="people">أصدقائي</button><button data-go="leaders">المتصدرون</button><button data-go="challenge">التحديات</button><button data-go="requests">طلبات الصداقة</button></div></div></div><div class="navGroup"><div class="navRow"><button class="tab " data-page="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>حسابي</button><button class="fold" aria-controls="links3" aria-expanded="false" aria-label="خيارات حسابي"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links3"><div><button data-go="profile">الملف الشخصي</button><button data-go="activity">الإحصائيات والإنجازات</button><button data-go="settings">التفضيلات</button><button data-go="security">الدخول والمزامنة</button></div></div></div><button id="railSettings" data-go="settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h5m4 0h9M3 18h10m4 0h4M8 4h4v4H8zM13 16h4v4h-4z"/></svg> تخصيص رفيق</button></nav>
+<nav class="tabs" aria-label="التنقل الرئيسي"><div class="wordmark"><img src="assets/rafiq.svg" width="40" height="40" alt="">رفيق</div><small class="railText">مساحة الدراسة</small><div class="navGroup"><div class="navRow"><button class="tab active" data-page="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3Z"/></svg>الرئيسية</button><button class="fold" aria-controls="links0" aria-expanded="true" aria-label="خيارات الرئيسية"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links0"><div><button data-go="study">جلسة التركيز</button><button data-go="dailyPlan">خطة اليوم</button><button data-go="plan">الامتحانات</button><button data-go="pair">الدراسة مع صديق</button></div></div></div><div class="navGroup"><div class="navRow"><button class="tab " data-page="subjectsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>موادي</button><button class="fold" aria-controls="links1" aria-expanded="false" aria-label="خيارات موادي"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links1"><div><button data-go="newSubjectInput">إضافة مادة</button><button data-go="reviews">أدوات المراجعة</button></div></div></div><div class="navGroup"><div class="navRow"><button class="tab " data-page="friendsPage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q5 1 4 7"/></svg>الأصدقاء</button><button class="fold" aria-controls="links2" aria-expanded="false" aria-label="خيارات الأصدقاء"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links2"><div><button data-go="people">أصدقائي</button><button data-go="leaders">المتصدرون</button><button data-go="challenge">التحديات</button><button data-go="requests">طلبات الصداقة</button></div></div></div><div class="navGroup"><div class="navRow"><button class="tab " data-page="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>حسابي</button><button class="fold" aria-controls="links3" aria-expanded="false" aria-label="خيارات حسابي"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="subnav" id="links3"><div><button data-go="profile">الملف الشخصي</button><button data-go="activity">الإحصائيات والإنجازات</button><button data-go="settings">التفضيلات</button><button data-go="security">الدخول والمزامنة</button></div></div></div><button id="railSettings" data-go="settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h5m4 0h9M3 18h10m4 0h4M8 4h4v4H8zM13 16h4v4h-4z"/></svg> تخصيص رفيق</button></nav>
 <dialog id="quickMenu" aria-label="اختصارات رفيق"><div class="row"><h3>اختصارات رفيق</h3><button class="btn-xs" id="closeQuick">إغلاق</button></div><div id="branches"></div></dialog>
 <dialog id="quickSubject"><form id="quickAdd"><h3>إضافة مادة</h3><input id="subjectTitle" required maxlength="40" placeholder="اسم المادة" aria-label="اسم المادة"><button class="btn primary">حفظ واختيار</button><button type="button" class="btn-xs" id="cancelSubject">إلغاء</button></form></dialog>
 <div hidden><span id="weekHours"></span><span id="myRank"></span></div>
@@ -279,24 +314,44 @@
     <p class="profile-privacy-note">تظهر هنا المعلومات العامة التي يسمح صديقك بمشاركتها فقط. البريد الإلكتروني وبيانات الدخول والإعدادات الخاصة غير متاحة.</p>
   </div>
 </div>
+<dialog id="practice" aria-labelledby="practiceTitle">
+  <div class="row"><h3 id="practiceTitle">اختبر نفسك</h3><button type="button" class="btn-xs" id="closePractice">إغلاق</button></div>
+  <div id="practiceCard">
+    <div class="row muted"><span id="practiceSubject"></span><span id="practicePosition"></span></div>
+    <progress id="practiceProgress" aria-label="تقدّم الاختبار"></progress>
+    <p class="practice-question" id="practiceQuestion" dir="auto" tabindex="-1"></p>
+    <label id="practiceDraftLabel">جوابك من الذاكرة (اختياري)<textarea id="practiceDraft" dir="auto" rows="3" maxlength="1000"></textarea></label>
+    <div id="practiceSolution" hidden><strong>الإجابة المحفوظة</strong><p id="practiceAnswer" dir="auto"></p></div>
+    <div class="review-actions">
+      <button type="button" class="btn primary" id="practiceReveal">اكشف الإجابة</button>
+      <button type="button" class="btn-xs" id="practiceSkip">تخطّي السؤال</button>
+    </div>
+    <div id="practiceRating" hidden><p>قارن جوابك بالإجابة وقيّم نفسك.</p><div class="review-actions" id="practiceChoices"></div></div>
+  </div>
+  <div id="practiceSummary" hidden>
+    <p id="practiceResult" tabindex="-1"></p>
+    <p id="practiceSaved" class="muted">تلقى الأسئلة الصعبة والمنسية في دفتر الأخطاء.</p>
+    <button type="button" class="btn primary" id="repeatMissed" hidden>أعد الأسئلة اللي صعُبت عليك</button>
+  </div>
+</dialog>
 <dialog dir="rtl" id="recovery"><form id="passwordForm">
 <label>كلمة المرور الجديدة <input required type="password" autocomplete="new-password" minlength="8" id="newPassword"></label>
 <button class="btn-xs primary-xs">حفظ</button><button type="button" id="cancelRecovery">إلغاء</button><p id="resetStatus"></p></form></dialog>
 <script src="js/storage.js?v=studio1"></script>
-<script src="js/timer.js?v=studio1"></script>
+<script src="js/timer.js?v=review1"></script>
 <script src="js/navigation.js?v=studio1"></script>
 <script src="js/stats.js?v=studio1"></script>
 <script src="js/subjects.js?v=studio1"></script>
-<script src="js/planner.js?v=studio1"></script>
+<script src="js/planner.js?v=review1"></script>
 <script src="js/profile.js?v=studio1"></script>
 <script src="js/auth.js?v=studio1"></script>
 <script src="js/friends.js?v=studio1"></script>
 <script src="js/sync.js?v=studio1"></script>
-<script src="js/library.js?v=studio1"></script>
-<script src="js/dashboard.js?v=studio1"></script>
+<script src="js/library.js?v=review1"></script>
+<script src="js/dashboard.js?v=review1"></script>
 <script src="js/feedback.js?v=studio1"></script>
-<script src="js/practice.js?v=studio1"></script>
+<script src="js/practice.js?v=review1"></script>
 <script src="js/workspace.js?v=studio1"></script>
-<script src="js/app.js?v=studio1"></script>
+<script src="js/app.js?v=review1"></script>
 </body>
 </html>

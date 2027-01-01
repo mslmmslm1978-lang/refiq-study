@@ -162,7 +162,7 @@ function reviewSession(item,link){
   byId('solution').hidden=true;
   byId('solution').textContent=card?.answer||'';
   byId('reveal').hidden=!card;
-  byId('reveal').onclick=()=>{byId('solution').hidden=false;byId('reveal').hidden=true;rateButtons(rating,card,()=>{byId("practice").hidden=true})};
+  byId('reveal').onclick=()=>{byId('solution').hidden=false;byId('reveal').hidden=true;rateButtons(rating,card)};
   const complete=byId('completeTask');
   const linked=()=>link&&planData().days?.[link.day]?.find(t=>t.id===link.id);
   complete.hidden=!link||!linked()||linked().done;

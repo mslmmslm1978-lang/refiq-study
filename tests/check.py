@@ -83,9 +83,13 @@ with sync_playwright() as p:
  assert ev("!dueCards().length && data.planner.flashcards[0].intervalDays===2")
  ev("data.planner.flashcards[0].dueAt=Date.now()-1;reviewCount()")
  t.click('#dueButton')
- t.click('#practice button')
- t.click('#practice div button:first-child')
- assert ev("!dueCards().length && data.planner.flashcards[0].intervalDays===0")
+ t.fill('#practiceDraft','محاولة جواب')
+ assert not t.is_visible('#practiceSolution')
+ t.click('#practiceReveal')
+ assert t.inner_text('#practiceAnswer')=='Answer'
+ t.click('#practiceChoices button:first-child')
+ assert ev("!dueCards().length && data.planner.flashcards[0].needsReview")
+ t.click('#closePractice')
  t.click('#completeTask')
  assert ev("dailyTasks()[1].done")
  t.click('[data-page="subjectsPage"]')
@@ -94,6 +98,28 @@ with sync_playwright() as p:
  t.wait_for_selector('.files button',timeout=3000)
  t.click('[data-review]')
  assert ev('byId("flashSubjectInput").value===data.subjects[0].id')
+ t.click('#batchEditor summary')
+ t.fill('#batchCards','معادلة | جواب\nسطر غير مكتمل')
+ t.click('#batchForm button')
+ assert ev('data.planner.flashcards.length===1')
+ t.fill('#batchCards','معادلة | جواب\nمعادلة | جواب\nالقانون | الجواب')
+ t.click('#batchForm button')
+ assert ev('data.planner.flashcards.length===3')
+ t.click('[data-quiz="mistakes"]')
+ assert t.inner_text('#practiceQuestion')=='Question'
+ t.click('#practiceReveal')
+ t.click('#practiceChoices button:last-child')
+ assert ev("data.planner.flashcards.every(card=>!card.needsReview)")
+ t.click('#closePractice')
+ t.reload()
+ t.click('[data-page="subjectsPage"]')
+ t.click('#reviews > summary')
+ assert t.is_disabled('[data-quiz="mistakes"]')
+ t.click('[data-quiz="all"]')
+ t.click('#practiceSkip')
+ assert t.inner_text('#practicePosition')=='2 / 3'
+ t.click('#closePractice')
+ assert not ev('data.running')
  t.click('[data-study-subject]')
  assert t.is_visible('#clock')
  ev("byId('invite').click();byId('join').click()")
@@ -110,13 +136,22 @@ with sync_playwright() as p:
  t.add_init_script("""
  const account=localStorage.getItem('account')||'a';
  window.writes=[];
+ window.plannerWrites=[];
+ window.plannerResolvers=[];
  const client={
  auth:{getSession:async()=>({data:{session:{user:{id:account,email:'test@example.org'}}}}),onAuthStateChange:()=>{}},
  rpc:async()=>({data:[]}),channel:()=>({on(){return this},subscribe(){}}),
  from(table){return {
    select(){return this},eq(){return this},order(){return this},range(){return {data:[]}},
    maybeSingle(){return {data:null}},data:[],
-   upsert(row){if(table==='study_sessions'){writes.push(row);return {error:writes.length===1}}return {}}
+   upsert(row){
+     if(table==='study_sessions'){writes.push(row);return {error:writes.length===1}}
+     if(table==='study_planner'){
+       plannerWrites.push(JSON.parse(JSON.stringify(row)));
+       return new Promise(resolve=>plannerResolvers.push(()=>resolve({})));
+     }
+     return {}
+   }
  }}
  };
  window.supabase={createClient:()=>client};
@@ -126,9 +161,22 @@ with sync_playwright() as p:
  assert ev("data.sessions.length===0&&data.subjects.length===0")
  ev("""async()=>{byId('newSubjectInput').value='علوم';await addSubject();selectStudyMode('free');startTimer();data.startedAt-=5000;data.firstStart-=5000;await finishTimer();await flushPending();await flushPending()}""")
  assert ev("writes.length===2&&writes[0].id===writes[1].id&&!!data.sessions[0].cloudId")
+ ev("""()=>{
+   data.planner.flashcards.push({id:'signed-in-card',subjectId:data.selectedSubjectId,question:'سؤال',answer:'جواب'});
+   persistPlanner();
+   data.planner.flashcards[0].needsReview=true;
+   persistPlanner();
+ }""")
+ assert ev("plannerWrites.length===1&&data.plannerDirty")
+ ev("plannerResolvers.shift()()")
+ t.wait_for_function("plannerWrites.length===2")
+ assert ev("plannerWrites[1].flashcards[0].needsReview")
+ ev("plannerResolvers.shift()()")
+ t.wait_for_function("!data.plannerDirty")
+
  ev("localStorage.setItem('account','b')")
  t.reload()
  t.wait_for_function("currentUser?.id==='b'")
- assert ev("!data.sessions.length&&!data.subjects.length")
+ assert ev("!data.sessions.length&&!data.subjects.length&&!data.planner.flashcards.length")
  assert not errors
  print('PASS account isolation and retry')

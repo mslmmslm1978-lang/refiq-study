@@ -6,10 +6,8 @@ document.getElementById('breakSkipBtn').addEventListener('click',endBreak);
 document.getElementById('pauseBtn').addEventListener('click', pauseTimer);
 document.getElementById('finishBtn').addEventListener('click', ()=>finishTimer(false));
 document.getElementById('addExamBtn').addEventListener('click',addExam);
-document.getElementById('addFlashcardBtn').addEventListener('click',addFlashcard);
 document.getElementById('saveWeeklyPlanBtn').addEventListener('click',saveWeeklyPlan);
 document.getElementById('examList').addEventListener('click',e=>{const b=e.target.closest('[data-exam-delete]');if(b){data.planner.exams=data.planner.exams.filter(x=>x.id!==b.dataset.examDelete);persistPlanner();renderPlanner();}});
-document.getElementById('flashcardList').addEventListener('click',e=>{const reveal=e.target.closest('[data-flash-reveal]'),del=e.target.closest('[data-flash-delete]');if(reveal){const answer=document.querySelector(`[data-flash-answer="${CSS.escape(reveal.dataset.flashReveal)}"]`);if(answer){answer.hidden=!answer.hidden;reveal.textContent=answer.hidden?'إظهار الإجابة':'إخفاء الإجابة';}}if(del){data.planner.flashcards=data.planner.flashcards.filter(x=>x.id!==del.dataset.flashDelete);persistPlanner();renderPlanner();}});
 document.getElementById('addSubjectBtn').addEventListener('click', addSubject);
 document.getElementById('newSubjectInput').addEventListener('keydown', e => { if (e.key === 'Enter') addSubject(); });
 document.getElementById('subjectGrid').addEventListener('click', e => {
